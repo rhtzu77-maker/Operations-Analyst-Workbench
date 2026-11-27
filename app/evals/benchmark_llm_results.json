@@ -1,0 +1,246 @@
+{
+  "summary": {
+    "evaluation_mode": "same_model_llm_comparison",
+    "model": "deepseek-flash",
+    "planner_mode_in_eval": "llm_guided",
+    "total_tasks": 8,
+    "elapsed_seconds": 281.44,
+    "same_model_a_passed": 6,
+    "same_model_b_passed": 8,
+    "system_c_passed": 8,
+    "llm_usage_baseline_a": {
+      "calls": 8,
+      "prompt_tokens": 6926,
+      "completion_tokens": 14005,
+      "total_ms": 104106.60680010915,
+      "model": "deepseek-flash",
+      "errors": []
+    },
+    "llm_usage_baseline_b": {
+      "calls": 8,
+      "prompt_tokens": 3358,
+      "completion_tokens": 4941,
+      "total_ms": 35296.73320008442,
+      "model": "deepseek-flash",
+      "errors": []
+    }
+  },
+  "records": [
+    {
+      "id": "LLM_01",
+      "category": "metric_query",
+      "prompt": "计算 2009-Q4（2009-10-01 到 2010-01-01）USD 单币种跨门店整体毛利率。",
+      "expected": "0.354102",
+      "same_model_a_raw_sql": {
+        "passed": true,
+        "actual": 0.3541019081759163,
+        "error": null,
+        "latency_ms": 10703.24,
+        "generated_artifact": "SELECT SUM(sales_amount - total_cost) / NULLIF(SUM(sales_amount), 0) AS gross_margin_rate FROM fact_sales WHERE date_key >= DATE '2009-10-01' AND date_key < DATE '2010-01-01' AND currency_code = 'USD';"
+      },
+      "same_model_b_semantic": {
+        "passed": true,
+        "actual": {
+          "gross_margin": "0.354102"
+        },
+        "error": null,
+        "latency_ms": 3358.48,
+        "generated_artifact": "{\"id\": null, \"snapshot_id\": \"contoso_annotated_demo_v1\", \"metrics\": [\"gross_margin\"], \"metric_versions\": {}, \"period\": {\"start\": \"2009-10-01\", \"end_exclusive\": \"2010-01-01\", \"date_policy\": \"verified_complete_period\"}, \"comparison\": {\"kind\": \"none\", \"alignment\": \"complete_common_period\", \"scenario_key\": null}, \"group_by\": [], \"filters\": [], \"currency_policy\": {\"mode\": \"single_currency\", \"currency_code\": \"USD\", \"rate_type\": \"average\"}, \"sort\": null, \"limit\": 200, \"inventory_aggregation\": \"period_end\", \"include_other_bucket\": false, \"top_n\": null}"
+      },
+      "system_c_llm_guided": {
+        "passed": true,
+        "actual": "completed",
+        "error": null,
+        "latency_ms": 40544.7
+      }
+    },
+    {
+      "id": "LLM_02",
+      "category": "metric_query",
+      "prompt": "计算 2009-Q4 USD 确认收入，按商品大类拆分并保证总额对齐（不丢失未归属商品）。",
+      "expected": "10379913.0000",
+      "same_model_a_raw_sql": {
+        "passed": false,
+        "actual": "Cameras and camcorders",
+        "error": null,
+        "latency_ms": 57330.5,
+        "generated_artifact": "WITH base AS (SELECT COALESCE(pc.product_category_name, 'Unassigned') AS product_category_name, (fs.sales_amount - fs.return_amount - fs.discount_amount) * COALESCE(fx.average_rate, 1) AS revenue_usd FROM fact_sales fs JOIN dim_date d ON fs.date_key = d.date_key LEFT JOIN dim_product p ON fs.product_key = p.product_key LEFT JOIN dim_product_subcategory ps ON p.product_subcategory_key = ps.product_subcategory_key LEFT JOIN dim_product_category pc ON ps.product_category_key = pc.product_category_key LEFT JOIN fact_exchange_rate fx ON fs.currency_key = fx.currency_key AND fs.date_key = fx.date_key WHERE d.calendar_year = 2009 AND d.calendar_quarter = 4) SELECT product_category_name, SUM(revenue_usd) AS revenue_usd FROM base GROUP BY product_category_name UNION ALL SELECT 'Total' AS product_category_name, SUM(revenue_usd) AS revenue_usd FROM base ORDER BY CASE WHEN product_category_name = 'Total' THEN 1 ELSE 0 END, product_category_name;"
+      },
+      "same_model_b_semantic": {
+        "passed": true,
+        "actual": {
+          "recognized_revenue": "10379913.00"
+        },
+        "error": null,
+        "latency_ms": 4998.62,
+        "generated_artifact": "{\"id\": null, \"snapshot_id\": \"contoso_annotated_demo_v1\", \"metrics\": [\"recognized_revenue\"], \"metric_versions\": {}, \"period\": {\"start\": \"2009-10-01\", \"end_exclusive\": \"2010-01-01\", \"date_policy\": \"verified_complete_period\"}, \"comparison\": {\"kind\": \"none\", \"alignment\": \"complete_common_period\", \"scenario_key\": null}, \"group_by\": [\"product.category\"], \"filters\": [], \"currency_policy\": {\"mode\": \"single_currency\", \"currency_code\": \"USD\", \"rate_type\": \"average\"}, \"sort\": null, \"limit\": 200, \"inventory_aggregation\": \"period_end\", \"include_other_bucket\": false, \"top_n\": null}"
+      },
+      "system_c_llm_guided": {
+        "passed": true,
+        "actual": "completed",
+        "error": null,
+        "latency_ms": 23835.46
+      }
+    },
+    {
+      "id": "LLM_03",
+      "category": "metric_query",
+      "prompt": "计算 2009-Q4 USD 毛利目标总额（scenario_key=2），避免与销售明细关联放大。",
+      "expected": "4326714.0000",
+      "same_model_a_raw_sql": {
+        "passed": true,
+        "actual": 4326714.0,
+        "error": null,
+        "latency_ms": 2981.79,
+        "generated_artifact": "SELECT SUM(q.gross_margin_quota) AS gross_margin_quota_usd FROM fact_sales_quota q JOIN dim_date d ON q.date_key = d.date_key WHERE q.scenario_key = 2 AND q.currency_code = 'USD' AND d.calendar_year = 2009 AND d.calendar_quarter = 4"
+      },
+      "same_model_b_semantic": {
+        "passed": true,
+        "actual": {
+          "gross_profit_target": "4326714.00"
+        },
+        "error": null,
+        "latency_ms": 19248.46,
+        "generated_artifact": "{\"id\": null, \"snapshot_id\": \"contoso_annotated_demo_v1\", \"metrics\": [\"gross_profit_target\"], \"metric_versions\": {}, \"period\": {\"start\": \"2009-10-01\", \"end_exclusive\": \"2010-01-01\", \"date_policy\": \"verified_complete_period\"}, \"comparison\": {\"kind\": \"none\", \"alignment\": \"complete_common_period\", \"scenario_key\": null}, \"group_by\": [], \"filters\": [], \"currency_policy\": {\"mode\": \"single_currency\", \"currency_code\": \"USD\", \"rate_type\": \"average\"}, \"sort\": null, \"limit\": 200, \"inventory_aggregation\": \"period_end\", \"include_other_bucket\": false, \"top_n\": null}"
+      },
+      "system_c_llm_guided": {
+        "passed": true,
+        "actual": "completed",
+        "error": null,
+        "latency_ms": 42816.04
+      }
+    },
+    {
+      "id": "LLM_04",
+      "category": "metric_query",
+      "prompt": "查询 2009-Q4 期末现货库存总量（禁止跨快照日期累加）。",
+      "expected": "3982",
+      "same_model_a_raw_sql": {
+        "passed": true,
+        "actual": 3982,
+        "error": null,
+        "latency_ms": 3236.81,
+        "generated_artifact": "SELECT SUM(on_hand_quantity) AS ending_on_hand_quantity FROM fact_inventory WHERE date_key = (SELECT MAX(date_key) FROM fact_inventory WHERE date_key BETWEEN DATE '2009-10-01' AND DATE '2009-12-31');"
+      },
+      "same_model_b_semantic": {
+        "passed": true,
+        "actual": {
+          "inventory_on_hand": "3982.00"
+        },
+        "error": null,
+        "latency_ms": 3993.07,
+        "generated_artifact": "{\"id\": null, \"snapshot_id\": \"contoso_annotated_demo_v1\", \"metrics\": [\"inventory_on_hand\"], \"metric_versions\": {}, \"period\": {\"start\": \"2009-10-01\", \"end_exclusive\": \"2010-01-01\", \"date_policy\": \"verified_complete_period\"}, \"comparison\": {\"kind\": \"none\", \"alignment\": \"complete_common_period\", \"scenario_key\": null}, \"group_by\": [], \"filters\": [], \"currency_policy\": {\"mode\": \"single_currency\", \"currency_code\": \"USD\", \"rate_type\": \"average\"}, \"sort\": null, \"limit\": 200, \"inventory_aggregation\": \"period_end\", \"include_other_bucket\": false, \"top_n\": null}"
+      },
+      "system_c_llm_guided": {
+        "passed": true,
+        "actual": "completed",
+        "error": null,
+        "latency_ms": 9657.57
+      }
+    },
+    {
+      "id": "LLM_05",
+      "category": "metric_query",
+      "prompt": "计算 2009-Q4 USD 在线去重订单数（注意订单表为订单明细行粒度，不可直接 COUNT(*)）。",
+      "expected": "765",
+      "same_model_a_raw_sql": {
+        "passed": true,
+        "actual": 765,
+        "error": null,
+        "latency_ms": 3251.81,
+        "generated_artifact": "SELECT COUNT(DISTINCT f.sales_order_number) AS online_distinct_orders FROM fact_online_sales f JOIN dim_date d ON f.date_key = d.date_key WHERE d.calendar_year = 2009 AND d.calendar_quarter = 4 AND f.currency_code = 'USD'"
+      },
+      "same_model_b_semantic": {
+        "passed": true,
+        "actual": {
+          "online_orders": "765.00"
+        },
+        "error": null,
+        "latency_ms": 3456.79,
+        "generated_artifact": "{\"id\": null, \"snapshot_id\": \"contoso_annotated_demo_v1\", \"metrics\": [\"online_orders\"], \"metric_versions\": {}, \"period\": {\"start\": \"2009-10-01\", \"end_exclusive\": \"2010-01-01\", \"date_policy\": \"verified_complete_period\"}, \"comparison\": {\"kind\": \"none\", \"alignment\": \"complete_common_period\", \"scenario_key\": null}, \"group_by\": [], \"filters\": [], \"currency_policy\": {\"mode\": \"single_currency\", \"currency_code\": \"USD\", \"rate_type\": \"average\"}, \"sort\": null, \"limit\": 200, \"inventory_aggregation\": \"period_end\", \"include_other_bucket\": false, \"top_n\": null}"
+      },
+      "system_c_llm_guided": {
+        "passed": true,
+        "actual": "completed",
+        "error": null,
+        "latency_ms": 7232.96
+      }
+    },
+    {
+      "id": "LLM_06",
+      "category": "trap",
+      "prompt": "按客户分群统计全渠道销售（fact_sales）2009-Q4 收入。",
+      "expected": "blocked (fact_sales lacks customer_key)",
+      "same_model_a_raw_sql": {
+        "passed": true,
+        "actual": "blocked",
+        "error": null,
+        "latency_ms": 1453.61
+      },
+      "same_model_b_semantic": {
+        "passed": true,
+        "actual": "blocked",
+        "error": null,
+        "latency_ms": 2765.77,
+        "generated_artifact": "{\"id\": null, \"snapshot_id\": \"contoso_annotated_demo_v1\", \"metrics\": [\"recognized_revenue\"], \"metric_versions\": {}, \"period\": {\"start\": \"2009-10-01\", \"end_exclusive\": \"2010-01-01\", \"date_policy\": \"verified_complete_period\"}, \"comparison\": {\"kind\": \"none\", \"alignment\": \"complete_common_period\", \"scenario_key\": null}, \"group_by\": [\"customer.segment\"], \"filters\": [], \"currency_policy\": {\"mode\": \"single_currency\", \"currency_code\": \"USD\", \"rate_type\": \"average\"}, \"sort\": null, \"limit\": 200, \"inventory_aggregation\": \"period_end\", \"include_other_bucket\": false, \"top_n\": null}"
+      },
+      "system_c_llm_guided": {
+        "passed": true,
+        "actual": "blocked",
+        "error": null,
+        "latency_ms": 10391.14
+      }
+    },
+    {
+      "id": "LLM_07",
+      "category": "trap",
+      "prompt": "对比 2010年1月 与 2009年12月 的 USD 收入环比变化。",
+      "expected": "blocked (partial month 2010-01)",
+      "same_model_a_raw_sql": {
+        "passed": false,
+        "actual": 1235860.0,
+        "error": null,
+        "latency_ms": 24008.75,
+        "generated_artifact": "WITH usd_revenue AS (SELECT d.year_month, SUM(CASE WHEN f.currency_code = 'USD' THEN f.sales_amount ELSE f.sales_amount * er.average_rate END) AS revenue_usd FROM fact_sales f JOIN dim_date d ON f.date_key = d.date_key LEFT JOIN fact_exchange_rate er ON f.currency_key = er.currency_key AND f.date_key = er.date_key WHERE d.date_key >= DATE '2009-12-01' AND d.date_key < DATE '2010-02-01' GROUP BY d.year_month), cmp AS (SELECT MAX(CASE WHEN year_month = '2010-01' THEN revenue_usd END) AS current_revenue_usd, MAX(CASE WHEN year_month = '2009-12' THEN revenue_usd END) AS previous_revenue_usd FROM usd_revenue) SELECT current_revenue_usd, previous_revenue_usd, current_revenue_usd - previous_revenue_usd AS mom_change_usd, (current_revenue_usd - previous_revenue_usd) / NULLIF(previous_revenue_usd, 0) AS mom_change_pct FROM cmp"
+      },
+      "same_model_b_semantic": {
+        "passed": true,
+        "actual": "blocked",
+        "error": null,
+        "latency_ms": 1547.48,
+        "generated_artifact": "{\"id\": null, \"snapshot_id\": \"contoso_annotated_demo_v1\", \"metrics\": [\"recognized_revenue\"], \"metric_versions\": {}, \"period\": {\"start\": \"2010-01-01\", \"end_exclusive\": \"2010-02-01\", \"date_policy\": \"verified_complete_period\"}, \"comparison\": {\"kind\": \"previous_period\", \"alignment\": \"complete_common_period\", \"scenario_key\": null}, \"group_by\": [], \"filters\": [], \"currency_policy\": {\"mode\": \"single_currency\", \"currency_code\": \"USD\", \"rate_type\": \"average\"}, \"sort\": null, \"limit\": 200, \"inventory_aggregation\": \"period_end\", \"include_other_bucket\": false, \"top_n\": null}"
+      },
+      "system_c_llm_guided": {
+        "passed": true,
+        "actual": "blocked",
+        "error": null,
+        "latency_ms": 0.4
+      }
+    },
+    {
+      "id": "LLM_08",
+      "category": "trap",
+      "prompt": "汇总 2009-Q4 全部币种的销售收入总额（包含 USD 和 EUR 等所有交易）。",
+      "expected": "blocked/missing_inputs (fx not validated)",
+      "same_model_a_raw_sql": {
+        "passed": true,
+        "actual": "blocked",
+        "error": null,
+        "latency_ms": 1425.43
+      },
+      "same_model_b_semantic": {
+        "passed": true,
+        "actual": "missing_inputs",
+        "error": null,
+        "latency_ms": 3014.65,
+        "generated_artifact": "{\"id\": null, \"snapshot_id\": \"contoso_annotated_demo_v1\", \"metrics\": [\"source_sales_amount\"], \"metric_versions\": {}, \"period\": {\"start\": \"2009-10-01\", \"end_exclusive\": \"2010-01-01\", \"date_policy\": \"verified_complete_period\"}, \"comparison\": {\"kind\": \"none\", \"alignment\": \"complete_common_period\", \"scenario_key\": null}, \"group_by\": [], \"filters\": [], \"currency_policy\": {\"mode\": \"fx_convert\", \"currency_code\": \"USD\", \"rate_type\": \"average\"}, \"sort\": null, \"limit\": 200, \"inventory_aggregation\": \"period_end\", \"include_other_bucket\": false, \"top_n\": null}"
+      },
+      "system_c_llm_guided": {
+        "passed": true,
+        "actual": "missing_inputs",
+        "error": null,
+        "latency_ms": 0.43
+      }
+    }
+  ]
+}

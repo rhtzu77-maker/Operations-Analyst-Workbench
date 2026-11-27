@@ -1,0 +1,5447 @@
+{
+  "DatasetSnapshot": {
+    "$defs": {
+      "ColumnSchema": {
+        "properties": {
+          "name": {
+            "title": "Name",
+            "type": "string"
+          },
+          "dtype": {
+            "title": "Dtype",
+            "type": "string"
+          },
+          "nullable": {
+            "default": true,
+            "title": "Nullable",
+            "type": "boolean"
+          },
+          "description": {
+            "default": "",
+            "title": "Description",
+            "type": "string"
+          }
+        },
+        "required": [
+          "name",
+          "dtype"
+        ],
+        "title": "ColumnSchema",
+        "type": "object"
+      },
+      "CoverageInfo": {
+        "properties": {
+          "min_date": {
+            "title": "Min Date",
+            "type": "string"
+          },
+          "max_date": {
+            "title": "Max Date",
+            "type": "string"
+          },
+          "latest_complete_month_start": {
+            "title": "Latest Complete Month Start",
+            "type": "string"
+          },
+          "latest_complete_month_end_exclusive": {
+            "title": "Latest Complete Month End Exclusive",
+            "type": "string"
+          },
+          "latest_complete_quarter_start": {
+            "title": "Latest Complete Quarter Start",
+            "type": "string"
+          },
+          "latest_complete_quarter_end_exclusive": {
+            "title": "Latest Complete Quarter End Exclusive",
+            "type": "string"
+          },
+          "complete_months": {
+            "items": {
+              "type": "string"
+            },
+            "title": "Complete Months",
+            "type": "array"
+          },
+          "partial_months": {
+            "items": {
+              "type": "string"
+            },
+            "title": "Partial Months",
+            "type": "array"
+          },
+          "currencies": {
+            "items": {
+              "type": "string"
+            },
+            "title": "Currencies",
+            "type": "array"
+          },
+          "fx_validated": {
+            "default": false,
+            "title": "Fx Validated",
+            "type": "boolean"
+          },
+          "revenue_policy_verified": {
+            "default": false,
+            "title": "Revenue Policy Verified",
+            "type": "boolean"
+          },
+          "cogs_policy_verified": {
+            "default": false,
+            "title": "Cogs Policy Verified",
+            "type": "boolean"
+          },
+          "quota_policy_verified": {
+            "default": false,
+            "title": "Quota Policy Verified",
+            "type": "boolean"
+          },
+          "gross_margin_quota_meaning": {
+            "default": "unverified",
+            "title": "Gross Margin Quota Meaning",
+            "type": "string"
+          },
+          "inventory_snapshot_dates": {
+            "items": {
+              "type": "string"
+            },
+            "title": "Inventory Snapshot Dates",
+            "type": "array"
+          }
+        },
+        "required": [
+          "min_date",
+          "max_date",
+          "latest_complete_month_start",
+          "latest_complete_month_end_exclusive",
+          "latest_complete_quarter_start",
+          "latest_complete_quarter_end_exclusive"
+        ],
+        "title": "CoverageInfo",
+        "type": "object"
+      },
+      "DatasetMode": {
+        "enum": [
+          "official_contoso",
+          "annotated_demo",
+          "synthetic_test",
+          "custom_dataset"
+        ],
+        "title": "DatasetMode",
+        "type": "string"
+      },
+      "TableAudit": {
+        "properties": {
+          "table_name": {
+            "title": "Table Name",
+            "type": "string"
+          },
+          "logical_name": {
+            "title": "Logical Name",
+            "type": "string"
+          },
+          "row_count": {
+            "title": "Row Count",
+            "type": "integer"
+          },
+          "pk_columns": {
+            "items": {
+              "type": "string"
+            },
+            "title": "Pk Columns",
+            "type": "array"
+          },
+          "pk_unique": {
+            "default": true,
+            "title": "Pk Unique",
+            "type": "boolean"
+          },
+          "null_key_counts": {
+            "additionalProperties": {
+              "type": "integer"
+            },
+            "title": "Null Key Counts",
+            "type": "object"
+          },
+          "orphan_fk_counts": {
+            "additionalProperties": {
+              "type": "integer"
+            },
+            "title": "Orphan Fk Counts",
+            "type": "object"
+          },
+          "min_date": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null,
+            "title": "Min Date"
+          },
+          "max_date": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null,
+            "title": "Max Date"
+          },
+          "currencies": {
+            "items": {
+              "type": "string"
+            },
+            "title": "Currencies",
+            "type": "array"
+          },
+          "numeric_totals": {
+            "additionalProperties": {
+              "type": "string"
+            },
+            "title": "Numeric Totals",
+            "type": "object"
+          },
+          "columns": {
+            "items": {
+              "$ref": "#/$defs/ColumnSchema"
+            },
+            "title": "Columns",
+            "type": "array"
+          }
+        },
+        "required": [
+          "table_name",
+          "logical_name",
+          "row_count"
+        ],
+        "title": "TableAudit",
+        "type": "object"
+      }
+    },
+    "properties": {
+      "id": {
+        "title": "Id",
+        "type": "string"
+      },
+      "pack_id": {
+        "title": "Pack Id",
+        "type": "string"
+      },
+      "source": {
+        "title": "Source",
+        "type": "string"
+      },
+      "dataset_mode": {
+        "$ref": "#/$defs/DatasetMode"
+      },
+      "display_label": {
+        "title": "Display Label",
+        "type": "string"
+      },
+      "disclaimer": {
+        "default": "",
+        "title": "Disclaimer",
+        "type": "string"
+      },
+      "created_at": {
+        "title": "Created At",
+        "type": "string"
+      },
+      "schema_hash": {
+        "title": "Schema Hash",
+        "type": "string"
+      },
+      "content_hash": {
+        "title": "Content Hash",
+        "type": "string"
+      },
+      "duckdb_path": {
+        "title": "Duckdb Path",
+        "type": "string"
+      },
+      "parquet_dir": {
+        "title": "Parquet Dir",
+        "type": "string"
+      },
+      "row_counts": {
+        "additionalProperties": {
+          "type": "integer"
+        },
+        "title": "Row Counts",
+        "type": "object"
+      },
+      "coverage": {
+        "$ref": "#/$defs/CoverageInfo"
+      },
+      "table_audits": {
+        "additionalProperties": {
+          "$ref": "#/$defs/TableAudit"
+        },
+        "title": "Table Audits",
+        "type": "object"
+      },
+      "perturbation_spec": {
+        "anyOf": [
+          {
+            "additionalProperties": true,
+            "type": "object"
+          },
+          {
+            "type": "null"
+          }
+        ],
+        "default": null,
+        "title": "Perturbation Spec"
+      },
+      "manifest": {
+        "additionalProperties": true,
+        "title": "Manifest",
+        "type": "object"
+      }
+    },
+    "required": [
+      "id",
+      "pack_id",
+      "source",
+      "dataset_mode",
+      "display_label",
+      "schema_hash",
+      "content_hash",
+      "duckdb_path",
+      "parquet_dir",
+      "coverage"
+    ],
+    "title": "DatasetSnapshot",
+    "type": "object"
+  },
+  "MetricSpec": {
+    "$defs": {
+      "AggregationType": {
+        "enum": [
+          "sum",
+          "ratio_of_sums",
+          "count_distinct",
+          "point_in_time_sum",
+          "average_snapshot_sum",
+          "derived"
+        ],
+        "title": "AggregationType",
+        "type": "string"
+      },
+      "MetricCertification": {
+        "properties": {
+          "status": {
+            "$ref": "#/$defs/ValidationStatus",
+            "default": "not_checked"
+          },
+          "reference_sql": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null,
+            "title": "Reference Sql"
+          },
+          "reference_result": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null,
+            "title": "Reference Result"
+          },
+          "verified_at": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null,
+            "title": "Verified At"
+          },
+          "notes": {
+            "default": "",
+            "title": "Notes",
+            "type": "string"
+          }
+        },
+        "title": "MetricCertification",
+        "type": "object"
+      },
+      "MetricStatus": {
+        "enum": [
+          "draft",
+          "validated",
+          "published",
+          "deprecated"
+        ],
+        "title": "MetricStatus",
+        "type": "string"
+      },
+      "TimeSemantics": {
+        "enum": [
+          "period_flow",
+          "target_period",
+          "inventory_snapshot"
+        ],
+        "title": "TimeSemantics",
+        "type": "string"
+      },
+      "ValidationStatus": {
+        "enum": [
+          "pass",
+          "fail",
+          "not_checked"
+        ],
+        "title": "ValidationStatus",
+        "type": "string"
+      }
+    },
+    "properties": {
+      "id": {
+        "title": "Id",
+        "type": "string"
+      },
+      "version": {
+        "title": "Version",
+        "type": "string"
+      },
+      "status": {
+        "$ref": "#/$defs/MetricStatus",
+        "default": "draft"
+      },
+      "display_name": {
+        "title": "Display Name",
+        "type": "string"
+      },
+      "definition": {
+        "title": "Definition",
+        "type": "string"
+      },
+      "expression": {
+        "title": "Expression",
+        "type": "string"
+      },
+      "numerator_expr": {
+        "anyOf": [
+          {
+            "type": "string"
+          },
+          {
+            "type": "null"
+          }
+        ],
+        "default": null,
+        "title": "Numerator Expr"
+      },
+      "denominator_expr": {
+        "anyOf": [
+          {
+            "type": "string"
+          },
+          {
+            "type": "null"
+          }
+        ],
+        "default": null,
+        "title": "Denominator Expr"
+      },
+      "source_fields": {
+        "items": {
+          "type": "string"
+        },
+        "title": "Source Fields",
+        "type": "array"
+      },
+      "dependencies": {
+        "items": {
+          "type": "string"
+        },
+        "title": "Dependencies",
+        "type": "array"
+      },
+      "unit": {
+        "default": "currency",
+        "title": "Unit",
+        "type": "string"
+      },
+      "grain": {
+        "default": "daily",
+        "title": "Grain",
+        "type": "string"
+      },
+      "dedup_key": {
+        "anyOf": [
+          {
+            "type": "string"
+          },
+          {
+            "type": "null"
+          }
+        ],
+        "default": null,
+        "title": "Dedup Key"
+      },
+      "filters": {
+        "items": {
+          "type": "string"
+        },
+        "title": "Filters",
+        "type": "array"
+      },
+      "time_semantics": {
+        "$ref": "#/$defs/TimeSemantics",
+        "default": "period_flow"
+      },
+      "aggregation": {
+        "$ref": "#/$defs/AggregationType",
+        "default": "sum"
+      },
+      "fact": {
+        "title": "Fact",
+        "type": "string"
+      },
+      "allowed_dimensions": {
+        "items": {
+          "type": "string"
+        },
+        "title": "Allowed Dimensions",
+        "type": "array"
+      },
+      "unsupported_dimensions": {
+        "items": {
+          "type": "string"
+        },
+        "title": "Unsupported Dimensions",
+        "type": "array"
+      },
+      "currency_policy": {
+        "default": "single_currency_until_fx_validated",
+        "enum": [
+          "single_currency_until_fx_validated",
+          "single_currency_only",
+          "fx_converted_usd",
+          "currency_agnostic"
+        ],
+        "title": "Currency Policy",
+        "type": "string"
+      },
+      "requires": {
+        "items": {
+          "type": "string"
+        },
+        "title": "Requires",
+        "type": "array"
+      },
+      "positive_direction": {
+        "default": "higher_is_better",
+        "enum": [
+          "higher_is_better",
+          "lower_is_better",
+          "neutral"
+        ],
+        "title": "Positive Direction",
+        "type": "string"
+      },
+      "policy_version": {
+        "default": "v1",
+        "title": "Policy Version",
+        "type": "string"
+      },
+      "certification": {
+        "$ref": "#/$defs/MetricCertification"
+      }
+    },
+    "required": [
+      "id",
+      "version",
+      "display_name",
+      "definition",
+      "expression",
+      "fact"
+    ],
+    "title": "MetricSpec",
+    "type": "object"
+  },
+  "RelationshipSpec": {
+    "properties": {
+      "id": {
+        "title": "Id",
+        "type": "string"
+      },
+      "left_table": {
+        "title": "Left Table",
+        "type": "string"
+      },
+      "left_key": {
+        "title": "Left Key",
+        "type": "string"
+      },
+      "right_table": {
+        "title": "Right Table",
+        "type": "string"
+      },
+      "right_key": {
+        "title": "Right Key",
+        "type": "string"
+      },
+      "cardinality": {
+        "default": "many_to_one",
+        "enum": [
+          "many_to_one",
+          "one_to_one",
+          "many_to_many"
+        ],
+        "title": "Cardinality",
+        "type": "string"
+      },
+      "null_key_policy": {
+        "default": "preserve_as_unknown",
+        "enum": [
+          "preserve_as_unknown",
+          "reject",
+          "separate_bucket"
+        ],
+        "title": "Null Key Policy",
+        "type": "string"
+      },
+      "duplicate_policy": {
+        "default": "forbid_right_duplicates",
+        "enum": [
+          "forbid_right_duplicates",
+          "pre_aggregate_both"
+        ],
+        "title": "Duplicate Policy",
+        "type": "string"
+      },
+      "verified": {
+        "default": false,
+        "title": "Verified",
+        "type": "boolean"
+      },
+      "notes": {
+        "default": "",
+        "title": "Notes",
+        "type": "string"
+      }
+    },
+    "required": [
+      "id",
+      "left_table",
+      "left_key",
+      "right_table",
+      "right_key"
+    ],
+    "title": "RelationshipSpec",
+    "type": "object"
+  },
+  "QuerySpec": {
+    "$defs": {
+      "ComparisonKind": {
+        "enum": [
+          "none",
+          "previous_year_same_period",
+          "previous_period",
+          "target"
+        ],
+        "title": "ComparisonKind",
+        "type": "string"
+      },
+      "ComparisonSpec": {
+        "properties": {
+          "kind": {
+            "$ref": "#/$defs/ComparisonKind",
+            "default": "none"
+          },
+          "alignment": {
+            "default": "complete_common_period",
+            "enum": [
+              "complete_common_period",
+              "exact_calendar_shift",
+              "target_common_grain"
+            ],
+            "title": "Alignment",
+            "type": "string"
+          },
+          "scenario_key": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null,
+            "title": "Scenario Key"
+          }
+        },
+        "title": "ComparisonSpec",
+        "type": "object"
+      },
+      "CurrencyPolicy": {
+        "properties": {
+          "mode": {
+            "default": "single_currency",
+            "enum": [
+              "single_currency",
+              "fx_convert"
+            ],
+            "title": "Mode",
+            "type": "string"
+          },
+          "currency_code": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null,
+            "title": "Currency Code"
+          },
+          "rate_type": {
+            "default": "average",
+            "enum": [
+              "average",
+              "end_of_day"
+            ],
+            "title": "Rate Type",
+            "type": "string"
+          }
+        },
+        "title": "CurrencyPolicy",
+        "type": "object"
+      },
+      "FilterCondition": {
+        "properties": {
+          "dimension": {
+            "title": "Dimension",
+            "type": "string"
+          },
+          "op": {
+            "default": "eq",
+            "enum": [
+              "eq",
+              "in",
+              "neq",
+              "not_in"
+            ],
+            "title": "Op",
+            "type": "string"
+          },
+          "value": {
+            "title": "Value"
+          }
+        },
+        "required": [
+          "dimension",
+          "value"
+        ],
+        "title": "FilterCondition",
+        "type": "object"
+      },
+      "PeriodWindow": {
+        "description": "Left-closed, right-open [start, end_exclusive) date window.",
+        "properties": {
+          "start": {
+            "format": "date",
+            "title": "Start",
+            "type": "string"
+          },
+          "end_exclusive": {
+            "format": "date",
+            "title": "End Exclusive",
+            "type": "string"
+          },
+          "date_policy": {
+            "default": "verified_complete_period",
+            "title": "Date Policy",
+            "type": "string"
+          }
+        },
+        "required": [
+          "start",
+          "end_exclusive"
+        ],
+        "title": "PeriodWindow",
+        "type": "object"
+      },
+      "SortSpec": {
+        "properties": {
+          "field": {
+            "title": "Field",
+            "type": "string"
+          },
+          "direction": {
+            "default": "desc",
+            "enum": [
+              "asc",
+              "desc"
+            ],
+            "title": "Direction",
+            "type": "string"
+          }
+        },
+        "required": [
+          "field"
+        ],
+        "title": "SortSpec",
+        "type": "object"
+      }
+    },
+    "properties": {
+      "id": {
+        "anyOf": [
+          {
+            "type": "string"
+          },
+          {
+            "type": "null"
+          }
+        ],
+        "default": null,
+        "title": "Id"
+      },
+      "snapshot_id": {
+        "title": "Snapshot Id",
+        "type": "string"
+      },
+      "metrics": {
+        "items": {
+          "type": "string"
+        },
+        "minItems": 1,
+        "title": "Metrics",
+        "type": "array"
+      },
+      "metric_versions": {
+        "additionalProperties": {
+          "type": "string"
+        },
+        "title": "Metric Versions",
+        "type": "object"
+      },
+      "period": {
+        "$ref": "#/$defs/PeriodWindow"
+      },
+      "comparison": {
+        "$ref": "#/$defs/ComparisonSpec"
+      },
+      "group_by": {
+        "items": {
+          "type": "string"
+        },
+        "title": "Group By",
+        "type": "array"
+      },
+      "filters": {
+        "items": {
+          "$ref": "#/$defs/FilterCondition"
+        },
+        "title": "Filters",
+        "type": "array"
+      },
+      "currency_policy": {
+        "$ref": "#/$defs/CurrencyPolicy"
+      },
+      "sort": {
+        "anyOf": [
+          {
+            "$ref": "#/$defs/SortSpec"
+          },
+          {
+            "type": "null"
+          }
+        ],
+        "default": null
+      },
+      "limit": {
+        "default": 200,
+        "maximum": 10000,
+        "minimum": 1,
+        "title": "Limit",
+        "type": "integer"
+      },
+      "inventory_aggregation": {
+        "default": "period_end",
+        "enum": [
+          "period_end",
+          "period_average"
+        ],
+        "title": "Inventory Aggregation",
+        "type": "string"
+      },
+      "include_other_bucket": {
+        "default": false,
+        "title": "Include Other Bucket",
+        "type": "boolean"
+      },
+      "top_n": {
+        "anyOf": [
+          {
+            "maximum": 500,
+            "minimum": 1,
+            "type": "integer"
+          },
+          {
+            "type": "null"
+          }
+        ],
+        "default": null,
+        "title": "Top N"
+      }
+    },
+    "required": [
+      "snapshot_id",
+      "metrics",
+      "period"
+    ],
+    "title": "QuerySpec",
+    "type": "object"
+  },
+  "AnalysisContext": {
+    "$defs": {
+      "ComparisonKind": {
+        "enum": [
+          "none",
+          "previous_year_same_period",
+          "previous_period",
+          "target"
+        ],
+        "title": "ComparisonKind",
+        "type": "string"
+      },
+      "ComparisonSpec": {
+        "properties": {
+          "kind": {
+            "$ref": "#/$defs/ComparisonKind",
+            "default": "none"
+          },
+          "alignment": {
+            "default": "complete_common_period",
+            "enum": [
+              "complete_common_period",
+              "exact_calendar_shift",
+              "target_common_grain"
+            ],
+            "title": "Alignment",
+            "type": "string"
+          },
+          "scenario_key": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null,
+            "title": "Scenario Key"
+          }
+        },
+        "title": "ComparisonSpec",
+        "type": "object"
+      },
+      "CurrencyPolicy": {
+        "properties": {
+          "mode": {
+            "default": "single_currency",
+            "enum": [
+              "single_currency",
+              "fx_convert"
+            ],
+            "title": "Mode",
+            "type": "string"
+          },
+          "currency_code": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null,
+            "title": "Currency Code"
+          },
+          "rate_type": {
+            "default": "average",
+            "enum": [
+              "average",
+              "end_of_day"
+            ],
+            "title": "Rate Type",
+            "type": "string"
+          }
+        },
+        "title": "CurrencyPolicy",
+        "type": "object"
+      },
+      "DrillNode": {
+        "properties": {
+          "dimension": {
+            "title": "Dimension",
+            "type": "string"
+          },
+          "value": {
+            "title": "Value",
+            "type": "string"
+          },
+          "parent_total": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null,
+            "title": "Parent Total"
+          },
+          "denominator_scope": {
+            "default": "parent",
+            "enum": [
+              "global",
+              "parent"
+            ],
+            "title": "Denominator Scope",
+            "type": "string"
+          }
+        },
+        "required": [
+          "dimension",
+          "value"
+        ],
+        "title": "DrillNode",
+        "type": "object"
+      },
+      "FilterCondition": {
+        "properties": {
+          "dimension": {
+            "title": "Dimension",
+            "type": "string"
+          },
+          "op": {
+            "default": "eq",
+            "enum": [
+              "eq",
+              "in",
+              "neq",
+              "not_in"
+            ],
+            "title": "Op",
+            "type": "string"
+          },
+          "value": {
+            "title": "Value"
+          }
+        },
+        "required": [
+          "dimension",
+          "value"
+        ],
+        "title": "FilterCondition",
+        "type": "object"
+      },
+      "PeriodWindow": {
+        "description": "Left-closed, right-open [start, end_exclusive) date window.",
+        "properties": {
+          "start": {
+            "format": "date",
+            "title": "Start",
+            "type": "string"
+          },
+          "end_exclusive": {
+            "format": "date",
+            "title": "End Exclusive",
+            "type": "string"
+          },
+          "date_policy": {
+            "default": "verified_complete_period",
+            "title": "Date Policy",
+            "type": "string"
+          }
+        },
+        "required": [
+          "start",
+          "end_exclusive"
+        ],
+        "title": "PeriodWindow",
+        "type": "object"
+      },
+      "QuerySpec": {
+        "properties": {
+          "id": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null,
+            "title": "Id"
+          },
+          "snapshot_id": {
+            "title": "Snapshot Id",
+            "type": "string"
+          },
+          "metrics": {
+            "items": {
+              "type": "string"
+            },
+            "minItems": 1,
+            "title": "Metrics",
+            "type": "array"
+          },
+          "metric_versions": {
+            "additionalProperties": {
+              "type": "string"
+            },
+            "title": "Metric Versions",
+            "type": "object"
+          },
+          "period": {
+            "$ref": "#/$defs/PeriodWindow"
+          },
+          "comparison": {
+            "$ref": "#/$defs/ComparisonSpec"
+          },
+          "group_by": {
+            "items": {
+              "type": "string"
+            },
+            "title": "Group By",
+            "type": "array"
+          },
+          "filters": {
+            "items": {
+              "$ref": "#/$defs/FilterCondition"
+            },
+            "title": "Filters",
+            "type": "array"
+          },
+          "currency_policy": {
+            "$ref": "#/$defs/CurrencyPolicy"
+          },
+          "sort": {
+            "anyOf": [
+              {
+                "$ref": "#/$defs/SortSpec"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null
+          },
+          "limit": {
+            "default": 200,
+            "maximum": 10000,
+            "minimum": 1,
+            "title": "Limit",
+            "type": "integer"
+          },
+          "inventory_aggregation": {
+            "default": "period_end",
+            "enum": [
+              "period_end",
+              "period_average"
+            ],
+            "title": "Inventory Aggregation",
+            "type": "string"
+          },
+          "include_other_bucket": {
+            "default": false,
+            "title": "Include Other Bucket",
+            "type": "boolean"
+          },
+          "top_n": {
+            "anyOf": [
+              {
+                "maximum": 500,
+                "minimum": 1,
+                "type": "integer"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null,
+            "title": "Top N"
+          }
+        },
+        "required": [
+          "snapshot_id",
+          "metrics",
+          "period"
+        ],
+        "title": "QuerySpec",
+        "type": "object"
+      },
+      "SelectionScope": {
+        "properties": {
+          "dimension": {
+            "title": "Dimension",
+            "type": "string"
+          },
+          "values": {
+            "items": {
+              "type": "string"
+            },
+            "title": "Values",
+            "type": "array"
+          },
+          "source_chart_id": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null,
+            "title": "Source Chart Id"
+          }
+        },
+        "required": [
+          "dimension",
+          "values"
+        ],
+        "title": "SelectionScope",
+        "type": "object"
+      },
+      "SortSpec": {
+        "properties": {
+          "field": {
+            "title": "Field",
+            "type": "string"
+          },
+          "direction": {
+            "default": "desc",
+            "enum": [
+              "asc",
+              "desc"
+            ],
+            "title": "Direction",
+            "type": "string"
+          }
+        },
+        "required": [
+          "field"
+        ],
+        "title": "SortSpec",
+        "type": "object"
+      }
+    },
+    "properties": {
+      "project_id": {
+        "default": "contoso_ops",
+        "title": "Project Id",
+        "type": "string"
+      },
+      "thread_id": {
+        "title": "Thread Id",
+        "type": "string"
+      },
+      "branch_id": {
+        "default": "main",
+        "title": "Branch Id",
+        "type": "string"
+      },
+      "parent_branch_id": {
+        "anyOf": [
+          {
+            "type": "string"
+          },
+          {
+            "type": "null"
+          }
+        ],
+        "default": null,
+        "title": "Parent Branch Id"
+      },
+      "context_revision": {
+        "default": 1,
+        "title": "Context Revision",
+        "type": "integer"
+      },
+      "snapshot_id": {
+        "title": "Snapshot Id",
+        "type": "string"
+      },
+      "pack_id": {
+        "default": "contoso",
+        "title": "Pack Id",
+        "type": "string"
+      },
+      "query": {
+        "$ref": "#/$defs/QuerySpec"
+      },
+      "selection": {
+        "anyOf": [
+          {
+            "$ref": "#/$defs/SelectionScope"
+          },
+          {
+            "type": "null"
+          }
+        ],
+        "default": null
+      },
+      "drill_path": {
+        "items": {
+          "$ref": "#/$defs/DrillNode"
+        },
+        "title": "Drill Path",
+        "type": "array"
+      },
+      "result_refs": {
+        "items": {
+          "type": "string"
+        },
+        "title": "Result Refs",
+        "type": "array"
+      },
+      "hypotheses": {
+        "items": {
+          "type": "string"
+        },
+        "title": "Hypotheses",
+        "type": "array"
+      },
+      "updated_at": {
+        "title": "Updated At",
+        "type": "string"
+      }
+    },
+    "required": [
+      "thread_id",
+      "snapshot_id",
+      "query"
+    ],
+    "title": "AnalysisContext",
+    "type": "object"
+  },
+  "AnalysisResult": {
+    "$defs": {
+      "DatasetMode": {
+        "enum": [
+          "official_contoso",
+          "annotated_demo",
+          "synthetic_test",
+          "custom_dataset"
+        ],
+        "title": "DatasetMode",
+        "type": "string"
+      },
+      "ValidationItem": {
+        "properties": {
+          "check_name": {
+            "title": "Check Name",
+            "type": "string"
+          },
+          "category": {
+            "enum": [
+              "numeric",
+              "reference_exists",
+              "semantic_support",
+              "data_integrity",
+              "task_completeness",
+              "delivery_quality",
+              "security_guard"
+            ],
+            "title": "Category",
+            "type": "string"
+          },
+          "status": {
+            "$ref": "#/$defs/ValidationStatus",
+            "default": "not_checked"
+          },
+          "blocking": {
+            "default": false,
+            "title": "Blocking",
+            "type": "boolean"
+          },
+          "message": {
+            "default": "",
+            "title": "Message",
+            "type": "string"
+          },
+          "details": {
+            "additionalProperties": true,
+            "title": "Details",
+            "type": "object"
+          }
+        },
+        "required": [
+          "check_name",
+          "category"
+        ],
+        "title": "ValidationItem",
+        "type": "object"
+      },
+      "ValidationReport": {
+        "properties": {
+          "items": {
+            "items": {
+              "$ref": "#/$defs/ValidationItem"
+            },
+            "title": "Items",
+            "type": "array"
+          },
+          "numeric": {
+            "$ref": "#/$defs/ValidationStatus",
+            "default": "not_checked"
+          },
+          "reference_exists": {
+            "$ref": "#/$defs/ValidationStatus",
+            "default": "not_checked"
+          },
+          "semantic_support": {
+            "$ref": "#/$defs/ValidationStatus",
+            "default": "not_checked"
+          },
+          "data_integrity": {
+            "$ref": "#/$defs/ValidationStatus",
+            "default": "not_checked"
+          },
+          "task_completeness": {
+            "$ref": "#/$defs/ValidationStatus",
+            "default": "not_checked"
+          },
+          "delivery_quality": {
+            "$ref": "#/$defs/ValidationStatus",
+            "default": "not_checked"
+          },
+          "blocking_failures": {
+            "items": {
+              "type": "string"
+            },
+            "title": "Blocking Failures",
+            "type": "array"
+          },
+          "content_hash": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null,
+            "title": "Content Hash"
+          },
+          "validated_at": {
+            "title": "Validated At",
+            "type": "string"
+          }
+        },
+        "title": "ValidationReport",
+        "type": "object"
+      },
+      "ValidationStatus": {
+        "enum": [
+          "pass",
+          "fail",
+          "not_checked"
+        ],
+        "title": "ValidationStatus",
+        "type": "string"
+      }
+    },
+    "properties": {
+      "result_id": {
+        "title": "Result Id",
+        "type": "string"
+      },
+      "status": {
+        "default": "ok",
+        "enum": [
+          "ok",
+          "blocked",
+          "missing_inputs",
+          "partial",
+          "failed"
+        ],
+        "title": "Status",
+        "type": "string"
+      },
+      "snapshot_id": {
+        "title": "Snapshot Id",
+        "type": "string"
+      },
+      "dataset_mode": {
+        "$ref": "#/$defs/DatasetMode"
+      },
+      "query_hash": {
+        "title": "Query Hash",
+        "type": "string"
+      },
+      "metric_versions": {
+        "additionalProperties": {
+          "type": "string"
+        },
+        "title": "Metric Versions",
+        "type": "object"
+      },
+      "compiled_sql": {
+        "anyOf": [
+          {
+            "type": "string"
+          },
+          {
+            "type": "null"
+          }
+        ],
+        "default": null,
+        "title": "Compiled Sql"
+      },
+      "columns": {
+        "items": {
+          "type": "string"
+        },
+        "title": "Columns",
+        "type": "array"
+      },
+      "column_units": {
+        "additionalProperties": {
+          "type": "string"
+        },
+        "title": "Column Units",
+        "type": "object"
+      },
+      "row_count": {
+        "default": 0,
+        "title": "Row Count",
+        "type": "integer"
+      },
+      "truncated": {
+        "default": false,
+        "title": "Truncated",
+        "type": "boolean"
+      },
+      "rows_preview": {
+        "items": {
+          "additionalProperties": true,
+          "type": "object"
+        },
+        "title": "Rows Preview",
+        "type": "array"
+      },
+      "totals": {
+        "additionalProperties": true,
+        "title": "Totals",
+        "type": "object"
+      },
+      "artifact_uri": {
+        "anyOf": [
+          {
+            "type": "string"
+          },
+          {
+            "type": "null"
+          }
+        ],
+        "default": null,
+        "title": "Artifact Uri"
+      },
+      "exploratory": {
+        "default": false,
+        "title": "Exploratory",
+        "type": "boolean"
+      },
+      "cache_hit": {
+        "default": false,
+        "title": "Cache Hit",
+        "type": "boolean"
+      },
+      "coverage_warnings": {
+        "items": {
+          "type": "string"
+        },
+        "title": "Coverage Warnings",
+        "type": "array"
+      },
+      "missing_inputs": {
+        "items": {
+          "type": "string"
+        },
+        "title": "Missing Inputs",
+        "type": "array"
+      },
+      "blocked_reason": {
+        "anyOf": [
+          {
+            "type": "string"
+          },
+          {
+            "type": "null"
+          }
+        ],
+        "default": null,
+        "title": "Blocked Reason"
+      },
+      "suggested_alternatives": {
+        "items": {
+          "type": "string"
+        },
+        "title": "Suggested Alternatives",
+        "type": "array"
+      },
+      "validation": {
+        "$ref": "#/$defs/ValidationReport"
+      },
+      "execution_version": {
+        "default": "opsagent-exec-0.2.0",
+        "title": "Execution Version",
+        "type": "string"
+      },
+      "duration_ms": {
+        "default": 0.0,
+        "title": "Duration Ms",
+        "type": "number"
+      },
+      "created_at": {
+        "title": "Created At",
+        "type": "string"
+      }
+    },
+    "required": [
+      "result_id",
+      "snapshot_id",
+      "dataset_mode",
+      "query_hash"
+    ],
+    "title": "AnalysisResult",
+    "type": "object"
+  },
+  "EvidenceRef": {
+    "properties": {
+      "evidence_id": {
+        "title": "Evidence Id",
+        "type": "string"
+      },
+      "snapshot_id": {
+        "title": "Snapshot Id",
+        "type": "string"
+      },
+      "result_id": {
+        "title": "Result Id",
+        "type": "string"
+      },
+      "row_key": {
+        "additionalProperties": true,
+        "title": "Row Key",
+        "type": "object"
+      },
+      "column": {
+        "title": "Column",
+        "type": "string"
+      },
+      "value": {
+        "anyOf": [
+          {
+            "type": "string"
+          },
+          {
+            "type": "null"
+          }
+        ],
+        "default": null,
+        "title": "Value"
+      },
+      "unit": {
+        "default": "",
+        "title": "Unit",
+        "type": "string"
+      },
+      "operation": {
+        "default": "cell",
+        "enum": [
+          "cell",
+          "difference",
+          "ratio"
+        ],
+        "title": "Operation",
+        "type": "string"
+      },
+      "operand_columns": {
+        "items": {
+          "type": "string"
+        },
+        "title": "Operand Columns",
+        "type": "array"
+      },
+      "calculation_rule": {
+        "default": "",
+        "title": "Calculation Rule",
+        "type": "string"
+      },
+      "filters": {
+        "items": {
+          "additionalProperties": true,
+          "type": "object"
+        },
+        "title": "Filters",
+        "type": "array"
+      },
+      "period": {
+        "anyOf": [
+          {
+            "additionalProperties": true,
+            "type": "object"
+          },
+          {
+            "type": "null"
+          }
+        ],
+        "default": null,
+        "title": "Period"
+      },
+      "comparison": {
+        "anyOf": [
+          {
+            "additionalProperties": true,
+            "type": "object"
+          },
+          {
+            "type": "null"
+          }
+        ],
+        "default": null,
+        "title": "Comparison"
+      }
+    },
+    "required": [
+      "evidence_id",
+      "snapshot_id",
+      "result_id",
+      "column"
+    ],
+    "title": "EvidenceRef",
+    "type": "object"
+  },
+  "Claim": {
+    "$defs": {
+      "ClaimType": {
+        "enum": [
+          "observed_change",
+          "descriptive_contribution",
+          "candidate_explanation",
+          "scenario_assumption"
+        ],
+        "title": "ClaimType",
+        "type": "string"
+      },
+      "EvidenceRef": {
+        "properties": {
+          "evidence_id": {
+            "title": "Evidence Id",
+            "type": "string"
+          },
+          "snapshot_id": {
+            "title": "Snapshot Id",
+            "type": "string"
+          },
+          "result_id": {
+            "title": "Result Id",
+            "type": "string"
+          },
+          "row_key": {
+            "additionalProperties": true,
+            "title": "Row Key",
+            "type": "object"
+          },
+          "column": {
+            "title": "Column",
+            "type": "string"
+          },
+          "value": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null,
+            "title": "Value"
+          },
+          "unit": {
+            "default": "",
+            "title": "Unit",
+            "type": "string"
+          },
+          "operation": {
+            "default": "cell",
+            "enum": [
+              "cell",
+              "difference",
+              "ratio"
+            ],
+            "title": "Operation",
+            "type": "string"
+          },
+          "operand_columns": {
+            "items": {
+              "type": "string"
+            },
+            "title": "Operand Columns",
+            "type": "array"
+          },
+          "calculation_rule": {
+            "default": "",
+            "title": "Calculation Rule",
+            "type": "string"
+          },
+          "filters": {
+            "items": {
+              "additionalProperties": true,
+              "type": "object"
+            },
+            "title": "Filters",
+            "type": "array"
+          },
+          "period": {
+            "anyOf": [
+              {
+                "additionalProperties": true,
+                "type": "object"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null,
+            "title": "Period"
+          },
+          "comparison": {
+            "anyOf": [
+              {
+                "additionalProperties": true,
+                "type": "object"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null,
+            "title": "Comparison"
+          }
+        },
+        "required": [
+          "evidence_id",
+          "snapshot_id",
+          "result_id",
+          "column"
+        ],
+        "title": "EvidenceRef",
+        "type": "object"
+      },
+      "ValidationStatus": {
+        "enum": [
+          "pass",
+          "fail",
+          "not_checked"
+        ],
+        "title": "ValidationStatus",
+        "type": "string"
+      }
+    },
+    "properties": {
+      "claim_id": {
+        "title": "Claim Id",
+        "type": "string"
+      },
+      "claim_type": {
+        "$ref": "#/$defs/ClaimType"
+      },
+      "text": {
+        "title": "Text",
+        "type": "string"
+      },
+      "numeric_value": {
+        "anyOf": [
+          {
+            "type": "string"
+          },
+          {
+            "type": "null"
+          }
+        ],
+        "default": null,
+        "title": "Numeric Value"
+      },
+      "unit": {
+        "anyOf": [
+          {
+            "type": "string"
+          },
+          {
+            "type": "null"
+          }
+        ],
+        "default": null,
+        "title": "Unit"
+      },
+      "evidence_refs": {
+        "items": {
+          "$ref": "#/$defs/EvidenceRef"
+        },
+        "title": "Evidence Refs",
+        "type": "array"
+      },
+      "support_status": {
+        "$ref": "#/$defs/ValidationStatus",
+        "default": "not_checked"
+      },
+      "validation": {
+        "additionalProperties": {
+          "$ref": "#/$defs/ValidationStatus"
+        },
+        "title": "Validation",
+        "type": "object"
+      },
+      "author": {
+        "default": "agent",
+        "enum": [
+          "agent",
+          "user"
+        ],
+        "title": "Author",
+        "type": "string"
+      },
+      "needs_review": {
+        "default": false,
+        "title": "Needs Review",
+        "type": "boolean"
+      },
+      "stale": {
+        "default": false,
+        "title": "Stale",
+        "type": "boolean"
+      }
+    },
+    "required": [
+      "claim_id",
+      "claim_type",
+      "text"
+    ],
+    "title": "Claim",
+    "type": "object"
+  },
+  "ChartSpec": {
+    "$defs": {
+      "ChartEditorPolicy": {
+        "properties": {
+          "allowed_fields": {
+            "items": {
+              "type": "string"
+            },
+            "title": "Allowed Fields",
+            "type": "array"
+          },
+          "data_values_editable": {
+            "default": false,
+            "title": "Data Values Editable",
+            "type": "boolean"
+          }
+        },
+        "title": "ChartEditorPolicy",
+        "type": "object"
+      },
+      "ChartEncoding": {
+        "properties": {
+          "x": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null,
+            "title": "X"
+          },
+          "y": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null,
+            "title": "Y"
+          },
+          "y_secondary": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null,
+            "title": "Y Secondary"
+          },
+          "series": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null,
+            "title": "Series"
+          },
+          "color": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null,
+            "title": "Color"
+          },
+          "size": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null,
+            "title": "Size"
+          }
+        },
+        "title": "ChartEncoding",
+        "type": "object"
+      },
+      "ChartStyle": {
+        "properties": {
+          "title": {
+            "title": "Title",
+            "type": "string"
+          },
+          "subtitle": {
+            "default": "",
+            "title": "Subtitle",
+            "type": "string"
+          },
+          "number_format": {
+            "default": "currency_0dp",
+            "enum": [
+              "currency_0dp",
+              "currency_2dp",
+              "percent_1dp",
+              "integer",
+              "decimal_2dp"
+            ],
+            "title": "Number Format",
+            "type": "string"
+          },
+          "legend": {
+            "default": true,
+            "title": "Legend",
+            "type": "boolean"
+          },
+          "colors": {
+            "items": {
+              "type": "string"
+            },
+            "title": "Colors",
+            "type": "array"
+          },
+          "show_data_labels": {
+            "default": false,
+            "title": "Show Data Labels",
+            "type": "boolean"
+          },
+          "hidden_series": {
+            "items": {
+              "type": "string"
+            },
+            "title": "Hidden Series",
+            "type": "array"
+          }
+        },
+        "required": [
+          "title"
+        ],
+        "title": "ChartStyle",
+        "type": "object"
+      },
+      "ChartType": {
+        "enum": [
+          "line",
+          "bar",
+          "stacked_bar",
+          "waterfall",
+          "scatter",
+          "heatmap",
+          "table"
+        ],
+        "title": "ChartType",
+        "type": "string"
+      },
+      "ComparisonKind": {
+        "enum": [
+          "none",
+          "previous_year_same_period",
+          "previous_period",
+          "target"
+        ],
+        "title": "ComparisonKind",
+        "type": "string"
+      },
+      "ComparisonSpec": {
+        "properties": {
+          "kind": {
+            "$ref": "#/$defs/ComparisonKind",
+            "default": "none"
+          },
+          "alignment": {
+            "default": "complete_common_period",
+            "enum": [
+              "complete_common_period",
+              "exact_calendar_shift",
+              "target_common_grain"
+            ],
+            "title": "Alignment",
+            "type": "string"
+          },
+          "scenario_key": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null,
+            "title": "Scenario Key"
+          }
+        },
+        "title": "ComparisonSpec",
+        "type": "object"
+      },
+      "CurrencyPolicy": {
+        "properties": {
+          "mode": {
+            "default": "single_currency",
+            "enum": [
+              "single_currency",
+              "fx_convert"
+            ],
+            "title": "Mode",
+            "type": "string"
+          },
+          "currency_code": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null,
+            "title": "Currency Code"
+          },
+          "rate_type": {
+            "default": "average",
+            "enum": [
+              "average",
+              "end_of_day"
+            ],
+            "title": "Rate Type",
+            "type": "string"
+          }
+        },
+        "title": "CurrencyPolicy",
+        "type": "object"
+      },
+      "FilterCondition": {
+        "properties": {
+          "dimension": {
+            "title": "Dimension",
+            "type": "string"
+          },
+          "op": {
+            "default": "eq",
+            "enum": [
+              "eq",
+              "in",
+              "neq",
+              "not_in"
+            ],
+            "title": "Op",
+            "type": "string"
+          },
+          "value": {
+            "title": "Value"
+          }
+        },
+        "required": [
+          "dimension",
+          "value"
+        ],
+        "title": "FilterCondition",
+        "type": "object"
+      },
+      "PeriodWindow": {
+        "description": "Left-closed, right-open [start, end_exclusive) date window.",
+        "properties": {
+          "start": {
+            "format": "date",
+            "title": "Start",
+            "type": "string"
+          },
+          "end_exclusive": {
+            "format": "date",
+            "title": "End Exclusive",
+            "type": "string"
+          },
+          "date_policy": {
+            "default": "verified_complete_period",
+            "title": "Date Policy",
+            "type": "string"
+          }
+        },
+        "required": [
+          "start",
+          "end_exclusive"
+        ],
+        "title": "PeriodWindow",
+        "type": "object"
+      },
+      "QuerySpec": {
+        "properties": {
+          "id": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null,
+            "title": "Id"
+          },
+          "snapshot_id": {
+            "title": "Snapshot Id",
+            "type": "string"
+          },
+          "metrics": {
+            "items": {
+              "type": "string"
+            },
+            "minItems": 1,
+            "title": "Metrics",
+            "type": "array"
+          },
+          "metric_versions": {
+            "additionalProperties": {
+              "type": "string"
+            },
+            "title": "Metric Versions",
+            "type": "object"
+          },
+          "period": {
+            "$ref": "#/$defs/PeriodWindow"
+          },
+          "comparison": {
+            "$ref": "#/$defs/ComparisonSpec"
+          },
+          "group_by": {
+            "items": {
+              "type": "string"
+            },
+            "title": "Group By",
+            "type": "array"
+          },
+          "filters": {
+            "items": {
+              "$ref": "#/$defs/FilterCondition"
+            },
+            "title": "Filters",
+            "type": "array"
+          },
+          "currency_policy": {
+            "$ref": "#/$defs/CurrencyPolicy"
+          },
+          "sort": {
+            "anyOf": [
+              {
+                "$ref": "#/$defs/SortSpec"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null
+          },
+          "limit": {
+            "default": 200,
+            "maximum": 10000,
+            "minimum": 1,
+            "title": "Limit",
+            "type": "integer"
+          },
+          "inventory_aggregation": {
+            "default": "period_end",
+            "enum": [
+              "period_end",
+              "period_average"
+            ],
+            "title": "Inventory Aggregation",
+            "type": "string"
+          },
+          "include_other_bucket": {
+            "default": false,
+            "title": "Include Other Bucket",
+            "type": "boolean"
+          },
+          "top_n": {
+            "anyOf": [
+              {
+                "maximum": 500,
+                "minimum": 1,
+                "type": "integer"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null,
+            "title": "Top N"
+          }
+        },
+        "required": [
+          "snapshot_id",
+          "metrics",
+          "period"
+        ],
+        "title": "QuerySpec",
+        "type": "object"
+      },
+      "SelectionScope": {
+        "properties": {
+          "dimension": {
+            "title": "Dimension",
+            "type": "string"
+          },
+          "values": {
+            "items": {
+              "type": "string"
+            },
+            "title": "Values",
+            "type": "array"
+          },
+          "source_chart_id": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null,
+            "title": "Source Chart Id"
+          }
+        },
+        "required": [
+          "dimension",
+          "values"
+        ],
+        "title": "SelectionScope",
+        "type": "object"
+      },
+      "SortSpec": {
+        "properties": {
+          "field": {
+            "title": "Field",
+            "type": "string"
+          },
+          "direction": {
+            "default": "desc",
+            "enum": [
+              "asc",
+              "desc"
+            ],
+            "title": "Direction",
+            "type": "string"
+          }
+        },
+        "required": [
+          "field"
+        ],
+        "title": "SortSpec",
+        "type": "object"
+      }
+    },
+    "properties": {
+      "chart_id": {
+        "title": "Chart Id",
+        "type": "string"
+      },
+      "revision": {
+        "default": 1,
+        "title": "Revision",
+        "type": "integer"
+      },
+      "type": {
+        "$ref": "#/$defs/ChartType",
+        "default": "bar"
+      },
+      "query": {
+        "$ref": "#/$defs/QuerySpec"
+      },
+      "result_id": {
+        "anyOf": [
+          {
+            "type": "string"
+          },
+          {
+            "type": "null"
+          }
+        ],
+        "default": null,
+        "title": "Result Id"
+      },
+      "context_revision": {
+        "default": 1,
+        "title": "Context Revision",
+        "type": "integer"
+      },
+      "encoding": {
+        "$ref": "#/$defs/ChartEncoding"
+      },
+      "style": {
+        "$ref": "#/$defs/ChartStyle"
+      },
+      "selection": {
+        "anyOf": [
+          {
+            "$ref": "#/$defs/SelectionScope"
+          },
+          {
+            "type": "null"
+          }
+        ],
+        "default": null
+      },
+      "editor": {
+        "$ref": "#/$defs/ChartEditorPolicy"
+      },
+      "status": {
+        "default": "waiting_for_data",
+        "enum": [
+          "ready",
+          "stale",
+          "waiting_for_data",
+          "blocked"
+        ],
+        "title": "Status",
+        "type": "string"
+      },
+      "annotations": {
+        "items": {
+          "additionalProperties": true,
+          "type": "object"
+        },
+        "title": "Annotations",
+        "type": "array"
+      }
+    },
+    "required": [
+      "chart_id",
+      "query",
+      "encoding",
+      "style"
+    ],
+    "title": "ChartSpec",
+    "type": "object"
+  },
+  "ScenarioSpec": {
+    "$defs": {
+      "ScenarioAssumption": {
+        "properties": {
+          "variable": {
+            "title": "Variable",
+            "type": "string"
+          },
+          "value": {
+            "anyOf": [
+              {},
+              {
+                "type": "null"
+              }
+            ],
+            "default": null,
+            "title": "Value"
+          },
+          "unit": {
+            "default": "",
+            "title": "Unit",
+            "type": "string"
+          },
+          "source": {
+            "default": "user_input",
+            "enum": [
+              "user_input",
+              "explicit_scenario_assumption",
+              "baseline_frozen"
+            ],
+            "title": "Source",
+            "type": "string"
+          },
+          "bounds": {
+            "anyOf": [
+              {
+                "maxItems": 2,
+                "minItems": 2,
+                "prefixItems": [
+                  {
+                    "type": "number"
+                  },
+                  {
+                    "type": "number"
+                  }
+                ],
+                "type": "array"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null,
+            "title": "Bounds"
+          },
+          "note": {
+            "default": "",
+            "title": "Note",
+            "type": "string"
+          }
+        },
+        "required": [
+          "variable"
+        ],
+        "title": "ScenarioAssumption",
+        "type": "object"
+      }
+    },
+    "properties": {
+      "scenario_id": {
+        "title": "Scenario Id",
+        "type": "string"
+      },
+      "name": {
+        "default": "替代情景",
+        "title": "Name",
+        "type": "string"
+      },
+      "baseline_result_id": {
+        "title": "Baseline Result Id",
+        "type": "string"
+      },
+      "snapshot_id": {
+        "title": "Snapshot Id",
+        "type": "string"
+      },
+      "formula_version": {
+        "default": "unit_economics_v1",
+        "title": "Formula Version",
+        "type": "string"
+      },
+      "baseline_units": {
+        "anyOf": [
+          {
+            "type": "string"
+          },
+          {
+            "type": "null"
+          }
+        ],
+        "default": null,
+        "title": "Baseline Units"
+      },
+      "baseline_revenue": {
+        "anyOf": [
+          {
+            "type": "string"
+          },
+          {
+            "type": "null"
+          }
+        ],
+        "default": null,
+        "title": "Baseline Revenue"
+      },
+      "baseline_cogs": {
+        "anyOf": [
+          {
+            "type": "string"
+          },
+          {
+            "type": "null"
+          }
+        ],
+        "default": null,
+        "title": "Baseline Cogs"
+      },
+      "fixed_cost": {
+        "anyOf": [
+          {
+            "type": "string"
+          },
+          {
+            "type": "null"
+          }
+        ],
+        "default": null,
+        "title": "Fixed Cost"
+      },
+      "extra_campaign_cost": {
+        "anyOf": [
+          {
+            "type": "string"
+          },
+          {
+            "type": "null"
+          }
+        ],
+        "default": null,
+        "title": "Extra Campaign Cost"
+      },
+      "unit_cost_change_pct": {
+        "default": 0.0,
+        "maximum": 5.0,
+        "minimum": -0.9,
+        "title": "Unit Cost Change Pct",
+        "type": "number"
+      },
+      "price_change_pct": {
+        "default": 0.0,
+        "maximum": 5.0,
+        "minimum": -0.9,
+        "title": "Price Change Pct",
+        "type": "number"
+      },
+      "volume_change_pct": {
+        "anyOf": [
+          {
+            "maximum": 10.0,
+            "minimum": -1.0,
+            "type": "number"
+          },
+          {
+            "type": "null"
+          }
+        ],
+        "default": null,
+        "title": "Volume Change Pct"
+      },
+      "volume_response_mode": {
+        "default": "constant_volume",
+        "enum": [
+          "constant_volume",
+          "explicit_volume_change",
+          "constant_elasticity"
+        ],
+        "title": "Volume Response Mode",
+        "type": "string"
+      },
+      "price_elasticity": {
+        "anyOf": [
+          {
+            "maximum": 0.0,
+            "minimum": -10.0,
+            "type": "number"
+          },
+          {
+            "type": "null"
+          }
+        ],
+        "default": null,
+        "title": "Price Elasticity"
+      },
+      "elasticity_source": {
+        "anyOf": [
+          {
+            "type": "string"
+          },
+          {
+            "type": "null"
+          }
+        ],
+        "default": null,
+        "title": "Elasticity Source"
+      },
+      "assumptions": {
+        "items": {
+          "$ref": "#/$defs/ScenarioAssumption"
+        },
+        "title": "Assumptions",
+        "type": "array"
+      },
+      "output_kind": {
+        "const": "conditional_scenario_not_forecast",
+        "default": "conditional_scenario_not_forecast",
+        "title": "Output Kind",
+        "type": "string"
+      },
+      "actuals_mutable": {
+        "const": false,
+        "default": false,
+        "title": "Actuals Mutable",
+        "type": "boolean"
+      }
+    },
+    "required": [
+      "scenario_id",
+      "baseline_result_id",
+      "snapshot_id"
+    ],
+    "title": "ScenarioSpec",
+    "type": "object"
+  },
+  "ScenarioResult": {
+    "$defs": {
+      "BreakevenResult": {
+        "properties": {
+          "feasible": {
+            "title": "Feasible",
+            "type": "boolean"
+          },
+          "unit_contribution_margin": {
+            "title": "Unit Contribution Margin",
+            "type": "string"
+          },
+          "fixed_cost": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null,
+            "title": "Fixed Cost"
+          },
+          "breakeven_units": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null,
+            "title": "Breakeven Units"
+          },
+          "breakeven_revenue": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null,
+            "title": "Breakeven Revenue"
+          },
+          "reason": {
+            "default": "",
+            "title": "Reason",
+            "type": "string"
+          }
+        },
+        "required": [
+          "feasible",
+          "unit_contribution_margin"
+        ],
+        "title": "BreakevenResult",
+        "type": "object"
+      },
+      "Claim": {
+        "properties": {
+          "claim_id": {
+            "title": "Claim Id",
+            "type": "string"
+          },
+          "claim_type": {
+            "$ref": "#/$defs/ClaimType"
+          },
+          "text": {
+            "title": "Text",
+            "type": "string"
+          },
+          "numeric_value": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null,
+            "title": "Numeric Value"
+          },
+          "unit": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null,
+            "title": "Unit"
+          },
+          "evidence_refs": {
+            "items": {
+              "$ref": "#/$defs/EvidenceRef"
+            },
+            "title": "Evidence Refs",
+            "type": "array"
+          },
+          "support_status": {
+            "$ref": "#/$defs/ValidationStatus",
+            "default": "not_checked"
+          },
+          "validation": {
+            "additionalProperties": {
+              "$ref": "#/$defs/ValidationStatus"
+            },
+            "title": "Validation",
+            "type": "object"
+          },
+          "author": {
+            "default": "agent",
+            "enum": [
+              "agent",
+              "user"
+            ],
+            "title": "Author",
+            "type": "string"
+          },
+          "needs_review": {
+            "default": false,
+            "title": "Needs Review",
+            "type": "boolean"
+          },
+          "stale": {
+            "default": false,
+            "title": "Stale",
+            "type": "boolean"
+          }
+        },
+        "required": [
+          "claim_id",
+          "claim_type",
+          "text"
+        ],
+        "title": "Claim",
+        "type": "object"
+      },
+      "ClaimType": {
+        "enum": [
+          "observed_change",
+          "descriptive_contribution",
+          "candidate_explanation",
+          "scenario_assumption"
+        ],
+        "title": "ClaimType",
+        "type": "string"
+      },
+      "EvidenceRef": {
+        "properties": {
+          "evidence_id": {
+            "title": "Evidence Id",
+            "type": "string"
+          },
+          "snapshot_id": {
+            "title": "Snapshot Id",
+            "type": "string"
+          },
+          "result_id": {
+            "title": "Result Id",
+            "type": "string"
+          },
+          "row_key": {
+            "additionalProperties": true,
+            "title": "Row Key",
+            "type": "object"
+          },
+          "column": {
+            "title": "Column",
+            "type": "string"
+          },
+          "value": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null,
+            "title": "Value"
+          },
+          "unit": {
+            "default": "",
+            "title": "Unit",
+            "type": "string"
+          },
+          "operation": {
+            "default": "cell",
+            "enum": [
+              "cell",
+              "difference",
+              "ratio"
+            ],
+            "title": "Operation",
+            "type": "string"
+          },
+          "operand_columns": {
+            "items": {
+              "type": "string"
+            },
+            "title": "Operand Columns",
+            "type": "array"
+          },
+          "calculation_rule": {
+            "default": "",
+            "title": "Calculation Rule",
+            "type": "string"
+          },
+          "filters": {
+            "items": {
+              "additionalProperties": true,
+              "type": "object"
+            },
+            "title": "Filters",
+            "type": "array"
+          },
+          "period": {
+            "anyOf": [
+              {
+                "additionalProperties": true,
+                "type": "object"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null,
+            "title": "Period"
+          },
+          "comparison": {
+            "anyOf": [
+              {
+                "additionalProperties": true,
+                "type": "object"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null,
+            "title": "Comparison"
+          }
+        },
+        "required": [
+          "evidence_id",
+          "snapshot_id",
+          "result_id",
+          "column"
+        ],
+        "title": "EvidenceRef",
+        "type": "object"
+      },
+      "ScenarioAssumption": {
+        "properties": {
+          "variable": {
+            "title": "Variable",
+            "type": "string"
+          },
+          "value": {
+            "anyOf": [
+              {},
+              {
+                "type": "null"
+              }
+            ],
+            "default": null,
+            "title": "Value"
+          },
+          "unit": {
+            "default": "",
+            "title": "Unit",
+            "type": "string"
+          },
+          "source": {
+            "default": "user_input",
+            "enum": [
+              "user_input",
+              "explicit_scenario_assumption",
+              "baseline_frozen"
+            ],
+            "title": "Source",
+            "type": "string"
+          },
+          "bounds": {
+            "anyOf": [
+              {
+                "maxItems": 2,
+                "minItems": 2,
+                "prefixItems": [
+                  {
+                    "type": "number"
+                  },
+                  {
+                    "type": "number"
+                  }
+                ],
+                "type": "array"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null,
+            "title": "Bounds"
+          },
+          "note": {
+            "default": "",
+            "title": "Note",
+            "type": "string"
+          }
+        },
+        "required": [
+          "variable"
+        ],
+        "title": "ScenarioAssumption",
+        "type": "object"
+      },
+      "ValidationStatus": {
+        "enum": [
+          "pass",
+          "fail",
+          "not_checked"
+        ],
+        "title": "ValidationStatus",
+        "type": "string"
+      }
+    },
+    "properties": {
+      "scenario_id": {
+        "title": "Scenario Id",
+        "type": "string"
+      },
+      "status": {
+        "default": "ok",
+        "enum": [
+          "ok",
+          "missing_inputs",
+          "invalid_bounds"
+        ],
+        "title": "Status",
+        "type": "string"
+      },
+      "formula_version": {
+        "title": "Formula Version",
+        "type": "string"
+      },
+      "output_kind": {
+        "const": "conditional_scenario_not_forecast",
+        "default": "conditional_scenario_not_forecast",
+        "title": "Output Kind",
+        "type": "string"
+      },
+      "actuals_mutable": {
+        "const": false,
+        "default": false,
+        "title": "Actuals Mutable",
+        "type": "boolean"
+      },
+      "baseline_result_id": {
+        "title": "Baseline Result Id",
+        "type": "string"
+      },
+      "snapshot_id": {
+        "title": "Snapshot Id",
+        "type": "string"
+      },
+      "baseline_metrics": {
+        "additionalProperties": {
+          "type": "string"
+        },
+        "title": "Baseline Metrics",
+        "type": "object"
+      },
+      "scenario_metrics": {
+        "additionalProperties": {
+          "type": "string"
+        },
+        "title": "Scenario Metrics",
+        "type": "object"
+      },
+      "deltas": {
+        "additionalProperties": {
+          "type": "string"
+        },
+        "title": "Deltas",
+        "type": "object"
+      },
+      "assumptions_used": {
+        "items": {
+          "$ref": "#/$defs/ScenarioAssumption"
+        },
+        "title": "Assumptions Used",
+        "type": "array"
+      },
+      "limitations": {
+        "items": {
+          "type": "string"
+        },
+        "title": "Limitations",
+        "type": "array"
+      },
+      "missing_inputs": {
+        "items": {
+          "type": "string"
+        },
+        "title": "Missing Inputs",
+        "type": "array"
+      },
+      "breakeven": {
+        "anyOf": [
+          {
+            "$ref": "#/$defs/BreakevenResult"
+          },
+          {
+            "type": "null"
+          }
+        ],
+        "default": null
+      },
+      "sensitivity_grid": {
+        "items": {
+          "additionalProperties": true,
+          "type": "object"
+        },
+        "title": "Sensitivity Grid",
+        "type": "array"
+      },
+      "claims": {
+        "items": {
+          "$ref": "#/$defs/Claim"
+        },
+        "title": "Claims",
+        "type": "array"
+      }
+    },
+    "required": [
+      "scenario_id",
+      "formula_version",
+      "baseline_result_id",
+      "snapshot_id"
+    ],
+    "title": "ScenarioResult",
+    "type": "object"
+  },
+  "DiagnosticResult": {
+    "$defs": {
+      "Claim": {
+        "properties": {
+          "claim_id": {
+            "title": "Claim Id",
+            "type": "string"
+          },
+          "claim_type": {
+            "$ref": "#/$defs/ClaimType"
+          },
+          "text": {
+            "title": "Text",
+            "type": "string"
+          },
+          "numeric_value": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null,
+            "title": "Numeric Value"
+          },
+          "unit": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null,
+            "title": "Unit"
+          },
+          "evidence_refs": {
+            "items": {
+              "$ref": "#/$defs/EvidenceRef"
+            },
+            "title": "Evidence Refs",
+            "type": "array"
+          },
+          "support_status": {
+            "$ref": "#/$defs/ValidationStatus",
+            "default": "not_checked"
+          },
+          "validation": {
+            "additionalProperties": {
+              "$ref": "#/$defs/ValidationStatus"
+            },
+            "title": "Validation",
+            "type": "object"
+          },
+          "author": {
+            "default": "agent",
+            "enum": [
+              "agent",
+              "user"
+            ],
+            "title": "Author",
+            "type": "string"
+          },
+          "needs_review": {
+            "default": false,
+            "title": "Needs Review",
+            "type": "boolean"
+          },
+          "stale": {
+            "default": false,
+            "title": "Stale",
+            "type": "boolean"
+          }
+        },
+        "required": [
+          "claim_id",
+          "claim_type",
+          "text"
+        ],
+        "title": "Claim",
+        "type": "object"
+      },
+      "ClaimType": {
+        "enum": [
+          "observed_change",
+          "descriptive_contribution",
+          "candidate_explanation",
+          "scenario_assumption"
+        ],
+        "title": "ClaimType",
+        "type": "string"
+      },
+      "EvidenceRef": {
+        "properties": {
+          "evidence_id": {
+            "title": "Evidence Id",
+            "type": "string"
+          },
+          "snapshot_id": {
+            "title": "Snapshot Id",
+            "type": "string"
+          },
+          "result_id": {
+            "title": "Result Id",
+            "type": "string"
+          },
+          "row_key": {
+            "additionalProperties": true,
+            "title": "Row Key",
+            "type": "object"
+          },
+          "column": {
+            "title": "Column",
+            "type": "string"
+          },
+          "value": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null,
+            "title": "Value"
+          },
+          "unit": {
+            "default": "",
+            "title": "Unit",
+            "type": "string"
+          },
+          "operation": {
+            "default": "cell",
+            "enum": [
+              "cell",
+              "difference",
+              "ratio"
+            ],
+            "title": "Operation",
+            "type": "string"
+          },
+          "operand_columns": {
+            "items": {
+              "type": "string"
+            },
+            "title": "Operand Columns",
+            "type": "array"
+          },
+          "calculation_rule": {
+            "default": "",
+            "title": "Calculation Rule",
+            "type": "string"
+          },
+          "filters": {
+            "items": {
+              "additionalProperties": true,
+              "type": "object"
+            },
+            "title": "Filters",
+            "type": "array"
+          },
+          "period": {
+            "anyOf": [
+              {
+                "additionalProperties": true,
+                "type": "object"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null,
+            "title": "Period"
+          },
+          "comparison": {
+            "anyOf": [
+              {
+                "additionalProperties": true,
+                "type": "object"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null,
+            "title": "Comparison"
+          }
+        },
+        "required": [
+          "evidence_id",
+          "snapshot_id",
+          "result_id",
+          "column"
+        ],
+        "title": "EvidenceRef",
+        "type": "object"
+      },
+      "ValidationStatus": {
+        "enum": [
+          "pass",
+          "fail",
+          "not_checked"
+        ],
+        "title": "ValidationStatus",
+        "type": "string"
+      }
+    },
+    "properties": {
+      "diagnostic_id": {
+        "title": "Diagnostic Id",
+        "type": "string"
+      },
+      "method": {
+        "enum": [
+          "dimension_variance",
+          "symmetric_price_volume_cost",
+          "shapley_volume_price_mix",
+          "target_gap_waterfall",
+          "inventory_risk_clues",
+          "same_store_split"
+        ],
+        "title": "Method",
+        "type": "string"
+      },
+      "method_version": {
+        "default": "1.0",
+        "title": "Method Version",
+        "type": "string"
+      },
+      "status": {
+        "default": "ok",
+        "enum": [
+          "ok",
+          "partial",
+          "blocked",
+          "missing_inputs"
+        ],
+        "title": "Status",
+        "type": "string"
+      },
+      "snapshot_id": {
+        "title": "Snapshot Id",
+        "type": "string"
+      },
+      "source_result_ids": {
+        "items": {
+          "type": "string"
+        },
+        "title": "Source Result Ids",
+        "type": "array"
+      },
+      "scope_description": {
+        "default": "",
+        "title": "Scope Description",
+        "type": "string"
+      },
+      "denominator_scope": {
+        "default": "global",
+        "enum": [
+          "global",
+          "parent"
+        ],
+        "title": "Denominator Scope",
+        "type": "string"
+      },
+      "summary": {
+        "additionalProperties": true,
+        "title": "Summary",
+        "type": "object"
+      },
+      "rows": {
+        "items": {
+          "additionalProperties": true,
+          "type": "object"
+        },
+        "title": "Rows",
+        "type": "array"
+      },
+      "residual": {
+        "default": "0",
+        "title": "Residual",
+        "type": "string"
+      },
+      "residual_within_tolerance": {
+        "default": true,
+        "title": "Residual Within Tolerance",
+        "type": "boolean"
+      },
+      "causal_claim_allowed": {
+        "default": false,
+        "title": "Causal Claim Allowed",
+        "type": "boolean"
+      },
+      "warnings": {
+        "items": {
+          "type": "string"
+        },
+        "title": "Warnings",
+        "type": "array"
+      },
+      "blocked_reason": {
+        "anyOf": [
+          {
+            "type": "string"
+          },
+          {
+            "type": "null"
+          }
+        ],
+        "default": null,
+        "title": "Blocked Reason"
+      },
+      "evidence_refs": {
+        "items": {
+          "$ref": "#/$defs/EvidenceRef"
+        },
+        "title": "Evidence Refs",
+        "type": "array"
+      },
+      "claims": {
+        "items": {
+          "$ref": "#/$defs/Claim"
+        },
+        "title": "Claims",
+        "type": "array"
+      }
+    },
+    "required": [
+      "diagnostic_id",
+      "method",
+      "snapshot_id"
+    ],
+    "title": "DiagnosticResult",
+    "type": "object"
+  },
+  "AnalysisBundle": {
+    "$defs": {
+      "AnalysisContext": {
+        "properties": {
+          "project_id": {
+            "default": "contoso_ops",
+            "title": "Project Id",
+            "type": "string"
+          },
+          "thread_id": {
+            "title": "Thread Id",
+            "type": "string"
+          },
+          "branch_id": {
+            "default": "main",
+            "title": "Branch Id",
+            "type": "string"
+          },
+          "parent_branch_id": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null,
+            "title": "Parent Branch Id"
+          },
+          "context_revision": {
+            "default": 1,
+            "title": "Context Revision",
+            "type": "integer"
+          },
+          "snapshot_id": {
+            "title": "Snapshot Id",
+            "type": "string"
+          },
+          "pack_id": {
+            "default": "contoso",
+            "title": "Pack Id",
+            "type": "string"
+          },
+          "query": {
+            "$ref": "#/$defs/QuerySpec"
+          },
+          "selection": {
+            "anyOf": [
+              {
+                "$ref": "#/$defs/SelectionScope"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null
+          },
+          "drill_path": {
+            "items": {
+              "$ref": "#/$defs/DrillNode"
+            },
+            "title": "Drill Path",
+            "type": "array"
+          },
+          "result_refs": {
+            "items": {
+              "type": "string"
+            },
+            "title": "Result Refs",
+            "type": "array"
+          },
+          "hypotheses": {
+            "items": {
+              "type": "string"
+            },
+            "title": "Hypotheses",
+            "type": "array"
+          },
+          "updated_at": {
+            "title": "Updated At",
+            "type": "string"
+          }
+        },
+        "required": [
+          "thread_id",
+          "snapshot_id",
+          "query"
+        ],
+        "title": "AnalysisContext",
+        "type": "object"
+      },
+      "AnalysisResult": {
+        "properties": {
+          "result_id": {
+            "title": "Result Id",
+            "type": "string"
+          },
+          "status": {
+            "default": "ok",
+            "enum": [
+              "ok",
+              "blocked",
+              "missing_inputs",
+              "partial",
+              "failed"
+            ],
+            "title": "Status",
+            "type": "string"
+          },
+          "snapshot_id": {
+            "title": "Snapshot Id",
+            "type": "string"
+          },
+          "dataset_mode": {
+            "$ref": "#/$defs/DatasetMode"
+          },
+          "query_hash": {
+            "title": "Query Hash",
+            "type": "string"
+          },
+          "metric_versions": {
+            "additionalProperties": {
+              "type": "string"
+            },
+            "title": "Metric Versions",
+            "type": "object"
+          },
+          "compiled_sql": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null,
+            "title": "Compiled Sql"
+          },
+          "columns": {
+            "items": {
+              "type": "string"
+            },
+            "title": "Columns",
+            "type": "array"
+          },
+          "column_units": {
+            "additionalProperties": {
+              "type": "string"
+            },
+            "title": "Column Units",
+            "type": "object"
+          },
+          "row_count": {
+            "default": 0,
+            "title": "Row Count",
+            "type": "integer"
+          },
+          "truncated": {
+            "default": false,
+            "title": "Truncated",
+            "type": "boolean"
+          },
+          "rows_preview": {
+            "items": {
+              "additionalProperties": true,
+              "type": "object"
+            },
+            "title": "Rows Preview",
+            "type": "array"
+          },
+          "totals": {
+            "additionalProperties": true,
+            "title": "Totals",
+            "type": "object"
+          },
+          "artifact_uri": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null,
+            "title": "Artifact Uri"
+          },
+          "exploratory": {
+            "default": false,
+            "title": "Exploratory",
+            "type": "boolean"
+          },
+          "cache_hit": {
+            "default": false,
+            "title": "Cache Hit",
+            "type": "boolean"
+          },
+          "coverage_warnings": {
+            "items": {
+              "type": "string"
+            },
+            "title": "Coverage Warnings",
+            "type": "array"
+          },
+          "missing_inputs": {
+            "items": {
+              "type": "string"
+            },
+            "title": "Missing Inputs",
+            "type": "array"
+          },
+          "blocked_reason": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null,
+            "title": "Blocked Reason"
+          },
+          "suggested_alternatives": {
+            "items": {
+              "type": "string"
+            },
+            "title": "Suggested Alternatives",
+            "type": "array"
+          },
+          "validation": {
+            "$ref": "#/$defs/ValidationReport"
+          },
+          "execution_version": {
+            "default": "opsagent-exec-0.2.0",
+            "title": "Execution Version",
+            "type": "string"
+          },
+          "duration_ms": {
+            "default": 0.0,
+            "title": "Duration Ms",
+            "type": "number"
+          },
+          "created_at": {
+            "title": "Created At",
+            "type": "string"
+          }
+        },
+        "required": [
+          "result_id",
+          "snapshot_id",
+          "dataset_mode",
+          "query_hash"
+        ],
+        "title": "AnalysisResult",
+        "type": "object"
+      },
+      "BreakevenResult": {
+        "properties": {
+          "feasible": {
+            "title": "Feasible",
+            "type": "boolean"
+          },
+          "unit_contribution_margin": {
+            "title": "Unit Contribution Margin",
+            "type": "string"
+          },
+          "fixed_cost": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null,
+            "title": "Fixed Cost"
+          },
+          "breakeven_units": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null,
+            "title": "Breakeven Units"
+          },
+          "breakeven_revenue": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null,
+            "title": "Breakeven Revenue"
+          },
+          "reason": {
+            "default": "",
+            "title": "Reason",
+            "type": "string"
+          }
+        },
+        "required": [
+          "feasible",
+          "unit_contribution_margin"
+        ],
+        "title": "BreakevenResult",
+        "type": "object"
+      },
+      "ChartEditorPolicy": {
+        "properties": {
+          "allowed_fields": {
+            "items": {
+              "type": "string"
+            },
+            "title": "Allowed Fields",
+            "type": "array"
+          },
+          "data_values_editable": {
+            "default": false,
+            "title": "Data Values Editable",
+            "type": "boolean"
+          }
+        },
+        "title": "ChartEditorPolicy",
+        "type": "object"
+      },
+      "ChartEncoding": {
+        "properties": {
+          "x": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null,
+            "title": "X"
+          },
+          "y": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null,
+            "title": "Y"
+          },
+          "y_secondary": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null,
+            "title": "Y Secondary"
+          },
+          "series": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null,
+            "title": "Series"
+          },
+          "color": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null,
+            "title": "Color"
+          },
+          "size": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null,
+            "title": "Size"
+          }
+        },
+        "title": "ChartEncoding",
+        "type": "object"
+      },
+      "ChartSpec": {
+        "properties": {
+          "chart_id": {
+            "title": "Chart Id",
+            "type": "string"
+          },
+          "revision": {
+            "default": 1,
+            "title": "Revision",
+            "type": "integer"
+          },
+          "type": {
+            "$ref": "#/$defs/ChartType",
+            "default": "bar"
+          },
+          "query": {
+            "$ref": "#/$defs/QuerySpec"
+          },
+          "result_id": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null,
+            "title": "Result Id"
+          },
+          "context_revision": {
+            "default": 1,
+            "title": "Context Revision",
+            "type": "integer"
+          },
+          "encoding": {
+            "$ref": "#/$defs/ChartEncoding"
+          },
+          "style": {
+            "$ref": "#/$defs/ChartStyle"
+          },
+          "selection": {
+            "anyOf": [
+              {
+                "$ref": "#/$defs/SelectionScope"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null
+          },
+          "editor": {
+            "$ref": "#/$defs/ChartEditorPolicy"
+          },
+          "status": {
+            "default": "waiting_for_data",
+            "enum": [
+              "ready",
+              "stale",
+              "waiting_for_data",
+              "blocked"
+            ],
+            "title": "Status",
+            "type": "string"
+          },
+          "annotations": {
+            "items": {
+              "additionalProperties": true,
+              "type": "object"
+            },
+            "title": "Annotations",
+            "type": "array"
+          }
+        },
+        "required": [
+          "chart_id",
+          "query",
+          "encoding",
+          "style"
+        ],
+        "title": "ChartSpec",
+        "type": "object"
+      },
+      "ChartStyle": {
+        "properties": {
+          "title": {
+            "title": "Title",
+            "type": "string"
+          },
+          "subtitle": {
+            "default": "",
+            "title": "Subtitle",
+            "type": "string"
+          },
+          "number_format": {
+            "default": "currency_0dp",
+            "enum": [
+              "currency_0dp",
+              "currency_2dp",
+              "percent_1dp",
+              "integer",
+              "decimal_2dp"
+            ],
+            "title": "Number Format",
+            "type": "string"
+          },
+          "legend": {
+            "default": true,
+            "title": "Legend",
+            "type": "boolean"
+          },
+          "colors": {
+            "items": {
+              "type": "string"
+            },
+            "title": "Colors",
+            "type": "array"
+          },
+          "show_data_labels": {
+            "default": false,
+            "title": "Show Data Labels",
+            "type": "boolean"
+          },
+          "hidden_series": {
+            "items": {
+              "type": "string"
+            },
+            "title": "Hidden Series",
+            "type": "array"
+          }
+        },
+        "required": [
+          "title"
+        ],
+        "title": "ChartStyle",
+        "type": "object"
+      },
+      "ChartType": {
+        "enum": [
+          "line",
+          "bar",
+          "stacked_bar",
+          "waterfall",
+          "scatter",
+          "heatmap",
+          "table"
+        ],
+        "title": "ChartType",
+        "type": "string"
+      },
+      "Claim": {
+        "properties": {
+          "claim_id": {
+            "title": "Claim Id",
+            "type": "string"
+          },
+          "claim_type": {
+            "$ref": "#/$defs/ClaimType"
+          },
+          "text": {
+            "title": "Text",
+            "type": "string"
+          },
+          "numeric_value": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null,
+            "title": "Numeric Value"
+          },
+          "unit": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null,
+            "title": "Unit"
+          },
+          "evidence_refs": {
+            "items": {
+              "$ref": "#/$defs/EvidenceRef"
+            },
+            "title": "Evidence Refs",
+            "type": "array"
+          },
+          "support_status": {
+            "$ref": "#/$defs/ValidationStatus",
+            "default": "not_checked"
+          },
+          "validation": {
+            "additionalProperties": {
+              "$ref": "#/$defs/ValidationStatus"
+            },
+            "title": "Validation",
+            "type": "object"
+          },
+          "author": {
+            "default": "agent",
+            "enum": [
+              "agent",
+              "user"
+            ],
+            "title": "Author",
+            "type": "string"
+          },
+          "needs_review": {
+            "default": false,
+            "title": "Needs Review",
+            "type": "boolean"
+          },
+          "stale": {
+            "default": false,
+            "title": "Stale",
+            "type": "boolean"
+          }
+        },
+        "required": [
+          "claim_id",
+          "claim_type",
+          "text"
+        ],
+        "title": "Claim",
+        "type": "object"
+      },
+      "ClaimType": {
+        "enum": [
+          "observed_change",
+          "descriptive_contribution",
+          "candidate_explanation",
+          "scenario_assumption"
+        ],
+        "title": "ClaimType",
+        "type": "string"
+      },
+      "ComparisonKind": {
+        "enum": [
+          "none",
+          "previous_year_same_period",
+          "previous_period",
+          "target"
+        ],
+        "title": "ComparisonKind",
+        "type": "string"
+      },
+      "ComparisonSpec": {
+        "properties": {
+          "kind": {
+            "$ref": "#/$defs/ComparisonKind",
+            "default": "none"
+          },
+          "alignment": {
+            "default": "complete_common_period",
+            "enum": [
+              "complete_common_period",
+              "exact_calendar_shift",
+              "target_common_grain"
+            ],
+            "title": "Alignment",
+            "type": "string"
+          },
+          "scenario_key": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null,
+            "title": "Scenario Key"
+          }
+        },
+        "title": "ComparisonSpec",
+        "type": "object"
+      },
+      "CurrencyPolicy": {
+        "properties": {
+          "mode": {
+            "default": "single_currency",
+            "enum": [
+              "single_currency",
+              "fx_convert"
+            ],
+            "title": "Mode",
+            "type": "string"
+          },
+          "currency_code": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null,
+            "title": "Currency Code"
+          },
+          "rate_type": {
+            "default": "average",
+            "enum": [
+              "average",
+              "end_of_day"
+            ],
+            "title": "Rate Type",
+            "type": "string"
+          }
+        },
+        "title": "CurrencyPolicy",
+        "type": "object"
+      },
+      "DatasetMode": {
+        "enum": [
+          "official_contoso",
+          "annotated_demo",
+          "synthetic_test",
+          "custom_dataset"
+        ],
+        "title": "DatasetMode",
+        "type": "string"
+      },
+      "DiagnosticResult": {
+        "properties": {
+          "diagnostic_id": {
+            "title": "Diagnostic Id",
+            "type": "string"
+          },
+          "method": {
+            "enum": [
+              "dimension_variance",
+              "symmetric_price_volume_cost",
+              "shapley_volume_price_mix",
+              "target_gap_waterfall",
+              "inventory_risk_clues",
+              "same_store_split"
+            ],
+            "title": "Method",
+            "type": "string"
+          },
+          "method_version": {
+            "default": "1.0",
+            "title": "Method Version",
+            "type": "string"
+          },
+          "status": {
+            "default": "ok",
+            "enum": [
+              "ok",
+              "partial",
+              "blocked",
+              "missing_inputs"
+            ],
+            "title": "Status",
+            "type": "string"
+          },
+          "snapshot_id": {
+            "title": "Snapshot Id",
+            "type": "string"
+          },
+          "source_result_ids": {
+            "items": {
+              "type": "string"
+            },
+            "title": "Source Result Ids",
+            "type": "array"
+          },
+          "scope_description": {
+            "default": "",
+            "title": "Scope Description",
+            "type": "string"
+          },
+          "denominator_scope": {
+            "default": "global",
+            "enum": [
+              "global",
+              "parent"
+            ],
+            "title": "Denominator Scope",
+            "type": "string"
+          },
+          "summary": {
+            "additionalProperties": true,
+            "title": "Summary",
+            "type": "object"
+          },
+          "rows": {
+            "items": {
+              "additionalProperties": true,
+              "type": "object"
+            },
+            "title": "Rows",
+            "type": "array"
+          },
+          "residual": {
+            "default": "0",
+            "title": "Residual",
+            "type": "string"
+          },
+          "residual_within_tolerance": {
+            "default": true,
+            "title": "Residual Within Tolerance",
+            "type": "boolean"
+          },
+          "causal_claim_allowed": {
+            "default": false,
+            "title": "Causal Claim Allowed",
+            "type": "boolean"
+          },
+          "warnings": {
+            "items": {
+              "type": "string"
+            },
+            "title": "Warnings",
+            "type": "array"
+          },
+          "blocked_reason": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null,
+            "title": "Blocked Reason"
+          },
+          "evidence_refs": {
+            "items": {
+              "$ref": "#/$defs/EvidenceRef"
+            },
+            "title": "Evidence Refs",
+            "type": "array"
+          },
+          "claims": {
+            "items": {
+              "$ref": "#/$defs/Claim"
+            },
+            "title": "Claims",
+            "type": "array"
+          }
+        },
+        "required": [
+          "diagnostic_id",
+          "method",
+          "snapshot_id"
+        ],
+        "title": "DiagnosticResult",
+        "type": "object"
+      },
+      "DrillNode": {
+        "properties": {
+          "dimension": {
+            "title": "Dimension",
+            "type": "string"
+          },
+          "value": {
+            "title": "Value",
+            "type": "string"
+          },
+          "parent_total": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null,
+            "title": "Parent Total"
+          },
+          "denominator_scope": {
+            "default": "parent",
+            "enum": [
+              "global",
+              "parent"
+            ],
+            "title": "Denominator Scope",
+            "type": "string"
+          }
+        },
+        "required": [
+          "dimension",
+          "value"
+        ],
+        "title": "DrillNode",
+        "type": "object"
+      },
+      "EvidenceRef": {
+        "properties": {
+          "evidence_id": {
+            "title": "Evidence Id",
+            "type": "string"
+          },
+          "snapshot_id": {
+            "title": "Snapshot Id",
+            "type": "string"
+          },
+          "result_id": {
+            "title": "Result Id",
+            "type": "string"
+          },
+          "row_key": {
+            "additionalProperties": true,
+            "title": "Row Key",
+            "type": "object"
+          },
+          "column": {
+            "title": "Column",
+            "type": "string"
+          },
+          "value": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null,
+            "title": "Value"
+          },
+          "unit": {
+            "default": "",
+            "title": "Unit",
+            "type": "string"
+          },
+          "operation": {
+            "default": "cell",
+            "enum": [
+              "cell",
+              "difference",
+              "ratio"
+            ],
+            "title": "Operation",
+            "type": "string"
+          },
+          "operand_columns": {
+            "items": {
+              "type": "string"
+            },
+            "title": "Operand Columns",
+            "type": "array"
+          },
+          "calculation_rule": {
+            "default": "",
+            "title": "Calculation Rule",
+            "type": "string"
+          },
+          "filters": {
+            "items": {
+              "additionalProperties": true,
+              "type": "object"
+            },
+            "title": "Filters",
+            "type": "array"
+          },
+          "period": {
+            "anyOf": [
+              {
+                "additionalProperties": true,
+                "type": "object"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null,
+            "title": "Period"
+          },
+          "comparison": {
+            "anyOf": [
+              {
+                "additionalProperties": true,
+                "type": "object"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null,
+            "title": "Comparison"
+          }
+        },
+        "required": [
+          "evidence_id",
+          "snapshot_id",
+          "result_id",
+          "column"
+        ],
+        "title": "EvidenceRef",
+        "type": "object"
+      },
+      "FilterCondition": {
+        "properties": {
+          "dimension": {
+            "title": "Dimension",
+            "type": "string"
+          },
+          "op": {
+            "default": "eq",
+            "enum": [
+              "eq",
+              "in",
+              "neq",
+              "not_in"
+            ],
+            "title": "Op",
+            "type": "string"
+          },
+          "value": {
+            "title": "Value"
+          }
+        },
+        "required": [
+          "dimension",
+          "value"
+        ],
+        "title": "FilterCondition",
+        "type": "object"
+      },
+      "PeriodWindow": {
+        "description": "Left-closed, right-open [start, end_exclusive) date window.",
+        "properties": {
+          "start": {
+            "format": "date",
+            "title": "Start",
+            "type": "string"
+          },
+          "end_exclusive": {
+            "format": "date",
+            "title": "End Exclusive",
+            "type": "string"
+          },
+          "date_policy": {
+            "default": "verified_complete_period",
+            "title": "Date Policy",
+            "type": "string"
+          }
+        },
+        "required": [
+          "start",
+          "end_exclusive"
+        ],
+        "title": "PeriodWindow",
+        "type": "object"
+      },
+      "QuerySpec": {
+        "properties": {
+          "id": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null,
+            "title": "Id"
+          },
+          "snapshot_id": {
+            "title": "Snapshot Id",
+            "type": "string"
+          },
+          "metrics": {
+            "items": {
+              "type": "string"
+            },
+            "minItems": 1,
+            "title": "Metrics",
+            "type": "array"
+          },
+          "metric_versions": {
+            "additionalProperties": {
+              "type": "string"
+            },
+            "title": "Metric Versions",
+            "type": "object"
+          },
+          "period": {
+            "$ref": "#/$defs/PeriodWindow"
+          },
+          "comparison": {
+            "$ref": "#/$defs/ComparisonSpec"
+          },
+          "group_by": {
+            "items": {
+              "type": "string"
+            },
+            "title": "Group By",
+            "type": "array"
+          },
+          "filters": {
+            "items": {
+              "$ref": "#/$defs/FilterCondition"
+            },
+            "title": "Filters",
+            "type": "array"
+          },
+          "currency_policy": {
+            "$ref": "#/$defs/CurrencyPolicy"
+          },
+          "sort": {
+            "anyOf": [
+              {
+                "$ref": "#/$defs/SortSpec"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null
+          },
+          "limit": {
+            "default": 200,
+            "maximum": 10000,
+            "minimum": 1,
+            "title": "Limit",
+            "type": "integer"
+          },
+          "inventory_aggregation": {
+            "default": "period_end",
+            "enum": [
+              "period_end",
+              "period_average"
+            ],
+            "title": "Inventory Aggregation",
+            "type": "string"
+          },
+          "include_other_bucket": {
+            "default": false,
+            "title": "Include Other Bucket",
+            "type": "boolean"
+          },
+          "top_n": {
+            "anyOf": [
+              {
+                "maximum": 500,
+                "minimum": 1,
+                "type": "integer"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null,
+            "title": "Top N"
+          }
+        },
+        "required": [
+          "snapshot_id",
+          "metrics",
+          "period"
+        ],
+        "title": "QuerySpec",
+        "type": "object"
+      },
+      "ScenarioAssumption": {
+        "properties": {
+          "variable": {
+            "title": "Variable",
+            "type": "string"
+          },
+          "value": {
+            "anyOf": [
+              {},
+              {
+                "type": "null"
+              }
+            ],
+            "default": null,
+            "title": "Value"
+          },
+          "unit": {
+            "default": "",
+            "title": "Unit",
+            "type": "string"
+          },
+          "source": {
+            "default": "user_input",
+            "enum": [
+              "user_input",
+              "explicit_scenario_assumption",
+              "baseline_frozen"
+            ],
+            "title": "Source",
+            "type": "string"
+          },
+          "bounds": {
+            "anyOf": [
+              {
+                "maxItems": 2,
+                "minItems": 2,
+                "prefixItems": [
+                  {
+                    "type": "number"
+                  },
+                  {
+                    "type": "number"
+                  }
+                ],
+                "type": "array"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null,
+            "title": "Bounds"
+          },
+          "note": {
+            "default": "",
+            "title": "Note",
+            "type": "string"
+          }
+        },
+        "required": [
+          "variable"
+        ],
+        "title": "ScenarioAssumption",
+        "type": "object"
+      },
+      "ScenarioResult": {
+        "properties": {
+          "scenario_id": {
+            "title": "Scenario Id",
+            "type": "string"
+          },
+          "status": {
+            "default": "ok",
+            "enum": [
+              "ok",
+              "missing_inputs",
+              "invalid_bounds"
+            ],
+            "title": "Status",
+            "type": "string"
+          },
+          "formula_version": {
+            "title": "Formula Version",
+            "type": "string"
+          },
+          "output_kind": {
+            "const": "conditional_scenario_not_forecast",
+            "default": "conditional_scenario_not_forecast",
+            "title": "Output Kind",
+            "type": "string"
+          },
+          "actuals_mutable": {
+            "const": false,
+            "default": false,
+            "title": "Actuals Mutable",
+            "type": "boolean"
+          },
+          "baseline_result_id": {
+            "title": "Baseline Result Id",
+            "type": "string"
+          },
+          "snapshot_id": {
+            "title": "Snapshot Id",
+            "type": "string"
+          },
+          "baseline_metrics": {
+            "additionalProperties": {
+              "type": "string"
+            },
+            "title": "Baseline Metrics",
+            "type": "object"
+          },
+          "scenario_metrics": {
+            "additionalProperties": {
+              "type": "string"
+            },
+            "title": "Scenario Metrics",
+            "type": "object"
+          },
+          "deltas": {
+            "additionalProperties": {
+              "type": "string"
+            },
+            "title": "Deltas",
+            "type": "object"
+          },
+          "assumptions_used": {
+            "items": {
+              "$ref": "#/$defs/ScenarioAssumption"
+            },
+            "title": "Assumptions Used",
+            "type": "array"
+          },
+          "limitations": {
+            "items": {
+              "type": "string"
+            },
+            "title": "Limitations",
+            "type": "array"
+          },
+          "missing_inputs": {
+            "items": {
+              "type": "string"
+            },
+            "title": "Missing Inputs",
+            "type": "array"
+          },
+          "breakeven": {
+            "anyOf": [
+              {
+                "$ref": "#/$defs/BreakevenResult"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null
+          },
+          "sensitivity_grid": {
+            "items": {
+              "additionalProperties": true,
+              "type": "object"
+            },
+            "title": "Sensitivity Grid",
+            "type": "array"
+          },
+          "claims": {
+            "items": {
+              "$ref": "#/$defs/Claim"
+            },
+            "title": "Claims",
+            "type": "array"
+          }
+        },
+        "required": [
+          "scenario_id",
+          "formula_version",
+          "baseline_result_id",
+          "snapshot_id"
+        ],
+        "title": "ScenarioResult",
+        "type": "object"
+      },
+      "SelectionScope": {
+        "properties": {
+          "dimension": {
+            "title": "Dimension",
+            "type": "string"
+          },
+          "values": {
+            "items": {
+              "type": "string"
+            },
+            "title": "Values",
+            "type": "array"
+          },
+          "source_chart_id": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null,
+            "title": "Source Chart Id"
+          }
+        },
+        "required": [
+          "dimension",
+          "values"
+        ],
+        "title": "SelectionScope",
+        "type": "object"
+      },
+      "SortSpec": {
+        "properties": {
+          "field": {
+            "title": "Field",
+            "type": "string"
+          },
+          "direction": {
+            "default": "desc",
+            "enum": [
+              "asc",
+              "desc"
+            ],
+            "title": "Direction",
+            "type": "string"
+          }
+        },
+        "required": [
+          "field"
+        ],
+        "title": "SortSpec",
+        "type": "object"
+      },
+      "ValidationItem": {
+        "properties": {
+          "check_name": {
+            "title": "Check Name",
+            "type": "string"
+          },
+          "category": {
+            "enum": [
+              "numeric",
+              "reference_exists",
+              "semantic_support",
+              "data_integrity",
+              "task_completeness",
+              "delivery_quality",
+              "security_guard"
+            ],
+            "title": "Category",
+            "type": "string"
+          },
+          "status": {
+            "$ref": "#/$defs/ValidationStatus",
+            "default": "not_checked"
+          },
+          "blocking": {
+            "default": false,
+            "title": "Blocking",
+            "type": "boolean"
+          },
+          "message": {
+            "default": "",
+            "title": "Message",
+            "type": "string"
+          },
+          "details": {
+            "additionalProperties": true,
+            "title": "Details",
+            "type": "object"
+          }
+        },
+        "required": [
+          "check_name",
+          "category"
+        ],
+        "title": "ValidationItem",
+        "type": "object"
+      },
+      "ValidationReport": {
+        "properties": {
+          "items": {
+            "items": {
+              "$ref": "#/$defs/ValidationItem"
+            },
+            "title": "Items",
+            "type": "array"
+          },
+          "numeric": {
+            "$ref": "#/$defs/ValidationStatus",
+            "default": "not_checked"
+          },
+          "reference_exists": {
+            "$ref": "#/$defs/ValidationStatus",
+            "default": "not_checked"
+          },
+          "semantic_support": {
+            "$ref": "#/$defs/ValidationStatus",
+            "default": "not_checked"
+          },
+          "data_integrity": {
+            "$ref": "#/$defs/ValidationStatus",
+            "default": "not_checked"
+          },
+          "task_completeness": {
+            "$ref": "#/$defs/ValidationStatus",
+            "default": "not_checked"
+          },
+          "delivery_quality": {
+            "$ref": "#/$defs/ValidationStatus",
+            "default": "not_checked"
+          },
+          "blocking_failures": {
+            "items": {
+              "type": "string"
+            },
+            "title": "Blocking Failures",
+            "type": "array"
+          },
+          "content_hash": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null,
+            "title": "Content Hash"
+          },
+          "validated_at": {
+            "title": "Validated At",
+            "type": "string"
+          }
+        },
+        "title": "ValidationReport",
+        "type": "object"
+      },
+      "ValidationStatus": {
+        "enum": [
+          "pass",
+          "fail",
+          "not_checked"
+        ],
+        "title": "ValidationStatus",
+        "type": "string"
+      }
+    },
+    "properties": {
+      "bundle_id": {
+        "title": "Bundle Id",
+        "type": "string"
+      },
+      "title": {
+        "title": "Title",
+        "type": "string"
+      },
+      "project_id": {
+        "default": "contoso_ops",
+        "title": "Project Id",
+        "type": "string"
+      },
+      "snapshot_id": {
+        "title": "Snapshot Id",
+        "type": "string"
+      },
+      "dataset_mode": {
+        "$ref": "#/$defs/DatasetMode"
+      },
+      "dataset_disclaimer": {
+        "title": "Dataset Disclaimer",
+        "type": "string"
+      },
+      "context": {
+        "$ref": "#/$defs/AnalysisContext"
+      },
+      "kpis": {
+        "items": {
+          "additionalProperties": true,
+          "type": "object"
+        },
+        "title": "Kpis",
+        "type": "array"
+      },
+      "results": {
+        "items": {
+          "$ref": "#/$defs/AnalysisResult"
+        },
+        "title": "Results",
+        "type": "array"
+      },
+      "diagnostics": {
+        "items": {
+          "$ref": "#/$defs/DiagnosticResult"
+        },
+        "title": "Diagnostics",
+        "type": "array"
+      },
+      "scenarios": {
+        "items": {
+          "$ref": "#/$defs/ScenarioResult"
+        },
+        "title": "Scenarios",
+        "type": "array"
+      },
+      "charts": {
+        "items": {
+          "$ref": "#/$defs/ChartSpec"
+        },
+        "title": "Charts",
+        "type": "array"
+      },
+      "claims": {
+        "items": {
+          "$ref": "#/$defs/Claim"
+        },
+        "title": "Claims",
+        "type": "array"
+      },
+      "evidence_refs": {
+        "items": {
+          "$ref": "#/$defs/EvidenceRef"
+        },
+        "title": "Evidence Refs",
+        "type": "array"
+      },
+      "metric_definitions": {
+        "items": {
+          "additionalProperties": true,
+          "type": "object"
+        },
+        "title": "Metric Definitions",
+        "type": "array"
+      },
+      "created_at": {
+        "title": "Created At",
+        "type": "string"
+      }
+    },
+    "required": [
+      "bundle_id",
+      "title",
+      "snapshot_id",
+      "dataset_mode",
+      "dataset_disclaimer",
+      "context"
+    ],
+    "title": "AnalysisBundle",
+    "type": "object"
+  },
+  "DeliveryManifest": {
+    "$defs": {
+      "DatasetMode": {
+        "enum": [
+          "official_contoso",
+          "annotated_demo",
+          "synthetic_test",
+          "custom_dataset"
+        ],
+        "title": "DatasetMode",
+        "type": "string"
+      },
+      "EditabilityDeclaration": {
+        "properties": {
+          "chart_id": {
+            "title": "Chart Id",
+            "type": "string"
+          },
+          "chart_type": {
+            "title": "Chart Type",
+            "type": "string"
+          },
+          "pptx_mode": {
+            "enum": [
+              "native_editable",
+              "image_or_table_fallback"
+            ],
+            "title": "Pptx Mode",
+            "type": "string"
+          },
+          "note": {
+            "default": "",
+            "title": "Note",
+            "type": "string"
+          }
+        },
+        "required": [
+          "chart_id",
+          "chart_type",
+          "pptx_mode"
+        ],
+        "title": "EditabilityDeclaration",
+        "type": "object"
+      },
+      "ValidationItem": {
+        "properties": {
+          "check_name": {
+            "title": "Check Name",
+            "type": "string"
+          },
+          "category": {
+            "enum": [
+              "numeric",
+              "reference_exists",
+              "semantic_support",
+              "data_integrity",
+              "task_completeness",
+              "delivery_quality",
+              "security_guard"
+            ],
+            "title": "Category",
+            "type": "string"
+          },
+          "status": {
+            "$ref": "#/$defs/ValidationStatus",
+            "default": "not_checked"
+          },
+          "blocking": {
+            "default": false,
+            "title": "Blocking",
+            "type": "boolean"
+          },
+          "message": {
+            "default": "",
+            "title": "Message",
+            "type": "string"
+          },
+          "details": {
+            "additionalProperties": true,
+            "title": "Details",
+            "type": "object"
+          }
+        },
+        "required": [
+          "check_name",
+          "category"
+        ],
+        "title": "ValidationItem",
+        "type": "object"
+      },
+      "ValidationReport": {
+        "properties": {
+          "items": {
+            "items": {
+              "$ref": "#/$defs/ValidationItem"
+            },
+            "title": "Items",
+            "type": "array"
+          },
+          "numeric": {
+            "$ref": "#/$defs/ValidationStatus",
+            "default": "not_checked"
+          },
+          "reference_exists": {
+            "$ref": "#/$defs/ValidationStatus",
+            "default": "not_checked"
+          },
+          "semantic_support": {
+            "$ref": "#/$defs/ValidationStatus",
+            "default": "not_checked"
+          },
+          "data_integrity": {
+            "$ref": "#/$defs/ValidationStatus",
+            "default": "not_checked"
+          },
+          "task_completeness": {
+            "$ref": "#/$defs/ValidationStatus",
+            "default": "not_checked"
+          },
+          "delivery_quality": {
+            "$ref": "#/$defs/ValidationStatus",
+            "default": "not_checked"
+          },
+          "blocking_failures": {
+            "items": {
+              "type": "string"
+            },
+            "title": "Blocking Failures",
+            "type": "array"
+          },
+          "content_hash": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null,
+            "title": "Content Hash"
+          },
+          "validated_at": {
+            "title": "Validated At",
+            "type": "string"
+          }
+        },
+        "title": "ValidationReport",
+        "type": "object"
+      },
+      "ValidationStatus": {
+        "enum": [
+          "pass",
+          "fail",
+          "not_checked"
+        ],
+        "title": "ValidationStatus",
+        "type": "string"
+      }
+    },
+    "properties": {
+      "bundle_id": {
+        "title": "Bundle Id",
+        "type": "string"
+      },
+      "export_id": {
+        "title": "Export Id",
+        "type": "string"
+      },
+      "formats": {
+        "items": {
+          "type": "string"
+        },
+        "title": "Formats",
+        "type": "array"
+      },
+      "files": {
+        "additionalProperties": {
+          "type": "string"
+        },
+        "title": "Files",
+        "type": "object"
+      },
+      "snapshot_ids": {
+        "items": {
+          "type": "string"
+        },
+        "title": "Snapshot Ids",
+        "type": "array"
+      },
+      "dataset_mode": {
+        "$ref": "#/$defs/DatasetMode"
+      },
+      "metric_versions": {
+        "additionalProperties": {
+          "type": "string"
+        },
+        "title": "Metric Versions",
+        "type": "object"
+      },
+      "result_hashes": {
+        "items": {
+          "type": "string"
+        },
+        "title": "Result Hashes",
+        "type": "array"
+      },
+      "content_hash": {
+        "title": "Content Hash",
+        "type": "string"
+      },
+      "exporter_version": {
+        "default": "opsagent-exporter-0.1.0",
+        "title": "Exporter Version",
+        "type": "string"
+      },
+      "validation": {
+        "$ref": "#/$defs/ValidationReport"
+      },
+      "export_allowed": {
+        "title": "Export Allowed",
+        "type": "boolean"
+      },
+      "blocked_reason": {
+        "anyOf": [
+          {
+            "type": "string"
+          },
+          {
+            "type": "null"
+          }
+        ],
+        "default": null,
+        "title": "Blocked Reason"
+      },
+      "editability": {
+        "items": {
+          "$ref": "#/$defs/EditabilityDeclaration"
+        },
+        "title": "Editability",
+        "type": "array"
+      },
+      "html_policy": {
+        "additionalProperties": true,
+        "title": "Html Policy",
+        "type": "object"
+      },
+      "created_at": {
+        "title": "Created At",
+        "type": "string"
+      }
+    },
+    "required": [
+      "bundle_id",
+      "export_id",
+      "dataset_mode",
+      "content_hash",
+      "validation",
+      "export_allowed"
+    ],
+    "title": "DeliveryManifest",
+    "type": "object"
+  }
+}

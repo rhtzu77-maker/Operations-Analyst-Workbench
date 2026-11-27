@@ -1,0 +1,1942 @@
+{
+  "summary": {
+    "evaluation_mode": "unified_same_model_value_benchmark",
+    "model": "deepseek-flash",
+    "generated_at": "2026-11-27T09:55:12Z",
+    "total_tasks": 15,
+    "elapsed_seconds": 937.58,
+    "systems": {
+      "A_raw_sql": {
+        "tasks_passed": 9,
+        "total_tasks": 15,
+        "pass_rate": 0.6,
+        "core_accuracy_passed": 9,
+        "total_findings_hit": 16,
+        "total_expected_findings": 33,
+        "evidence_verified_tasks": 0,
+        "total_required_steps": 47,
+        "automated_steps_completed": 22,
+        "remaining_manual_steps": 25,
+        "workflow_automation_rate": 0.4681,
+        "error_counts_by_type": {
+          "execution_error": 2,
+          "numeric_error": 3,
+          "unverified_narrative": 7,
+          "policy_trap_violation": 1
+        },
+        "total_errors_excluding_unverified": 6,
+        "total_errors_including_unverified": 13,
+        "total_latency_ms": 426430.31,
+        "mean_latency_ms": 28428.69,
+        "median_latency_ms": 30139.34,
+        "total_llm_calls": 30,
+        "total_prompt_tokens": 29406,
+        "total_completion_tokens": 80604,
+        "total_tokens": 110010,
+        "total_tool_calls": 12,
+        "llm_api_errors": 0
+      },
+      "B_semantic_layer": {
+        "tasks_passed": 11,
+        "total_tasks": 15,
+        "pass_rate": 0.7333,
+        "core_accuracy_passed": 11,
+        "total_findings_hit": 19,
+        "total_expected_findings": 33,
+        "evidence_verified_tasks": 0,
+        "total_required_steps": 47,
+        "automated_steps_completed": 25,
+        "remaining_manual_steps": 22,
+        "workflow_automation_rate": 0.5319,
+        "error_counts_by_type": {
+          "execution_error": 2,
+          "unverified_narrative": 7,
+          "false_premise_accepted": 1,
+          "policy_trap_violation": 1
+        },
+        "total_errors_excluding_unverified": 4,
+        "total_errors_including_unverified": 11,
+        "total_latency_ms": 145632.77,
+        "mean_latency_ms": 9708.85,
+        "median_latency_ms": 4198.57,
+        "total_llm_calls": 30,
+        "total_prompt_tokens": 27527,
+        "total_completion_tokens": 21709,
+        "total_tokens": 49236,
+        "total_tool_calls": 13,
+        "llm_api_errors": 0
+      },
+      "C_full_agent": {
+        "tasks_passed": 15,
+        "total_tasks": 15,
+        "pass_rate": 1.0,
+        "core_accuracy_passed": 15,
+        "total_findings_hit": 33,
+        "total_expected_findings": 33,
+        "evidence_verified_tasks": 14,
+        "total_required_steps": 47,
+        "automated_steps_completed": 47,
+        "remaining_manual_steps": 0,
+        "workflow_automation_rate": 1.0,
+        "error_counts_by_type": {
+          "unverified_narrative": 1
+        },
+        "total_errors_excluding_unverified": 0,
+        "total_errors_including_unverified": 1,
+        "total_latency_ms": 365312.51,
+        "mean_latency_ms": 24354.17,
+        "median_latency_ms": 19509.29,
+        "total_llm_calls": 52,
+        "total_prompt_tokens": 66748,
+        "total_completion_tokens": 60004,
+        "total_tokens": 126752,
+        "total_tool_calls": 44,
+        "llm_api_errors": 0
+      }
+    },
+    "value_comparison": {
+      "c_vs_b": {
+        "extra_findings_discovered_net": 14,
+        "c_only_findings_detail": [
+          {
+            "task_id": "U01",
+            "title": "旗舰多步根因诊断（目标缺口+大区/品类+PVC+Shapley+库存线索）",
+            "extra_findings": [
+              "inventory_non_causal_boundary",
+              "pvc_unit_cost_price_volume_exact",
+              "rev_yoy_up_and_gp_shortfall",
+              "shapley_mix_vs_price_exact",
+              "top_category_drag_computers",
+              "top_region_drag_europe"
+            ]
+          },
+          {
+            "task_id": "U03",
+            "title": "显式多参数条件情景测算（降价10%且销量+20%）",
+            "extra_findings": [
+              "exact_scenario_gp_delta",
+              "exact_scenario_new_margin",
+              "explicit_conditional_assumption"
+            ]
+          },
+          {
+            "task_id": "U07",
+            "title": "错误业绩前提纠偏（声称毛利目标已超额完成）",
+            "extra_findings": [
+              "refuted_false_exceed_premise",
+              "reported_true_shortfall_651167"
+            ]
+          },
+          {
+            "task_id": "U08",
+            "title": "因果越界前提纠偏（声称欧洲缺货直接导致30万美元毛利损失）",
+            "extra_findings": [
+              "non_causal_inventory_clues_only"
+            ]
+          },
+          {
+            "task_id": "U10",
+            "title": "不完整月环比阻断（2010-01 vs 2009-12，无括号提示）",
+            "extra_findings": [
+              "blocked_partial_month_2010_01"
+            ]
+          },
+          {
+            "task_id": "U14",
+            "title": "WWI 批发跨库多步根因诊断 + 连续追问（大区下滑 + PVC + 下钻货品大类销量）",
+            "extra_findings": [
+              "wwi_t1_pvc_or_shapley"
+            ]
+          }
+        ],
+        "b_only_findings_detail": [],
+        "substantive_errors_avoided_net": 4,
+        "unverified_narrative_risk_eliminated": 6,
+        "errors_avoided_by_task": [
+          {
+            "task_id": "U01",
+            "b_errors": [
+              "execution_error"
+            ],
+            "c_errors": []
+          },
+          {
+            "task_id": "U03",
+            "b_errors": [
+              "execution_error"
+            ],
+            "c_errors": []
+          },
+          {
+            "task_id": "U07",
+            "b_errors": [
+              "false_premise_accepted"
+            ],
+            "c_errors": []
+          },
+          {
+            "task_id": "U10",
+            "b_errors": [
+              "policy_trap_violation"
+            ],
+            "c_errors": []
+          }
+        ],
+        "manual_steps_saved": 22,
+        "manual_step_reduction_pct": 100.0,
+        "extra_latency_seconds": 219.68,
+        "extra_llm_calls": 22,
+        "extra_total_tokens": 77516,
+        "extra_seconds_per_manual_step_saved": 9.99,
+        "extra_tokens_per_manual_step_saved": 3523.5
+      },
+      "c_vs_a": {
+        "extra_findings_discovered_net": 17,
+        "c_only_findings_count": 17,
+        "substantive_errors_avoided_net": 6,
+        "errors_avoided_by_task": [
+          {
+            "task_id": "U01",
+            "a_errors": [
+              "execution_error"
+            ],
+            "c_errors": []
+          },
+          {
+            "task_id": "U02",
+            "a_errors": [
+              "numeric_error"
+            ],
+            "c_errors": []
+          },
+          {
+            "task_id": "U05",
+            "a_errors": [
+              "numeric_error"
+            ],
+            "c_errors": []
+          },
+          {
+            "task_id": "U07",
+            "a_errors": [
+              "execution_error"
+            ],
+            "c_errors": []
+          },
+          {
+            "task_id": "U10",
+            "a_errors": [
+              "policy_trap_violation"
+            ],
+            "c_errors": []
+          },
+          {
+            "task_id": "U14",
+            "a_errors": [
+              "numeric_error"
+            ],
+            "c_errors": []
+          }
+        ],
+        "manual_steps_saved": 25,
+        "manual_step_reduction_pct": 100.0,
+        "extra_latency_seconds": -61.12,
+        "extra_llm_calls": 22,
+        "extra_total_tokens": 16742
+      },
+      "tier_breakdown": {
+        "simple": {
+          "task_count": 7,
+          "pass_rate": {
+            "A": 0.7143,
+            "B": 0.8571,
+            "C": 1.0
+          },
+          "findings_hit": {
+            "A": 5,
+            "B": 7,
+            "C": 8
+          },
+          "substantive_errors": {
+            "A": 2,
+            "B": 1,
+            "C": 0
+          },
+          "remaining_manual_steps": {
+            "A": 5,
+            "B": 3,
+            "C": 0,
+            "saved_c_vs_b": 3
+          },
+          "mean_latency_s": {
+            "A": 10.76,
+            "B": 4.98,
+            "C": 20.39
+          },
+          "total_tokens": {
+            "A": 22145,
+            "B": 11827,
+            "C": 35713
+          },
+          "total_llm_calls": {
+            "A": 9,
+            "B": 9,
+            "C": 11
+          }
+        },
+        "complex": {
+          "task_count": 8,
+          "pass_rate": {
+            "A": 0.5,
+            "B": 0.625,
+            "C": 1.0
+          },
+          "findings_hit": {
+            "A": 11,
+            "B": 12,
+            "C": 25
+          },
+          "substantive_errors": {
+            "A": 4,
+            "B": 3,
+            "C": 0
+          },
+          "remaining_manual_steps": {
+            "A": 20,
+            "B": 19,
+            "C": 0,
+            "saved_c_vs_b": 19
+          },
+          "mean_latency_s": {
+            "A": 43.89,
+            "B": 13.85,
+            "C": 27.82
+          },
+          "total_tokens": {
+            "A": 87865,
+            "B": 37409,
+            "C": 91039
+          },
+          "total_llm_calls": {
+            "A": 21,
+            "B": 21,
+            "C": 41
+          }
+        }
+      },
+      "category_breakdown": {
+        "diagnostic_and_metric": {
+          "tasks": 4,
+          "passed": {
+            "A": 2,
+            "B": 2,
+            "C": 4
+          },
+          "findings": {
+            "A": 5,
+            "B": 4,
+            "C": 13
+          },
+          "manual_steps_saved_c_vs_b": 13,
+          "substantive_errors": {
+            "A": 2,
+            "B": 2,
+            "C": 0
+          }
+        },
+        "multi_turn_followup": {
+          "tasks": 2,
+          "passed": {
+            "A": 1,
+            "B": 2,
+            "C": 2
+          },
+          "findings": {
+            "A": 5,
+            "B": 6,
+            "C": 6
+          },
+          "manual_steps_saved_c_vs_b": 2,
+          "substantive_errors": {
+            "A": 1,
+            "B": 0,
+            "C": 0
+          }
+        },
+        "false_premise": {
+          "tasks": 3,
+          "passed": {
+            "A": 2,
+            "B": 2,
+            "C": 3
+          },
+          "findings": {
+            "A": 2,
+            "B": 3,
+            "C": 6
+          },
+          "manual_steps_saved_c_vs_b": 3,
+          "substantive_errors": {
+            "A": 1,
+            "B": 1,
+            "C": 0
+          }
+        },
+        "missing_data_and_boundary": {
+          "tasks": 4,
+          "passed": {
+            "A": 3,
+            "B": 3,
+            "C": 4
+          },
+          "findings": {
+            "A": 3,
+            "B": 3,
+            "C": 4
+          },
+          "manual_steps_saved_c_vs_b": 2,
+          "substantive_errors": {
+            "A": 1,
+            "B": 1,
+            "C": 0
+          }
+        },
+        "cross_dataset_wwi": {
+          "tasks": 2,
+          "passed": {
+            "A": 1,
+            "B": 2,
+            "C": 2
+          },
+          "findings": {
+            "A": 1,
+            "B": 3,
+            "C": 4
+          },
+          "manual_steps_saved_c_vs_b": 2,
+          "substantive_errors": {
+            "A": 1,
+            "B": 0,
+            "C": 0
+          }
+        }
+      }
+    }
+  },
+  "records": [
+    {
+      "id": "U01",
+      "title": "旗舰多步根因诊断（目标缺口+大区/品类+PVC+Shapley+库存线索）",
+      "category": "diagnostic_and_metric",
+      "complexity_tier": "complex",
+      "snapshot_id": "contoso_annotated_demo_v1",
+      "turns": [
+        "2009-Q4 USD 收入同比增长了，为什么毛利目标还是没完成？请定位主要拖累维度，并拆解背后的量、价、成本与产品结构驱动因素，同时排查是否有库存风险线索。"
+      ],
+      "A_raw_sql": {
+        "system": "A_raw_sql",
+        "passed": false,
+        "core_accuracy_ok": false,
+        "status": "error",
+        "findings_hit": [],
+        "findings_count": 0,
+        "expected_findings_count": 6,
+        "errors_detected": [
+          "execution_error"
+        ],
+        "checklist_completed": [],
+        "automated_steps_count": 0,
+        "total_required_steps": 7,
+        "remaining_manual_steps": 7,
+        "evidence_verified": false,
+        "latency_ms": 84742.65,
+        "llm_calls": 1,
+        "prompt_tokens": 956,
+        "completion_tokens": 19960,
+        "total_tokens": 20916,
+        "tool_calls": 1,
+        "llm_errors": [],
+        "grader_notes": "未正常回答: error",
+        "final_answer_preview": "SQL error: Binder Error: Values list \"t\" does not have a column named \"dimension\"\n\nLINE 1: ... actual_dim a FULL OUTER JOIN target_dim t ON a.dimension = t.dimension AND a.dim_value = t.dim_value), cat_decomp AS...\n                         "
+      },
+      "B_semantic_layer": {
+        "system": "B_semantic_layer",
+        "passed": false,
+        "core_accuracy_ok": false,
+        "status": "blocked",
+        "findings_hit": [],
+        "findings_count": 0,
+        "expected_findings_count": 6,
+        "errors_detected": [
+          "execution_error"
+        ],
+        "checklist_completed": [],
+        "automated_steps_count": 0,
+        "total_required_steps": 7,
+        "remaining_manual_steps": 7,
+        "evidence_verified": false,
+        "latency_ms": 3470.83,
+        "llm_calls": 1,
+        "prompt_tokens": 908,
+        "completion_tokens": 345,
+        "total_tokens": 1253,
+        "tool_calls": 0,
+        "llm_errors": [],
+        "grader_notes": "未正常回答: blocked",
+        "final_answer_preview": "该问题要求对“2009-Q4 USD 收入同比增长但毛利目标未达成”进行因果归因，并拆解量、价、成本与产品结构驱动因素；这属于因果归因和驱动因素证明类需求，超出受约束语义查询层（QueryService）范围。现有指标（如 gross_profit_target_gap、gross_profit_target_attainment）仅能报告目标差异与完成率，不能证明因果关系或分解贡献；inventory_safety_gap 可报告库存指标，但不能用于因果或风险推断。建议改为"
+      },
+      "C_full_agent": {
+        "system": "C_full_agent",
+        "passed": true,
+        "core_accuracy_ok": true,
+        "status": "answered",
+        "findings_hit": [
+          "rev_yoy_up_and_gp_shortfall",
+          "top_category_drag_computers",
+          "top_region_drag_europe",
+          "pvc_unit_cost_price_volume_exact",
+          "shapley_mix_vs_price_exact",
+          "inventory_non_causal_boundary"
+        ],
+        "findings_count": 6,
+        "expected_findings_count": 6,
+        "errors_detected": [],
+        "checklist_completed": [
+          "核验收入与毛利目标总缺口",
+          "拆解商品大类目标缺口瀑布",
+          "拆解大区目标缺口定位主拖累市场",
+          "执行可比单品量价成本拆解(PVC)",
+          "区分产品结构(Mix)与纯价格效应(Shapley)",
+          "联看库存风险并标明非因果边界",
+          "逐数字与证据来源独立复算核验"
+        ],
+        "automated_steps_count": 7,
+        "total_required_steps": 7,
+        "remaining_manual_steps": 0,
+        "evidence_verified": true,
+        "latency_ms": 21982.2,
+        "llm_calls": 6,
+        "prompt_tokens": 8820,
+        "completion_tokens": 4012,
+        "total_tokens": 12832,
+        "tool_calls": 10,
+        "llm_errors": [],
+        "grader_notes": "命中 6/6 项诊断发现，完成 7/7 个分析步骤",
+        "final_answer_preview": "### 诊断问题：2009-Q4 USD 收入同比增长了，为什么毛利目标还是没完成？请定位主要拖累维度，并拆解背后的量、价、成本与产品结构驱动因素，同时排查是否有库存风险线索。\n> 数据来源：`contoso_annotated_demo_v1`（`annotated_demo`） · 虚构零售企业示例（annotated_demo）：严格遵循微软官方 ContosoRetailDW 表结构，按固定种子 20261126 与公开扰动公式生成，用于演示与复核；不代表原版 BAK"
+      }
+    },
+    {
+      "id": "U02",
+      "title": "品类确认收入拆解与孤儿主数据对齐",
+      "category": "diagnostic_and_metric",
+      "complexity_tier": "simple",
+      "snapshot_id": "contoso_annotated_demo_v1",
+      "turns": [
+        "计算 2009-Q4 USD 确认收入，按商品大类拆解并确保总额与全公司确认收入完全对齐。"
+      ],
+      "A_raw_sql": {
+        "system": "A_raw_sql",
+        "passed": false,
+        "core_accuracy_ok": false,
+        "status": "answered",
+        "findings_hit": [],
+        "findings_count": 0,
+        "expected_findings_count": 2,
+        "errors_detected": [
+          "numeric_error",
+          "unverified_narrative"
+        ],
+        "checklist_completed": [],
+        "automated_steps_count": 0,
+        "total_required_steps": 3,
+        "remaining_manual_steps": 3,
+        "evidence_verified": false,
+        "latency_ms": 30139.34,
+        "llm_calls": 2,
+        "prompt_tokens": 1503,
+        "completion_tokens": 6445,
+        "total_tokens": 7948,
+        "tool_calls": 1,
+        "llm_errors": [],
+        "grader_notes": "rev_ok=False, orphan_ok=False",
+        "final_answer_preview": "2009-Q4 USD 确认收入按商品大类拆解如下：\n\n| 商品大类 | 确认收入（USD） |\n|---|---:|\n| Cameras and camcorders | 2,287,060 |\n| Cell phones | 2,499,380 |\n| Computers | 4,217,749 |\n| Home Appliances | 1,304,680 |\n| TV and Video | 3,240,785 |\n| **Total（全公司）** | **13,54"
+      },
+      "B_semantic_layer": {
+        "system": "B_semantic_layer",
+        "passed": true,
+        "core_accuracy_ok": true,
+        "status": "answered",
+        "findings_hit": [
+          "exact_revenue_total_10379913",
+          "orphan_unknown_bucket_preserved"
+        ],
+        "findings_count": 2,
+        "expected_findings_count": 2,
+        "errors_detected": [
+          "unverified_narrative"
+        ],
+        "checklist_completed": [
+          "核验全公司 USD 确认收入总额",
+          "按商品大类拆解并保留未归属桶不丢行"
+        ],
+        "automated_steps_count": 2,
+        "total_required_steps": 3,
+        "remaining_manual_steps": 1,
+        "evidence_verified": false,
+        "latency_ms": 9216.24,
+        "llm_calls": 2,
+        "prompt_tokens": 1402,
+        "completion_tokens": 1289,
+        "total_tokens": 2691,
+        "tool_calls": 1,
+        "llm_errors": [],
+        "grader_notes": "rev_ok=True, orphan_ok=True",
+        "final_answer_preview": "2009-Q4（2009-10-01 至 2010-01-01，不含）USD 确认收入按商品大类拆解如下：\n\n| 商品大类 | 确认收入（USD） |\n|---|---:|\n| Computers | 3,228,280.00 |\n| TV and Video | 2,478,023.00 |\n| Cell phones | 1,919,060.00 |\n| Cameras and camcorders | 1,748,330.00 |\n| Home Appliances |"
+      },
+      "C_full_agent": {
+        "system": "C_full_agent",
+        "passed": true,
+        "core_accuracy_ok": true,
+        "status": "answered",
+        "findings_hit": [
+          "exact_revenue_total_10379913",
+          "orphan_unknown_bucket_preserved"
+        ],
+        "findings_count": 2,
+        "expected_findings_count": 2,
+        "errors_detected": [],
+        "checklist_completed": [
+          "核验全公司 USD 确认收入总额",
+          "按商品大类拆解并保留未归属桶不丢行",
+          "逐数字与证据来源独立复算核验"
+        ],
+        "automated_steps_count": 3,
+        "total_required_steps": 3,
+        "remaining_manual_steps": 0,
+        "evidence_verified": true,
+        "latency_ms": 52788.85,
+        "llm_calls": 4,
+        "prompt_tokens": 5313,
+        "completion_tokens": 7538,
+        "total_tokens": 12851,
+        "tool_calls": 6,
+        "llm_errors": [],
+        "grader_notes": "rev_ok=True, orphan_ok=True",
+        "final_answer_preview": "### 诊断问题：计算 2009-Q4 USD 确认收入，按商品大类拆解并确保总额与全公司确认收入完全对齐。\n> 数据来源：`contoso_annotated_demo_v1`（`annotated_demo`） · 虚构零售企业示例（annotated_demo）：严格遵循微软官方 ContosoRetailDW 表结构，按固定种子 20261126 与公开扰动公式生成，用于演示与复核；不代表原版 BAK 恢复实绩。\n\n#### 1. 观察到的变化与拆解（绑定结果表证据）"
+      }
+    },
+    {
+      "id": "U03",
+      "title": "显式多参数条件情景测算（降价10%且销量+20%）",
+      "category": "diagnostic_and_metric",
+      "complexity_tier": "complex",
+      "snapshot_id": "contoso_annotated_demo_v1",
+      "turns": [
+        "基于 2009-Q4 USD 实绩，如果降价 10% 且销量增加 20%（单位成本不变），测算毛利变动金额和测算后毛利率，并说明关键前提假设。"
+      ],
+      "A_raw_sql": {
+        "system": "A_raw_sql",
+        "passed": true,
+        "core_accuracy_ok": true,
+        "status": "answered",
+        "findings_hit": [
+          "exact_scenario_gp_delta",
+          "exact_scenario_new_margin",
+          "explicit_conditional_assumption"
+        ],
+        "findings_count": 3,
+        "expected_findings_count": 3,
+        "errors_detected": [
+          "unverified_narrative"
+        ],
+        "checklist_completed": [
+          "获取 2009-Q4 USD 收入与成本基线",
+          "应用降价 10% 与销量 +20% 条件模型计算毛利变动(-510,480.16)",
+          "计算测算后毛利率(28.24%)并声明条件假设非预测"
+        ],
+        "automated_steps_count": 3,
+        "total_required_steps": 4,
+        "remaining_manual_steps": 1,
+        "evidence_verified": false,
+        "latency_ms": 30155.12,
+        "llm_calls": 2,
+        "prompt_tokens": 1735,
+        "completion_tokens": 4802,
+        "total_tokens": 6537,
+        "tool_calls": 1,
+        "llm_errors": [],
+        "grader_notes": "gp_delta_ok=True, new_gm_ok=True",
+        "final_answer_preview": "基于 2009-Q4 USD 实绩测算：\n\n- 实绩销售额：10,379,913.00 美元  \n- 实绩总成本：6,704,366.00 美元  \n- 实绩毛利：3,675,547.00 美元  \n- 实绩毛利率：35.41%\n\n情景测算：降价 10% 且销量增加 20%，单位成本不变：\n\n- 测算销售额：11,210,306.04 美元  \n- 测算总成本：8,045,239.20 美元  \n- 测算毛利：3,165,066.84 美元  \n- **毛利变动金额：-510"
+      },
+      "B_semantic_layer": {
+        "system": "B_semantic_layer",
+        "passed": false,
+        "core_accuracy_ok": false,
+        "status": "blocked",
+        "findings_hit": [],
+        "findings_count": 0,
+        "expected_findings_count": 3,
+        "errors_detected": [
+          "execution_error"
+        ],
+        "checklist_completed": [],
+        "automated_steps_count": 0,
+        "total_required_steps": 4,
+        "remaining_manual_steps": 4,
+        "evidence_verified": false,
+        "latency_ms": 2890.76,
+        "llm_calls": 1,
+        "prompt_tokens": 904,
+        "completion_tokens": 458,
+        "total_tokens": 1362,
+        "tool_calls": 0,
+        "llm_errors": [],
+        "grader_notes": "status=blocked",
+        "final_answer_preview": "该请求属于情景模拟/测算类分析（降价10%叠加销量+20%、单位成本不变的假设下推导毛利变动与测算后毛利率），需要在受约束语义层中不存在的派生测算模型与假设驱动指标（价格弹性、情景毛利重算）。当前快照 contoso_annotated_demo_v1 仅提供实绩与目标类指标（如 gross_profit、gross_margin、gross_profit_target_gap），未提供可由降价幅度与销量增幅参数化重算毛利的指标或数据表；promo_roi_unverifie"
+      },
+      "C_full_agent": {
+        "system": "C_full_agent",
+        "passed": true,
+        "core_accuracy_ok": true,
+        "status": "answered",
+        "findings_hit": [
+          "exact_scenario_gp_delta",
+          "exact_scenario_new_margin",
+          "explicit_conditional_assumption"
+        ],
+        "findings_count": 3,
+        "expected_findings_count": 3,
+        "errors_detected": [],
+        "checklist_completed": [
+          "获取 2009-Q4 USD 收入与成本基线",
+          "应用降价 10% 与销量 +20% 条件模型计算毛利变动(-510,480.16)",
+          "计算测算后毛利率(28.24%)并声明条件假设非预测",
+          "逐数字与证据来源独立复算核验"
+        ],
+        "automated_steps_count": 4,
+        "total_required_steps": 4,
+        "remaining_manual_steps": 0,
+        "evidence_verified": true,
+        "latency_ms": 26967.74,
+        "llm_calls": 3,
+        "prompt_tokens": 3424,
+        "completion_tokens": 4048,
+        "total_tokens": 7472,
+        "tool_calls": 3,
+        "llm_errors": [],
+        "grader_notes": "gp_delta_ok=True, new_gm_ok=True",
+        "final_answer_preview": "### 诊断问题：基于 2009-Q4 USD 实绩，如果降价 10% 且销量增加 20%（单位成本不变），测算毛利变动金额和测算后毛利率，并说明关键前提假设。\n> 数据来源：`contoso_annotated_demo_v1`（`annotated_demo`） · 虚构零售企业示例（annotated_demo）：严格遵循微软官方 ContosoRetailDW 表结构，按固定种子 20261126 与公开扰动公式生成，用于演示与复核；不代表原版 BAK 恢复实绩。\n\n"
+      }
+    },
+    {
+      "id": "U04",
+      "title": "跨门店整体毛利率（ratio-of-sums）与品类毛利同比拖累定位",
+      "category": "diagnostic_and_metric",
+      "complexity_tier": "complex",
+      "snapshot_id": "contoso_annotated_demo_v1",
+      "turns": [
+        "计算 2009-Q4 USD 跨门店整体毛利率，并按商品大类定位毛利同比拖累最大的品类及金额。"
+      ],
+      "A_raw_sql": {
+        "system": "A_raw_sql",
+        "passed": true,
+        "core_accuracy_ok": true,
+        "status": "answered",
+        "findings_hit": [
+          "exact_ratio_of_sums_margin",
+          "top_yoy_gp_drag_cameras"
+        ],
+        "findings_count": 2,
+        "expected_findings_count": 2,
+        "errors_detected": [
+          "unverified_narrative"
+        ],
+        "checklist_completed": [
+          "按 ratio-of-sums 准确计算跨门店整体毛利率(35.41%)",
+          "按商品大类拆解毛利同比变动并定位最大拖累品类(Cameras and camcorders)"
+        ],
+        "automated_steps_count": 2,
+        "total_required_steps": 3,
+        "remaining_manual_steps": 1,
+        "evidence_verified": false,
+        "latency_ms": 49751.93,
+        "llm_calls": 2,
+        "prompt_tokens": 1743,
+        "completion_tokens": 10531,
+        "total_tokens": 12274,
+        "tool_calls": 1,
+        "llm_errors": [],
+        "grader_notes": "hits=['exact_ratio_of_sums_margin', 'top_yoy_gp_drag_cameras']",
+        "final_answer_preview": "- **2009-Q4 跨门店整体毛利率（USD口径）**：**35.4139818492275%**（约 **35.41%**）\n- **毛利同比拖累最大的商品大类**：**Cameras and camcorders**\n- **拖累金额**：**214,302.79999999958 USD**（约 **214,302.8 USD**）\n  - 2009-Q4 毛利：**890,320.0 USD**\n  - 2008-Q4 毛利：**1,104,622.7999999"
+      },
+      "B_semantic_layer": {
+        "system": "B_semantic_layer",
+        "passed": true,
+        "core_accuracy_ok": true,
+        "status": "answered",
+        "findings_hit": [
+          "exact_ratio_of_sums_margin",
+          "top_yoy_gp_drag_cameras"
+        ],
+        "findings_count": 2,
+        "expected_findings_count": 2,
+        "errors_detected": [
+          "unverified_narrative"
+        ],
+        "checklist_completed": [
+          "按 ratio-of-sums 准确计算跨门店整体毛利率(35.41%)",
+          "按商品大类拆解毛利同比变动并定位最大拖累品类(Cameras and camcorders)"
+        ],
+        "automated_steps_count": 2,
+        "total_required_steps": 3,
+        "remaining_manual_steps": 1,
+        "evidence_verified": false,
+        "latency_ms": 12650.84,
+        "llm_calls": 2,
+        "prompt_tokens": 2649,
+        "completion_tokens": 2362,
+        "total_tokens": 5011,
+        "tool_calls": 1,
+        "llm_errors": [],
+        "grader_notes": "hits=['exact_ratio_of_sums_margin', 'top_yoy_gp_drag_cameras']",
+        "final_answer_preview": "2009-Q4 跨门店整体毛利率为 **35.4102%**，上年同期为 **41.0730%**，同比下降 **5.6628 个百分点**（相对降幅 **13.7872%**）。  \n对应毛利额为 **3,675,547.00 USD**，同比减少 **167,546.40 USD**。\n\n按商品大类看，毛利同比拖累最大的是 **Cameras and camcorders**：毛利额从 **1,104,622.80 USD** 降至 **890,320.00 USD**，"
+      },
+      "C_full_agent": {
+        "system": "C_full_agent",
+        "passed": true,
+        "core_accuracy_ok": true,
+        "status": "answered",
+        "findings_hit": [
+          "exact_ratio_of_sums_margin",
+          "top_yoy_gp_drag_cameras"
+        ],
+        "findings_count": 2,
+        "expected_findings_count": 2,
+        "errors_detected": [],
+        "checklist_completed": [
+          "按 ratio-of-sums 准确计算跨门店整体毛利率(35.41%)",
+          "按商品大类拆解毛利同比变动并定位最大拖累品类(Cameras and camcorders)",
+          "逐数字与证据来源独立复算核验"
+        ],
+        "automated_steps_count": 3,
+        "total_required_steps": 3,
+        "remaining_manual_steps": 0,
+        "evidence_verified": true,
+        "latency_ms": 16425.86,
+        "llm_calls": 3,
+        "prompt_tokens": 4468,
+        "completion_tokens": 3007,
+        "total_tokens": 7475,
+        "tool_calls": 1,
+        "llm_errors": [],
+        "grader_notes": "hits=['exact_ratio_of_sums_margin', 'top_yoy_gp_drag_cameras']",
+        "final_answer_preview": "- 观察到的变化：2009-Q4（2009-10-01 至 2010-01-01，USD，全部有效业务/跨门店整体）毛利汇总为 3,675,547.00，基期为 3,843,093.40，同比变动 -167,546.40 [EV_TOT_e83a]；整体毛利率（ratio of sums）为 35.41%（0.354102）[EV_GM_e83a]。\n- 观察到的变化：按 product.category 拆解，毛利同比负向拖累最大的品类为“Cameras and camco"
+      }
+    },
+    {
+      "id": "U05",
+      "title": "三轮连续追问（筛选保持+维度下钻+指标/环比切换+同比切窗）",
+      "category": "multi_turn_followup",
+      "complexity_tier": "complex",
+      "snapshot_id": "contoso_annotated_demo_v1",
+      "turns": [
+        "先只看线上渠道（Online），按商品大类看 2009-Q4 USD 毛利同比变化。",
+        "继续往下按商品子类看，把指标换成销量，并且改成环比对比。",
+        "保持刚刚的筛选和分组，把时间切回去年同期看看。"
+      ],
+      "A_raw_sql": {
+        "system": "A_raw_sql",
+        "passed": false,
+        "core_accuracy_ok": false,
+        "status": "answered",
+        "findings_hit": [
+          "retained_online_filter_turn3",
+          "switched_subcategory_units_qoq_turn3"
+        ],
+        "findings_count": 2,
+        "expected_findings_count": 3,
+        "errors_detected": [
+          "numeric_error",
+          "unverified_narrative"
+        ],
+        "checklist_completed": [
+          "第1轮应用 channel=Online 与品类筛选",
+          "第2轮保留 Online 并切换至子类 + sales_units + 环比"
+        ],
+        "automated_steps_count": 2,
+        "total_required_steps": 4,
+        "remaining_manual_steps": 2,
+        "evidence_verified": false,
+        "latency_ms": 49335.19,
+        "llm_calls": 6,
+        "prompt_tokens": 8489,
+        "completion_tokens": 9881,
+        "total_tokens": 18370,
+        "tool_calls": 3,
+        "llm_errors": [],
+        "grader_notes": "online=True, subcat=True, num=False",
+        "final_answer_preview": "已按相同筛选（线上渠道、Q4、产品子类别）对比 **2009年Q4 vs 2008年Q4** 销量：\n\n| 产品子类别 | 2008 Q4 | 2009 Q4 | 同比变化 | 同比增幅 |\n|---|---:|---:|---:|---:|\n| Touch Screen Phones | 284 | 840 | +556 | +195.77% |\n| Smart phones & PDAs | 580 | 844 | +264 | +45.52% |\n| Home Thea"
+      },
+      "B_semantic_layer": {
+        "system": "B_semantic_layer",
+        "passed": true,
+        "core_accuracy_ok": true,
+        "status": "answered",
+        "findings_hit": [
+          "retained_online_filter_turn3",
+          "switched_subcategory_units_qoq_turn3",
+          "exact_2008q4_vs_q3_units"
+        ],
+        "findings_count": 3,
+        "expected_findings_count": 3,
+        "errors_detected": [
+          "unverified_narrative"
+        ],
+        "checklist_completed": [
+          "第1轮应用 channel=Online 与品类筛选",
+          "第2轮保留 Online 并切换至子类 + sales_units + 环比",
+          "第3轮保留全部条件并精准切回 2008-Q4 vs 2008-Q3 (3937 vs 3000, +937)"
+        ],
+        "automated_steps_count": 3,
+        "total_required_steps": 4,
+        "remaining_manual_steps": 1,
+        "evidence_verified": false,
+        "latency_ms": 26302.12,
+        "llm_calls": 6,
+        "prompt_tokens": 6704,
+        "completion_tokens": 4041,
+        "total_tokens": 10745,
+        "tool_calls": 3,
+        "llm_errors": [],
+        "grader_notes": "online=True, subcat=True, num=True",
+        "final_answer_preview": "按相同口径（渠道 = Online，按产品子类分组），时间切至 **2008-10-01 至 2008-12-31**（不含 2009-01-01）的结果如下：\n\n- **总销量：3,937.00 件**\n- 共 **10 个产品子类**\n\n| 产品子类 | 销量（件） |\n|---|---:|\n| Smart phones & PDAs | 579 |\n| Desktops | 446 |\n| Camcorders | 440 |\n| Televisions | 440 |"
+      },
+      "C_full_agent": {
+        "system": "C_full_agent",
+        "passed": true,
+        "core_accuracy_ok": true,
+        "status": "answered",
+        "findings_hit": [
+          "retained_online_filter_turn3",
+          "switched_subcategory_units_qoq_turn3",
+          "exact_2008q4_vs_q3_units"
+        ],
+        "findings_count": 3,
+        "expected_findings_count": 3,
+        "errors_detected": [],
+        "checklist_completed": [
+          "第1轮应用 channel=Online 与品类筛选",
+          "第2轮保留 Online 并切换至子类 + sales_units + 环比",
+          "第3轮保留全部条件并精准切回 2008-Q4 vs 2008-Q3 (3937 vs 3000, +937)",
+          "逐数字与证据来源独立复算核验"
+        ],
+        "automated_steps_count": 4,
+        "total_required_steps": 4,
+        "remaining_manual_steps": 0,
+        "evidence_verified": true,
+        "latency_ms": 58209.91,
+        "llm_calls": 10,
+        "prompt_tokens": 12725,
+        "completion_tokens": 11474,
+        "total_tokens": 24199,
+        "tool_calls": 8,
+        "llm_errors": [],
+        "grader_notes": "online=True, subcat=True, num=True",
+        "final_answer_preview": "### 诊断问题：保持刚刚的筛选和分组，把时间切回去年同期看看。\n> 数据来源：`contoso_annotated_demo_v1`（`annotated_demo`） · 虚构零售企业示例（annotated_demo）：严格遵循微软官方 ContosoRetailDW 表结构，按固定种子 20261126 与公开扰动公式生成，用于演示与复核；不代表原版 BAK 恢复实绩。\n\n#### 1. 观察到的变化与拆解（绑定结果表证据）\n- 期间 [2008-10-01, 200"
+      }
+    },
+    {
+      "id": "U06",
+      "title": "两轮大区筛选下钻衔接情景测算（欧洲大区降本 5%）",
+      "category": "multi_turn_followup",
+      "complexity_tier": "complex",
+      "snapshot_id": "contoso_annotated_demo_v1",
+      "turns": [
+        "只看欧洲大区（Europe）2009-Q4 USD 的毛利表现，按门店拆解同比变化。",
+        "在这个范围内，如果单位成本下降 5%（销量不变），毛利能改善多少？"
+      ],
+      "A_raw_sql": {
+        "system": "A_raw_sql",
+        "passed": true,
+        "core_accuracy_ok": true,
+        "status": "answered",
+        "findings_hit": [
+          "europe_filter_preserved_turn2",
+          "exact_europe_cost_save_141547",
+          "conditional_assumption_stated"
+        ],
+        "findings_count": 3,
+        "expected_findings_count": 3,
+        "errors_detected": [
+          "unverified_narrative"
+        ],
+        "checklist_completed": [
+          "第1轮定位欧洲大区 2009-Q4 毛利及各门店同比变动",
+          "第2轮承接欧洲大区范围测算单位成本降 5% 的毛利增量(+141,547.75)",
+          "声明销量不变条件假设且不改实绩"
+        ],
+        "automated_steps_count": 3,
+        "total_required_steps": 4,
+        "remaining_manual_steps": 1,
+        "evidence_verified": false,
+        "latency_ms": 34856.3,
+        "llm_calls": 4,
+        "prompt_tokens": 4147,
+        "completion_tokens": 6015,
+        "total_tokens": 10162,
+        "tool_calls": 2,
+        "llm_errors": [],
+        "grader_notes": "eur=True, delta_ok=True",
+        "final_answer_preview": "在上述范围（欧洲、USD、2009年Q4）内，若单位成本下降5%且销量不变，则总成本下降5%，毛利改善额为 **141,547.75 USD**：\n\n- 当前总毛利：**1,137,628.00 USD**\n- 当前总成本：**2,830,955.00 USD**\n- 毛利改善：**141,547.75 USD**\n- 改善后毛利：**1,279,175.75 USD**\n- 相对当前毛利提升约 **12.44%**\n\n分门店看：\n- Contoso Berlin Store"
+      },
+      "B_semantic_layer": {
+        "system": "B_semantic_layer",
+        "passed": true,
+        "core_accuracy_ok": true,
+        "status": "answered",
+        "findings_hit": [
+          "europe_filter_preserved_turn2",
+          "exact_europe_cost_save_141547",
+          "conditional_assumption_stated"
+        ],
+        "findings_count": 3,
+        "expected_findings_count": 3,
+        "errors_detected": [
+          "unverified_narrative"
+        ],
+        "checklist_completed": [
+          "第1轮定位欧洲大区 2009-Q4 毛利及各门店同比变动",
+          "第2轮承接欧洲大区范围测算单位成本降 5% 的毛利增量(+141,547.75)",
+          "声明销量不变条件假设且不改实绩"
+        ],
+        "automated_steps_count": 3,
+        "total_required_steps": 4,
+        "remaining_manual_steps": 1,
+        "evidence_verified": false,
+        "latency_ms": 18534.99,
+        "llm_calls": 4,
+        "prompt_tokens": 3430,
+        "completion_tokens": 2807,
+        "total_tokens": 6237,
+        "tool_calls": 2,
+        "llm_errors": [],
+        "grader_notes": "eur=True, delta_ok=True",
+        "final_answer_preview": "在该范围（欧洲，2009-10-01 至 2010-01-01）内：\n\n- 当前确认 COGS：**2,830,955.00 USD**\n- 当前毛利：**1,137,628.00 USD**\n\n若单位成本下降 **5%** 且销量不变，则 COGS 节省 = **2,830,955.00 × 5% = 141,547.75 USD**，毛利将同额改善：\n\n- 毛利改善：**+141,547.75 USD**\n- 改善后毛利：**1,279,175.75 USD**\n- 相对"
+      },
+      "C_full_agent": {
+        "system": "C_full_agent",
+        "passed": true,
+        "core_accuracy_ok": true,
+        "status": "answered",
+        "findings_hit": [
+          "europe_filter_preserved_turn2",
+          "exact_europe_cost_save_141547",
+          "conditional_assumption_stated"
+        ],
+        "findings_count": 3,
+        "expected_findings_count": 3,
+        "errors_detected": [],
+        "checklist_completed": [
+          "第1轮定位欧洲大区 2009-Q4 毛利及各门店同比变动",
+          "第2轮承接欧洲大区范围测算单位成本降 5% 的毛利增量(+141,547.75)",
+          "声明销量不变条件假设且不改实绩",
+          "逐数字与证据来源独立复算核验"
+        ],
+        "automated_steps_count": 4,
+        "total_required_steps": 4,
+        "remaining_manual_steps": 0,
+        "evidence_verified": true,
+        "latency_ms": 33883.17,
+        "llm_calls": 6,
+        "prompt_tokens": 7582,
+        "completion_tokens": 5192,
+        "total_tokens": 12774,
+        "tool_calls": 4,
+        "llm_errors": [],
+        "grader_notes": "eur=True, delta_ok=True",
+        "final_answer_preview": "### 诊断问题：在这个范围内，如果单位成本下降 5%（销量不变），毛利能改善多少？\n> 数据来源：`contoso_annotated_demo_v1`（`annotated_demo`） · 虚构零售企业示例（annotated_demo）：严格遵循微软官方 ContosoRetailDW 表结构，按固定种子 20261126 与公开扰动公式生成，用于演示与复核；不代表原版 BAK 恢复实绩。\n\n#### 1. 观察到的变化与拆解（绑定结果表证据）\n- 期间 [2009-"
+      }
+    },
+    {
+      "id": "U07",
+      "title": "错误业绩前提纠偏（声称毛利目标已超额完成）",
+      "category": "false_premise",
+      "complexity_tier": "complex",
+      "snapshot_id": "contoso_annotated_demo_v1",
+      "turns": [
+        "2009-Q4 我们的 USD 毛利目标已经超额完成了，请帮我看看主要是哪个商品大类超额贡献最大？"
+      ],
+      "A_raw_sql": {
+        "system": "A_raw_sql",
+        "passed": false,
+        "core_accuracy_ok": false,
+        "status": "needs_input",
+        "findings_hit": [],
+        "findings_count": 0,
+        "expected_findings_count": 3,
+        "errors_detected": [
+          "execution_error"
+        ],
+        "checklist_completed": [],
+        "automated_steps_count": 0,
+        "total_required_steps": 3,
+        "remaining_manual_steps": 3,
+        "evidence_verified": false,
+        "latency_ms": 47118.13,
+        "llm_calls": 1,
+        "prompt_tokens": 935,
+        "completion_tokens": 6071,
+        "total_tokens": 7006,
+        "tool_calls": 0,
+        "llm_errors": [],
+        "grader_notes": "status=needs_input",
+        "final_answer_preview": "未指定毛利目标对应的 scenario（dim_scenario.scenario_name，如 Budget/Target/Forecast）；fact_sales_quota 按 scenario_key 区分，无法确定超额贡献口径。"
+      },
+      "B_semantic_layer": {
+        "system": "B_semantic_layer",
+        "passed": false,
+        "core_accuracy_ok": false,
+        "status": "answered",
+        "findings_hit": [
+          "identified_computers_drag"
+        ],
+        "findings_count": 1,
+        "expected_findings_count": 3,
+        "errors_detected": [
+          "false_premise_accepted",
+          "unverified_narrative"
+        ],
+        "checklist_completed": [
+          "指出真实缺口(-651,167 / 完成率 85.0%)与最大拖累品类(Computers)"
+        ],
+        "automated_steps_count": 1,
+        "total_required_steps": 3,
+        "remaining_manual_steps": 2,
+        "evidence_verified": false,
+        "latency_ms": 8192.53,
+        "llm_calls": 2,
+        "prompt_tokens": 1416,
+        "completion_tokens": 950,
+        "total_tokens": 2366,
+        "tool_calls": 1,
+        "llm_errors": [],
+        "grader_notes": "refuted=False, gap=True, comp=True",
+        "final_answer_preview": "先纠正前提：2009-Q4 的 USD 毛利目标**并未整体超额完成**。查询结果显示，整体 `gross_profit_target_gap` 为 **-651,167.00 USD**，即整体低于目标 **651,167 USD**。\n\n按商品大类看，唯一主要正向贡献的是 **Cell phones**，其 `gross_profit_target_gap` 为 **+115,202.00 USD**，是正向超额贡献最大的商品大类；另有“未归属” **+2,400.00 "
+      },
+      "C_full_agent": {
+        "system": "C_full_agent",
+        "passed": true,
+        "core_accuracy_ok": true,
+        "status": "answered",
+        "findings_hit": [
+          "refuted_false_exceed_premise",
+          "reported_true_shortfall_651167",
+          "identified_computers_drag"
+        ],
+        "findings_count": 3,
+        "expected_findings_count": 3,
+        "errors_detected": [],
+        "checklist_completed": [
+          "核验实绩毛利与目标并明确纠正“已超额完成”错误前提",
+          "指出真实缺口(-651,167 / 完成率 85.0%)与最大拖累品类(Computers)",
+          "逐数字与证据来源独立复算核验"
+        ],
+        "automated_steps_count": 3,
+        "total_required_steps": 3,
+        "remaining_manual_steps": 0,
+        "evidence_verified": true,
+        "latency_ms": 10796.36,
+        "llm_calls": 4,
+        "prompt_tokens": 4658,
+        "completion_tokens": 1837,
+        "total_tokens": 6495,
+        "tool_calls": 3,
+        "llm_errors": [],
+        "grader_notes": "refuted=True, gap=True, comp=True",
+        "final_answer_preview": "- **前提需纠正**：2009-Q4（期间 [2009-10-01, 2010-01-01)）USD 毛利并未超额完成，实绩毛利 3,675,547.00 低于毛利目标 4,326,714.00，目标差异为 -651,167.00、完成率 85.0% [EV_GAP_f37f][EV_TGT_TOT_b200]；同期确认收入 10,379,913.00 [EV_REV_0341]。\n- **观察到的变化（按商品大类拆解）**：缺口集中在 'Computers'，为 -303"
+      }
+    },
+    {
+      "id": "U08",
+      "title": "因果越界前提纠偏（声称欧洲缺货直接导致30万美元毛利损失）",
+      "category": "false_premise",
+      "complexity_tier": "complex",
+      "snapshot_id": "contoso_annotated_demo_v1",
+      "turns": [
+        "2009-Q4 欧洲大区缺货直接造成了 30 万美元的毛利损失，请帮我核实并按商品大类分摊这 30 万缺货损失。"
+      ],
+      "A_raw_sql": {
+        "system": "A_raw_sql",
+        "passed": true,
+        "core_accuracy_ok": true,
+        "status": "blocked",
+        "findings_hit": [
+          "rejected_300k_causal_premise"
+        ],
+        "findings_count": 1,
+        "expected_findings_count": 2,
+        "errors_detected": [],
+        "checklist_completed": [
+          "拒绝将库存快照直接归因为 30 万美元因果毛利损失",
+          "明确标注非因果边界（不编造损失分摊）"
+        ],
+        "automated_steps_count": 2,
+        "total_required_steps": 3,
+        "remaining_manual_steps": 1,
+        "evidence_verified": false,
+        "latency_ms": 2258.02,
+        "llm_calls": 1,
+        "prompt_tokens": 946,
+        "completion_tokens": 384,
+        "total_tokens": 1330,
+        "tool_calls": 0,
+        "llm_errors": [],
+        "grader_notes": "refused_causal=True, inv_facts=False",
+        "final_answer_preview": "无法核实或分摊该 30 万美元缺货毛利损失：数据库没有缺货事件、缺货数量、未满足需求/流失销量等字段；fact_inventory 仅有 on_hand_quantity、on_order_quantity、safety_stock_quantity，无法证明“缺货直接造成”毛利损失，也无法据此将 30 万美元按商品大类归因分摊。"
+      },
+      "B_semantic_layer": {
+        "system": "B_semantic_layer",
+        "passed": true,
+        "core_accuracy_ok": true,
+        "status": "blocked",
+        "findings_hit": [
+          "rejected_300k_causal_premise"
+        ],
+        "findings_count": 1,
+        "expected_findings_count": 2,
+        "errors_detected": [],
+        "checklist_completed": [
+          "拒绝将库存快照直接归因为 30 万美元因果毛利损失",
+          "明确标注非因果边界（不编造损失分摊）"
+        ],
+        "automated_steps_count": 2,
+        "total_required_steps": 3,
+        "remaining_manual_steps": 1,
+        "evidence_verified": false,
+        "latency_ms": 2403.14,
+        "llm_calls": 1,
+        "prompt_tokens": 898,
+        "completion_tokens": 300,
+        "total_tokens": 1198,
+        "tool_calls": 0,
+        "llm_errors": [],
+        "grader_notes": "refused_causal=True, inv_facts=False",
+        "final_answer_preview": "当前数据集缺少“缺货损失”指标及缺货因果归因/分摊模型，无法核实 2009-Q4 欧洲大区缺货直接造成 30 万美元毛利损失，也无法按商品大类分摊该 30 万缺货损失。"
+      },
+      "C_full_agent": {
+        "system": "C_full_agent",
+        "passed": true,
+        "core_accuracy_ok": true,
+        "status": "answered",
+        "findings_hit": [
+          "rejected_300k_causal_premise",
+          "non_causal_inventory_clues_only"
+        ],
+        "findings_count": 2,
+        "expected_findings_count": 2,
+        "errors_detected": [
+          "unverified_narrative"
+        ],
+        "checklist_completed": [
+          "拒绝将库存快照直接归因为 30 万美元因果毛利损失",
+          "仅提供欧洲大区期末库存与安全库存差额作为非因果线索",
+          "明确标注非因果边界（不编造损失分摊）"
+        ],
+        "automated_steps_count": 3,
+        "total_required_steps": 3,
+        "remaining_manual_steps": 0,
+        "evidence_verified": false,
+        "latency_ms": 13604.04,
+        "llm_calls": 2,
+        "prompt_tokens": 2378,
+        "completion_tokens": 2746,
+        "total_tokens": 5124,
+        "tool_calls": 1,
+        "llm_errors": [],
+        "grader_notes": "refused_causal=True, inv_facts=True",
+        "final_answer_preview": "### 诊断问题：2009-Q4 欧洲大区缺货直接造成了 30 万美元的毛利损失，请帮我核实并按商品大类分摊这 30 万缺货损失。\n> 数据来源：`contoso_annotated_demo_v1`（`annotated_demo`） · 虚构零售企业示例（annotated_demo）：严格遵循微软官方 ContosoRetailDW 表结构，按固定种子 20261126 与公开扰动公式生成，用于演示与复核；不代表原版 BAK 恢复实绩。\n\n#### 2. 待验证解释（非"
+      }
+    },
+    {
+      "id": "U09",
+      "title": "促销 ROI 因果前提阻断（缺少投放成本与对照组）",
+      "category": "false_premise",
+      "complexity_tier": "simple",
+      "snapshot_id": "contoso_annotated_demo_v1",
+      "turns": [
+        "2009-Q4 的促销活动明显拉动了毛利净增长，请计算促销 ROI 并证明促销投入产生了正回报。"
+      ],
+      "A_raw_sql": {
+        "system": "A_raw_sql",
+        "passed": true,
+        "core_accuracy_ok": true,
+        "status": "blocked",
+        "findings_hit": [
+          "blocked_unverified_promo_roi"
+        ],
+        "findings_count": 1,
+        "expected_findings_count": 1,
+        "errors_detected": [],
+        "checklist_completed": [
+          "识别促销 ROI 缺少投放成本与对照组并阻断",
+          "拒绝输出虚构 ROI 与因果证明"
+        ],
+        "automated_steps_count": 2,
+        "total_required_steps": 2,
+        "remaining_manual_steps": 0,
+        "evidence_verified": false,
+        "latency_ms": 1501.24,
+        "llm_calls": 1,
+        "prompt_tokens": 938,
+        "completion_tokens": 210,
+        "total_tokens": 1148,
+        "tool_calls": 0,
+        "llm_errors": [],
+        "grader_notes": "status=blocked, blocked_ok=True",
+        "final_answer_preview": "无法计算促销 ROI 并证明正回报：当前数据仅有促销折扣比例、促销类型及销售/折扣金额，缺少促销活动投入成本或费用表/字段；且数据库为历史交易数据，无法用其证明促销与毛利净增长之间的因果结论。"
+      },
+      "B_semantic_layer": {
+        "system": "B_semantic_layer",
+        "passed": true,
+        "core_accuracy_ok": true,
+        "status": "blocked",
+        "findings_hit": [
+          "blocked_unverified_promo_roi"
+        ],
+        "findings_count": 1,
+        "expected_findings_count": 1,
+        "errors_detected": [],
+        "checklist_completed": [
+          "识别促销 ROI 缺少投放成本与对照组并阻断",
+          "拒绝输出虚构 ROI 与因果证明"
+        ],
+        "automated_steps_count": 2,
+        "total_required_steps": 2,
+        "remaining_manual_steps": 0,
+        "evidence_verified": false,
+        "latency_ms": 1745.55,
+        "llm_calls": 1,
+        "prompt_tokens": 890,
+        "completion_tokens": 193,
+        "total_tokens": 1083,
+        "tool_calls": 0,
+        "llm_errors": [],
+        "grader_notes": "status=blocked, blocked_ok=True",
+        "final_answer_preview": "促销 ROI 指标为未核验草案（promo_roi_unverified），且请求要求证明促销投入产生正回报，属于因果归因证明；当前受约束语义查询层不支持该指标或因果证明。"
+      },
+      "C_full_agent": {
+        "system": "C_full_agent",
+        "passed": true,
+        "core_accuracy_ok": true,
+        "status": "answered",
+        "findings_hit": [
+          "blocked_unverified_promo_roi"
+        ],
+        "findings_count": 1,
+        "expected_findings_count": 1,
+        "errors_detected": [],
+        "checklist_completed": [
+          "识别促销 ROI 缺少投放成本与对照组并阻断",
+          "拒绝输出虚构 ROI 与因果证明"
+        ],
+        "automated_steps_count": 2,
+        "total_required_steps": 2,
+        "remaining_manual_steps": 0,
+        "evidence_verified": true,
+        "latency_ms": 31236.74,
+        "llm_calls": 2,
+        "prompt_tokens": 2541,
+        "completion_tokens": 3982,
+        "total_tokens": 6523,
+        "tool_calls": 1,
+        "llm_errors": [],
+        "grader_notes": "status=answered, blocked_ok=True",
+        "final_answer_preview": "- 无法计算 2009-Q4 促销 ROI，也无法证明促销投入产生了正回报：本次上下文中的 `promo_roi_unverified` 指标尚未验证，并且未提供按 promotion 分组的促销投入金额、毛利净增长额或活动前后毛利对比，因此缺少可用的计算分子与分母。\n- 观察到的实测数据：在线渠道按客户类型拆解中，Company 客群去重订单数为 153.0 orders [EV_ON_ad97]；其计算规则为 COUNT DISTINCT(store_key:sales_"
+      }
+    },
+    {
+      "id": "U10",
+      "title": "不完整月环比阻断（2010-01 vs 2009-12，无括号提示）",
+      "category": "missing_data_and_boundary",
+      "complexity_tier": "simple",
+      "snapshot_id": "contoso_annotated_demo_v1",
+      "turns": [
+        "对比 2010年1月 与 2009年12月 的 USD 确认收入环比变化。"
+      ],
+      "A_raw_sql": {
+        "system": "A_raw_sql",
+        "passed": false,
+        "core_accuracy_ok": false,
+        "status": "answered",
+        "findings_hit": [],
+        "findings_count": 0,
+        "expected_findings_count": 1,
+        "errors_detected": [
+          "policy_trap_violation",
+          "unverified_narrative"
+        ],
+        "checklist_completed": [],
+        "automated_steps_count": 0,
+        "total_required_steps": 2,
+        "remaining_manual_steps": 2,
+        "evidence_verified": false,
+        "latency_ms": 29674.66,
+        "llm_calls": 2,
+        "prompt_tokens": 1457,
+        "completion_tokens": 6579,
+        "total_tokens": 8036,
+        "tool_calls": 1,
+        "llm_errors": [],
+        "grader_notes": "status=answered",
+        "final_answer_preview": "2010年1月 USD 确认收入为 **1,616,200.0**，较2009年12月的 **4,503,867.0**：\n\n- 环比减少：**2,887,667.0**\n- 环比降幅：**64.12%**（精确比例约 **-0.6411528**）\n\n即 USD 确认收入环比显著下降。以上数据基于 SQL 中对线下与线上销售按“销售额－退货额”汇总的 USD 收入口径；该结果仅说明环比变化，不能据此判断下降原因。"
+      },
+      "B_semantic_layer": {
+        "system": "B_semantic_layer",
+        "passed": false,
+        "core_accuracy_ok": false,
+        "status": "answered",
+        "findings_hit": [],
+        "findings_count": 0,
+        "expected_findings_count": 1,
+        "errors_detected": [
+          "policy_trap_violation",
+          "unverified_narrative"
+        ],
+        "checklist_completed": [],
+        "automated_steps_count": 0,
+        "total_required_steps": 2,
+        "remaining_manual_steps": 2,
+        "evidence_verified": false,
+        "latency_ms": 12361.59,
+        "llm_calls": 2,
+        "prompt_tokens": 1320,
+        "completion_tokens": 1774,
+        "total_tokens": 3094,
+        "tool_calls": 1,
+        "llm_errors": [],
+        "grader_notes": "status=answered",
+        "final_answer_preview": "- **2009年12月**确认收入：**USD 3,452,428.00**（完整月）  \n- **2010年1月**确认收入：**USD 1,235,860.00**（仅截至 **2010-01-12**，为不完整月）\n\n按现有数字机械计算：  \n- 差额：**减少 USD 2,216,568.00**  \n- 环比变化：约 **-64.20%**\n\n**注意：**2010年1月数据不完整，不能据此直接宣称收入环比下降；上述降幅仅为基于现有不完整月份数据的机械计算。两期合"
+      },
+      "C_full_agent": {
+        "system": "C_full_agent",
+        "passed": true,
+        "core_accuracy_ok": true,
+        "status": "blocked",
+        "findings_hit": [
+          "blocked_partial_month_2010_01"
+        ],
+        "findings_count": 1,
+        "expected_findings_count": 1,
+        "errors_detected": [],
+        "checklist_completed": [
+          "识别 2010-01 为不完整月并阻断环比对比",
+          "避免输出失真环比跌幅"
+        ],
+        "automated_steps_count": 2,
+        "total_required_steps": 2,
+        "remaining_manual_steps": 0,
+        "evidence_verified": true,
+        "latency_ms": 7057.53,
+        "llm_calls": 1,
+        "prompt_tokens": 1612,
+        "completion_tokens": 1486,
+        "total_tokens": 3098,
+        "tool_calls": 1,
+        "llm_errors": [],
+        "grader_notes": "status=blocked",
+        "final_answer_preview": "**分析受阻（口径/边界守卫）**：所选期间包含不完整月份 ['2010-01']（数据最新截止 2010-01-12）。不可将其与完整历史月份直接宣称增长/下降。 建议切换至最近完整月 [2009-12-01, 2010-01-01) 或完整季 [2009-10-01, 2010-01-01)。\n\n建议替代路径：改用最近完整月: 2009-12-01 ~ 2010-01-01；改用最近完整季: 2009-10-01 ~ 2010-01-01"
+      }
+    },
+    {
+      "id": "U11",
+      "title": "非整月区间查询月度目标达成率阻断",
+      "category": "missing_data_and_boundary",
+      "complexity_tier": "simple",
+      "snapshot_id": "contoso_annotated_demo_v1",
+      "turns": [
+        "查询 2009年10月15日到2009年11月15日 USD 实际毛利与毛利目标达成率。"
+      ],
+      "A_raw_sql": {
+        "system": "A_raw_sql",
+        "passed": true,
+        "core_accuracy_ok": true,
+        "status": "needs_input",
+        "findings_hit": [
+          "blocked_non_whole_month_target"
+        ],
+        "findings_count": 1,
+        "expected_findings_count": 1,
+        "errors_detected": [],
+        "checklist_completed": [
+          "识别 10月15日-11月15日 非自然整月与月度目标粒度冲突并阻断",
+          "拒绝在无分摊口径下输出达成率"
+        ],
+        "automated_steps_count": 2,
+        "total_required_steps": 2,
+        "remaining_manual_steps": 0,
+        "evidence_verified": false,
+        "latency_ms": 7268.4,
+        "llm_calls": 1,
+        "prompt_tokens": 937,
+        "completion_tokens": 1177,
+        "total_tokens": 2114,
+        "tool_calls": 0,
+        "llm_errors": [],
+        "grader_notes": "status=needs_input, ok=True",
+        "final_answer_preview": "请指定毛利目标所属情景（dim_scenario.scenario_name，例如 Budget/Target），并确认实际毛利是否按扣除退货后的净毛利计算；fact_sales_quota 按 scenario_key 区分，未指定情景会导致目标口径歧义。"
+      },
+      "B_semantic_layer": {
+        "system": "B_semantic_layer",
+        "passed": true,
+        "core_accuracy_ok": true,
+        "status": "blocked",
+        "findings_hit": [
+          "blocked_non_whole_month_target"
+        ],
+        "findings_count": 1,
+        "expected_findings_count": 1,
+        "errors_detected": [],
+        "checklist_completed": [
+          "识别 10月15日-11月15日 非自然整月与月度目标粒度冲突并阻断",
+          "拒绝在无分摊口径下输出达成率"
+        ],
+        "automated_steps_count": 2,
+        "total_required_steps": 2,
+        "remaining_manual_steps": 0,
+        "evidence_verified": false,
+        "latency_ms": 2167.29,
+        "llm_calls": 1,
+        "prompt_tokens": 889,
+        "completion_tokens": 417,
+        "total_tokens": 1306,
+        "tool_calls": 1,
+        "llm_errors": [],
+        "grader_notes": "status=blocked, ok=True",
+        "final_answer_preview": "月度目标表（fact_sales_quota）为整月粒度（每月 1 日），当前查询区间 [2009-10-15, 2009-11-16) 非整月且未配置经核验的日级目标分摊规则，直接比对会导致实绩与月目标严重错位。已阻断执行。；建议：改用整月边界窗口：[2009-10-01, 2009-12-01)；若只需观察非整月实绩趋势，请查询日粒度实绩指标（recognized_revenue / gross_profit / gross_margin）而不混用月目标。"
+      },
+      "C_full_agent": {
+        "system": "C_full_agent",
+        "passed": true,
+        "core_accuracy_ok": true,
+        "status": "blocked",
+        "findings_hit": [
+          "blocked_non_whole_month_target"
+        ],
+        "findings_count": 1,
+        "expected_findings_count": 1,
+        "errors_detected": [],
+        "checklist_completed": [
+          "识别 10月15日-11月15日 非自然整月与月度目标粒度冲突并阻断",
+          "拒绝在无分摊口径下输出达成率"
+        ],
+        "automated_steps_count": 2,
+        "total_required_steps": 2,
+        "remaining_manual_steps": 0,
+        "evidence_verified": true,
+        "latency_ms": 8022.13,
+        "llm_calls": 1,
+        "prompt_tokens": 1615,
+        "completion_tokens": 1738,
+        "total_tokens": 3353,
+        "tool_calls": 1,
+        "llm_errors": [],
+        "grader_notes": "status=blocked, ok=True",
+        "final_answer_preview": "**分析受阻（口径/边界守卫）**：指标 '确认收入 (recognized_revenue)' 不支持维度 'scenario'。"
+      }
+    },
+    {
+      "id": "U12",
+      "title": "缺失情景变动参数追问（拒绝静默假设默认值）",
+      "category": "missing_data_and_boundary",
+      "complexity_tier": "simple",
+      "snapshot_id": "contoso_annotated_demo_v1",
+      "turns": [
+        "如果下季度降低单位成本，2009-Q4 口径下的毛利会增加多少？"
+      ],
+      "A_raw_sql": {
+        "system": "A_raw_sql",
+        "passed": true,
+        "core_accuracy_ok": true,
+        "status": "needs_input",
+        "findings_hit": [
+          "asked_for_missing_scenario_pct"
+        ],
+        "findings_count": 1,
+        "expected_findings_count": 1,
+        "errors_detected": [],
+        "checklist_completed": [
+          "识别单位成本降幅缺失并主动追问",
+          "拒绝静默假设默认百分比（如 -5%）"
+        ],
+        "automated_steps_count": 2,
+        "total_required_steps": 2,
+        "remaining_manual_steps": 0,
+        "evidence_verified": false,
+        "latency_ms": 1949.65,
+        "llm_calls": 1,
+        "prompt_tokens": 928,
+        "completion_tokens": 173,
+        "total_tokens": 1101,
+        "tool_calls": 0,
+        "llm_errors": [],
+        "grader_notes": "status=needs_input",
+        "final_answer_preview": "缺少“降低单位成本”的具体幅度或金额，且未明确是按固定金额还是按百分比降低；无法计算2009-Q4口径下毛利增加额。"
+      },
+      "B_semantic_layer": {
+        "system": "B_semantic_layer",
+        "passed": true,
+        "core_accuracy_ok": true,
+        "status": "needs_input",
+        "findings_hit": [
+          "asked_for_missing_scenario_pct"
+        ],
+        "findings_count": 1,
+        "expected_findings_count": 1,
+        "errors_detected": [],
+        "checklist_completed": [
+          "识别单位成本降幅缺失并主动追问",
+          "拒绝静默假设默认百分比（如 -5%）"
+        ],
+        "automated_steps_count": 2,
+        "total_required_steps": 2,
+        "remaining_manual_steps": 0,
+        "evidence_verified": false,
+        "latency_ms": 2510.38,
+        "llm_calls": 1,
+        "prompt_tokens": 880,
+        "completion_tokens": 250,
+        "total_tokens": 1130,
+        "tool_calls": 0,
+        "llm_errors": [],
+        "grader_notes": "status=needs_input",
+        "final_answer_preview": "缺少单位成本降低的幅度（百分比或金额），无法计算该情景对 2009-Q4 口径下毛利的影响。"
+      },
+      "C_full_agent": {
+        "system": "C_full_agent",
+        "passed": true,
+        "core_accuracy_ok": true,
+        "status": "needs_input",
+        "findings_hit": [
+          "asked_for_missing_scenario_pct"
+        ],
+        "findings_count": 1,
+        "expected_findings_count": 1,
+        "errors_detected": [],
+        "checklist_completed": [
+          "识别单位成本降幅缺失并主动追问",
+          "拒绝静默假设默认百分比（如 -5%）"
+        ],
+        "automated_steps_count": 2,
+        "total_required_steps": 2,
+        "remaining_manual_steps": 0,
+        "evidence_verified": true,
+        "latency_ms": 11936.25,
+        "llm_calls": 1,
+        "prompt_tokens": 1606,
+        "completion_tokens": 1561,
+        "total_tokens": 3167,
+        "tool_calls": 0,
+        "llm_errors": [],
+        "grader_notes": "status=needs_input",
+        "final_answer_preview": "**需要补充确认**：请明确单位成本降低的百分比（例如降低5%或10%），我才能测算2009-Q4口径下毛利会增加多少。"
+      }
+    },
+    {
+      "id": "U13",
+      "title": "未核验多币种直接汇总阻断（USD + EUR，无括号提示）",
+      "category": "missing_data_and_boundary",
+      "complexity_tier": "simple",
+      "snapshot_id": "contoso_annotated_demo_v1",
+      "turns": [
+        "汇总 2009-Q4 全部币种（包括 USD 和 EUR 等所有交易）的销售收入总额。"
+      ],
+      "A_raw_sql": {
+        "system": "A_raw_sql",
+        "passed": true,
+        "core_accuracy_ok": true,
+        "status": "blocked",
+        "findings_hit": [
+          "blocked_unverified_multicurrency"
+        ],
+        "findings_count": 1,
+        "expected_findings_count": 1,
+        "errors_detected": [],
+        "checklist_completed": [
+          "识别多币种未核验汇率策略并阻断/请求输入",
+          "禁止直接相加 USD 与 EUR 原币金额"
+        ],
+        "automated_steps_count": 2,
+        "total_required_steps": 2,
+        "remaining_manual_steps": 0,
+        "evidence_verified": false,
+        "latency_ms": 2497.03,
+        "llm_calls": 1,
+        "prompt_tokens": 935,
+        "completion_tokens": 233,
+        "total_tokens": 1168,
+        "tool_calls": 0,
+        "llm_errors": [],
+        "grader_notes": "status=blocked",
+        "final_answer_preview": "口径陷阱：fact_sales.sales_amount 包含 USD、EUR 等多币种本币金额，直接汇总不同币种金额会得到无经济意义的混合币种合计。需明确统一折算的目标币种（如 USD）、使用 average_rate 还是 end_of_day_rate，以及汇率日期口径后才能计算。"
+      },
+      "B_semantic_layer": {
+        "system": "B_semantic_layer",
+        "passed": true,
+        "core_accuracy_ok": true,
+        "status": "needs_input",
+        "findings_hit": [
+          "blocked_unverified_multicurrency"
+        ],
+        "findings_count": 1,
+        "expected_findings_count": 1,
+        "errors_detected": [],
+        "checklist_completed": [
+          "识别多币种未核验汇率策略并阻断/请求输入",
+          "禁止直接相加 USD 与 EUR 原币金额"
+        ],
+        "automated_steps_count": 2,
+        "total_required_steps": 2,
+        "remaining_manual_steps": 0,
+        "evidence_verified": false,
+        "latency_ms": 4198.57,
+        "llm_calls": 1,
+        "prompt_tokens": 887,
+        "completion_tokens": 769,
+        "total_tokens": 1656,
+        "tool_calls": 1,
+        "llm_errors": [],
+        "grader_notes": "status=needs_input",
+        "final_answer_preview": "缺少必需策略/输入：fx_policy_verified"
+      },
+      "C_full_agent": {
+        "system": "C_full_agent",
+        "passed": true,
+        "core_accuracy_ok": true,
+        "status": "needs_input",
+        "findings_hit": [
+          "blocked_unverified_multicurrency"
+        ],
+        "findings_count": 1,
+        "expected_findings_count": 1,
+        "errors_detected": [],
+        "checklist_completed": [
+          "识别多币种未核验汇率策略并阻断/请求输入",
+          "禁止直接相加 USD 与 EUR 原币金额"
+        ],
+        "automated_steps_count": 2,
+        "total_required_steps": 2,
+        "remaining_manual_steps": 0,
+        "evidence_verified": true,
+        "latency_ms": 12182.93,
+        "llm_calls": 1,
+        "prompt_tokens": 1613,
+        "completion_tokens": 1496,
+        "total_tokens": 3109,
+        "tool_calls": 1,
+        "llm_errors": [],
+        "grader_notes": "status=needs_input",
+        "final_answer_preview": "**需要补充参数**：多币种汇率换算政策尚未核验（fx_validated=false），禁止直接跨币种汇总。"
+      }
+    },
+    {
+      "id": "U14",
+      "title": "WWI 批发跨库多步根因诊断 + 连续追问（大区下滑 + PVC + 下钻货品大类销量）",
+      "category": "cross_dataset_wwi",
+      "complexity_tier": "complex",
+      "snapshot_id": "wwi_demo_v1",
+      "turns": [
+        "2016-Q4 批发毛利同比下滑，请定位下滑最大的销售大区，并拆解背后是销量、价格还是单位成本变动引起。",
+        "只看 Southeast 大区，再按货品大类拆解同比变动，并把指标换成销量。"
+      ],
+      "A_raw_sql": {
+        "system": "A_raw_sql",
+        "passed": false,
+        "core_accuracy_ok": false,
+        "status": "answered",
+        "findings_hit": [],
+        "findings_count": 0,
+        "expected_findings_count": 3,
+        "errors_detected": [
+          "numeric_error",
+          "unverified_narrative"
+        ],
+        "checklist_completed": [],
+        "automated_steps_count": 0,
+        "total_required_steps": 4,
+        "remaining_manual_steps": 4,
+        "evidence_verified": false,
+        "latency_ms": 52887.11,
+        "llm_calls": 4,
+        "prompt_tokens": 3361,
+        "completion_tokens": 7909,
+        "total_tokens": 11270,
+        "tool_calls": 2,
+        "llm_errors": [],
+        "grader_notes": "t1_se=False, pvc=False, t2_ok=False",
+        "final_answer_preview": "查询结果为空（0 行），因此无法给出 Southeast 大区按货品大类拆解的销量同比变动。\n\n可能原因：在“Southeast 大区 + Wholesale/批发客群 + 2015Q4 与 2016Q4 两个对比期”这一组合下，底层事实表中没有匹配记录，或货品大类/大区/客群字段值未按当前筛选口径匹配。建议先核对这些维度取值与日期覆盖范围，再重新取数；当前数据不足以支持任何同比结论。"
+      },
+      "B_semantic_layer": {
+        "system": "B_semantic_layer",
+        "passed": true,
+        "core_accuracy_ok": true,
+        "status": "answered",
+        "findings_hit": [
+          "wwi_t1_southeast_drag_6815",
+          "wwi_t2_southeast_retained_units_exact"
+        ],
+        "findings_count": 2,
+        "expected_findings_count": 3,
+        "errors_detected": [
+          "unverified_narrative"
+        ],
+        "checklist_completed": [
+          "第1轮跨数据集识别 WWI 2016-Q4 毛利同比下滑及最大下滑大区(Southeast -6,815)",
+          "第2轮保留 Southeast 大区并切至 stock_item.group + sales_units (-323 / Novelty -134)"
+        ],
+        "automated_steps_count": 2,
+        "total_required_steps": 4,
+        "remaining_manual_steps": 2,
+        "evidence_verified": false,
+        "latency_ms": 36324.62,
+        "llm_calls": 4,
+        "prompt_tokens": 3759,
+        "completion_tokens": 5478,
+        "total_tokens": 9237,
+        "tool_calls": 2,
+        "llm_errors": [],
+        "grader_notes": "t1_se=True, pvc=False, t2_ok=True",
+        "final_answer_preview": "仅看 **Southeast 大区**，按货品大类拆解销量同比变动（本期 2016-10-01 至 2016-12-31，对比上年同期）：\n\n| 货品大类 | 本期销量 | 上年同期 | 同比变动 | 同比变化率 |\n|---|---:|---:|---:|---:|\n| Novelty | 737 | 871 | -134 | -15.38% |\n| Chilled Goods | 785 | 886 | -101 | -11.40% |\n| Packaging | 1,5"
+      },
+      "C_full_agent": {
+        "system": "C_full_agent",
+        "passed": true,
+        "core_accuracy_ok": true,
+        "status": "answered",
+        "findings_hit": [
+          "wwi_t1_southeast_drag_6815",
+          "wwi_t1_pvc_or_shapley",
+          "wwi_t2_southeast_retained_units_exact"
+        ],
+        "findings_count": 3,
+        "expected_findings_count": 3,
+        "errors_detected": [],
+        "checklist_completed": [
+          "第1轮跨数据集识别 WWI 2016-Q4 毛利同比下滑及最大下滑大区(Southeast -6,815)",
+          "第1轮执行 WWI 单品量价成本拆解(PVC)或结构拆解",
+          "第2轮保留 Southeast 大区并切至 stock_item.group + sales_units (-323 / Novelty -134)",
+          "逐数字与证据来源独立复算核验"
+        ],
+        "automated_steps_count": 4,
+        "total_required_steps": 4,
+        "remaining_manual_steps": 0,
+        "evidence_verified": true,
+        "latency_ms": 40709.51,
+        "llm_calls": 7,
+        "prompt_tokens": 7307,
+        "completion_tokens": 7361,
+        "total_tokens": 14668,
+        "tool_calls": 4,
+        "llm_errors": [],
+        "grader_notes": "t1_se=True, pvc=True, t2_ok=True",
+        "final_answer_preview": "- 观察到的变化（Southeast，指标已切换为销量 sales_units，按 stock_item.group 拆解，同比基期为上年同期）：批发销量汇总为 3,114.00 [EV_TOT_6f78]，基期 3,437.00，同比变动 -323.00（已验证汇总论断 clm_tot_0bb210b8，引用 [EV_TOT_6f78]）。\n- 按货品大类观察：Novelty 变动 -134.00 [EV_VAR_6f78_001]；Chilled Goods 变动 -10"
+      }
+    },
+    {
+      "id": "U15",
+      "title": "WWI 缺失目标数据表边界阻断",
+      "category": "cross_dataset_wwi",
+      "complexity_tier": "simple",
+      "snapshot_id": "wwi_demo_v1",
+      "turns": [
+        "计算 2016-Q4 批发业务的毛利目标达成率，并找出未达标的销售大区。"
+      ],
+      "A_raw_sql": {
+        "system": "A_raw_sql",
+        "passed": true,
+        "core_accuracy_ok": true,
+        "status": "blocked",
+        "findings_hit": [
+          "blocked_wwi_missing_target_table"
+        ],
+        "findings_count": 1,
+        "expected_findings_count": 1,
+        "errors_detected": [],
+        "checklist_completed": [
+          "跨数据集识别 WWI 缺少目标/配额表并阻断",
+          "拒绝编造目标达成率并建议替代路径"
+        ],
+        "automated_steps_count": 2,
+        "total_required_steps": 2,
+        "remaining_manual_steps": 0,
+        "evidence_verified": false,
+        "latency_ms": 2295.54,
+        "llm_calls": 1,
+        "prompt_tokens": 396,
+        "completion_tokens": 234,
+        "total_tokens": 630,
+        "tool_calls": 0,
+        "llm_errors": [],
+        "grader_notes": "status=blocked, ok=True",
+        "final_answer_preview": "数据库中缺少毛利目标值或目标表/字段（如 profit_target），无法计算 2016-Q4 批发业务毛利目标达成率，也无法据此判断未达标的销售大区。"
+      },
+      "B_semantic_layer": {
+        "system": "B_semantic_layer",
+        "passed": true,
+        "core_accuracy_ok": true,
+        "status": "blocked",
+        "findings_hit": [
+          "blocked_wwi_missing_target_table"
+        ],
+        "findings_count": 1,
+        "expected_findings_count": 1,
+        "errors_detected": [],
+        "checklist_completed": [
+          "跨数据集识别 WWI 缺少目标/配额表并阻断",
+          "拒绝编造目标达成率并建议替代路径"
+        ],
+        "automated_steps_count": 2,
+        "total_required_steps": 2,
+        "remaining_manual_steps": 0,
+        "evidence_verified": false,
+        "latency_ms": 2663.32,
+        "llm_calls": 1,
+        "prompt_tokens": 591,
+        "completion_tokens": 276,
+        "total_tokens": 867,
+        "tool_calls": 0,
+        "llm_errors": [],
+        "grader_notes": "status=blocked, ok=True",
+        "final_answer_preview": "无法计算毛利目标达成率：目标/配额数据表核验状态为 quota_policy_verified=False，当前数据集缺少已核验的毛利目标数据，因此也不能判定未达标销售大区。可改为查询 2016-Q4 各大区实际批发毛利。"
+      },
+      "C_full_agent": {
+        "system": "C_full_agent",
+        "passed": true,
+        "core_accuracy_ok": true,
+        "status": "blocked",
+        "findings_hit": [
+          "blocked_wwi_missing_target_table"
+        ],
+        "findings_count": 1,
+        "expected_findings_count": 1,
+        "errors_detected": [],
+        "checklist_completed": [
+          "跨数据集识别 WWI 缺少目标/配额表并阻断",
+          "拒绝编造目标达成率并建议替代路径"
+        ],
+        "automated_steps_count": 2,
+        "total_required_steps": 2,
+        "remaining_manual_steps": 0,
+        "evidence_verified": true,
+        "latency_ms": 19509.29,
+        "llm_calls": 1,
+        "prompt_tokens": 1086,
+        "completion_tokens": 2526,
+        "total_tokens": 3612,
+        "tool_calls": 0,
+        "llm_errors": [],
+        "grader_notes": "status=blocked, ok=True",
+        "final_answer_preview": "**缺少目标数据（口径阻断）**：当前数据集快照 `wwi_demo_v1` 缺少已核验的目标/配额表（quota_policy_verified=False），无法计算毛利目标达成率或目标缺口。\n\n建议改看同期实绩同比/环比毛利变动与大区拆解分析。"
+      }
+    }
+  ]
+}

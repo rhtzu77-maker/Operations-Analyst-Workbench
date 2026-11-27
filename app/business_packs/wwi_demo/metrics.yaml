@@ -1,0 +1,94 @@
+metrics:
+  - id: recognized_revenue
+    version: "1.0"
+    status: published
+    display_name: 批发净销售额
+    definition: Wide World Importers 发票不含税净销售额。
+    expression: "SUM(f.total_excluding_tax)"
+    source_fields: ["FactSale.TotalExcludingTax"]
+    unit: currency
+    grain: daily
+    time_semantics: period_flow
+    aggregation: sum
+    fact: sales
+    allowed_dimensions: [date.month, territory.region, territory.state, stock_item.group, stock_item, customer_group, currency]
+    unsupported_dimensions: []
+    currency_policy: single_currency_until_fx_validated
+    requires: [revenue_policy_verified]
+    positive_direction: higher_is_better
+
+  - id: recognized_cogs
+    version: "1.0"
+    status: published
+    display_name: 批发销售成本
+    definition: 发票净销售额减去毛利得到的销售成本。
+    expression: "SUM(f.total_excluding_tax - f.profit)"
+    source_fields: ["FactSale.TotalExcludingTax", "FactSale.Profit"]
+    unit: currency
+    grain: daily
+    time_semantics: period_flow
+    aggregation: sum
+    fact: sales
+    allowed_dimensions: [date.month, territory.region, territory.state, stock_item.group, stock_item, customer_group, currency]
+    unsupported_dimensions: []
+    currency_policy: single_currency_until_fx_validated
+    requires: [cogs_policy_verified]
+    positive_direction: lower_is_better
+
+  - id: gross_profit
+    version: "1.0"
+    status: published
+    display_name: 批发毛利
+    definition: FactSale.Profit 汇总。
+    expression: "SUM(f.profit)"
+    dependencies: [recognized_revenue, recognized_cogs]
+    source_fields: ["FactSale.Profit"]
+    unit: currency
+    grain: daily
+    time_semantics: period_flow
+    aggregation: sum
+    fact: sales
+    allowed_dimensions: [date.month, territory.region, territory.state, stock_item.group, stock_item, customer_group, currency]
+    unsupported_dimensions: []
+    currency_policy: single_currency_until_fx_validated
+    requires: [revenue_policy_verified, cogs_policy_verified]
+    positive_direction: higher_is_better
+
+  - id: gross_margin
+    version: "1.0"
+    status: published
+    display_name: 批发毛利率
+    definition: 汇总毛利 / 汇总不含税净销售额（ratio of sums）。
+    expression: "SUM(f.profit) / NULLIF(SUM(f.total_excluding_tax), 0)"
+    numerator_expr: "SUM(f.profit)"
+    denominator_expr: "SUM(f.total_excluding_tax)"
+    dependencies: [gross_profit, recognized_revenue]
+    source_fields: ["FactSale.Profit", "FactSale.TotalExcludingTax"]
+    unit: ratio
+    grain: daily
+    time_semantics: period_flow
+    aggregation: ratio_of_sums
+    fact: sales
+    allowed_dimensions: [date.month, territory.region, territory.state, stock_item.group, stock_item, customer_group, currency]
+    unsupported_dimensions: []
+    currency_policy: single_currency_until_fx_validated
+    requires: [revenue_policy_verified, cogs_policy_verified]
+    positive_direction: higher_is_better
+
+  - id: sales_units
+    version: "1.0"
+    status: published
+    display_name: 批发销量
+    definition: FactSale.Quantity 汇总。
+    expression: "SUM(f.quantity)"
+    source_fields: ["FactSale.Quantity"]
+    unit: units
+    grain: daily
+    time_semantics: period_flow
+    aggregation: sum
+    fact: sales
+    allowed_dimensions: [date.month, territory.region, territory.state, stock_item.group, stock_item, customer_group]
+    unsupported_dimensions: []
+    currency_policy: currency_agnostic
+    requires: []
+    positive_direction: higher_is_better

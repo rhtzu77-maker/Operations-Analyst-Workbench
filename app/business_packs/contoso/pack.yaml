@@ -1,0 +1,236 @@
+id: contoso
+name: ContosoRetailDW 零售经营分析包
+version: "1.0.0"
+description: 面向微软原版 ContosoRetailDW 表结构的零售经营分析业务包，覆盖销售、毛利、目标、门店、商品、库存与在线客户。
+default_currency: USD
+date_table: dim_date
+facts:
+  sales:
+    table: fact_sales
+    date_col: date_key
+    currency_col: currency_code
+    grain: [date_key, channel_key, store_key, product_key, promotion_key, currency_key]
+    pk: sales_key
+    joins:
+      date: {table: dim_date, left_key: date_key, right_key: date_key}
+      channel: {table: dim_channel, left_key: channel_key, right_key: channel_key}
+      store: {table: dim_store, left_key: store_key, right_key: store_key}
+      geography: {table: dim_geography, via: dim_store, left_key: geography_key, right_key: geography_key}
+      product: {table: dim_product, left_key: product_key, right_key: product_key}
+      subcategory: {table: dim_product_subcategory, via: dim_product, left_key: product_subcategory_key, right_key: product_subcategory_key}
+      category: {table: dim_product_category, via: dim_product_subcategory, left_key: product_category_key, right_key: product_category_key}
+      promotion: {table: dim_promotion, left_key: promotion_key, right_key: promotion_key}
+      currency: {table: dim_currency, left_key: currency_key, right_key: currency_key}
+  online_sales:
+    table: fact_online_sales
+    date_col: date_key
+    currency_col: currency_code
+    grain: [date_key, store_key, product_key, promotion_key, currency_key, customer_key, sales_order_number, sales_order_line_number]
+    pk: online_sales_key
+    joins:
+      date: {table: dim_date, left_key: date_key, right_key: date_key}
+      store: {table: dim_store, left_key: store_key, right_key: store_key}
+      geography: {table: dim_geography, via: dim_store, left_key: geography_key, right_key: geography_key}
+      product: {table: dim_product, left_key: product_key, right_key: product_key}
+      subcategory: {table: dim_product_subcategory, via: dim_product, left_key: product_subcategory_key, right_key: product_subcategory_key}
+      category: {table: dim_product_category, via: dim_product_subcategory, left_key: product_category_key, right_key: product_category_key}
+      promotion: {table: dim_promotion, left_key: promotion_key, right_key: promotion_key}
+      customer: {table: dim_customer, left_key: customer_key, right_key: customer_key}
+      currency: {table: dim_currency, left_key: currency_key, right_key: currency_key}
+  sales_target:
+    table: fact_sales_quota
+    date_col: date_key
+    currency_col: currency_code
+    grain: [date_key, channel_key, store_key, product_key, currency_key, scenario_key]
+    pk: sales_quota_key
+    joins:
+      date: {table: dim_date, left_key: date_key, right_key: date_key}
+      channel: {table: dim_channel, left_key: channel_key, right_key: channel_key}
+      store: {table: dim_store, left_key: store_key, right_key: store_key}
+      geography: {table: dim_geography, via: dim_store, left_key: geography_key, right_key: geography_key}
+      product: {table: dim_product, left_key: product_key, right_key: product_key}
+      subcategory: {table: dim_product_subcategory, via: dim_product, left_key: product_subcategory_key, right_key: product_subcategory_key}
+      category: {table: dim_product_category, via: dim_product_subcategory, left_key: product_category_key, right_key: product_category_key}
+      scenario: {table: dim_scenario, left_key: scenario_key, right_key: scenario_key}
+      currency: {table: dim_currency, left_key: currency_key, right_key: currency_key}
+  inventory_snapshot:
+    table: fact_inventory
+    date_col: date_key
+    currency_col: currency_code
+    grain: [date_key, store_key, product_key, currency_key]
+    pk: inventory_key
+    joins:
+      date: {table: dim_date, left_key: date_key, right_key: date_key}
+      store: {table: dim_store, left_key: store_key, right_key: store_key}
+      geography: {table: dim_geography, via: dim_store, left_key: geography_key, right_key: geography_key}
+      product: {table: dim_product, left_key: product_key, right_key: product_key}
+      subcategory: {table: dim_product_subcategory, via: dim_product, left_key: product_subcategory_key, right_key: product_subcategory_key}
+      category: {table: dim_product_category, via: dim_product_subcategory, left_key: product_category_key, right_key: product_category_key}
+      currency: {table: dim_currency, left_key: currency_key, right_key: currency_key}
+
+hierarchies:
+  - id: product_hierarchy
+    display_name: 商品层级
+    levels: [product.category, product.subcategory, product]
+    parallel_dimensions: [product.brand, channel]
+  - id: store_hierarchy
+    display_name: 地区与门店层级
+    levels: [geography.continent, geography.country, store]
+    parallel_dimensions: [store.type, channel]
+  - id: time_hierarchy
+    display_name: 时间层级
+    levels: [date.year, date.quarter, date.month]
+    parallel_dimensions: []
+
+dimensions:
+  - id: date.year
+    display_name: 年份
+    table: dim_date
+    column: calendar_year_label
+    hierarchy: time_hierarchy
+    hierarchy_level: 0
+    supported_facts: [sales, online_sales, sales_target, inventory_snapshot, sales_vs_target]
+  - id: date.quarter
+    display_name: 季度
+    table: dim_date
+    column: calendar_quarter_label
+    hierarchy: time_hierarchy
+    hierarchy_level: 1
+    supported_facts: [sales, online_sales, sales_target, inventory_snapshot, sales_vs_target]
+  - id: date.month
+    display_name: 月份
+    table: dim_date
+    column: year_month
+    hierarchy: time_hierarchy
+    hierarchy_level: 2
+    supported_facts: [sales, online_sales, sales_target, inventory_snapshot, sales_vs_target]
+  - id: channel
+    display_name: 渠道
+    table: dim_channel
+    column: channel_name
+    key_column: channel_key
+    supported_facts: [sales, sales_target, sales_vs_target]
+  - id: geography.continent
+    display_name: 大区
+    table: dim_geography
+    column: continent_name
+    hierarchy: store_hierarchy
+    hierarchy_level: 0
+    supported_facts: [sales, online_sales, sales_target, inventory_snapshot, sales_vs_target]
+  - id: geography.country
+    display_name: 国家/地区
+    table: dim_geography
+    column: region_country_name
+    hierarchy: store_hierarchy
+    hierarchy_level: 1
+    supported_facts: [sales, online_sales, sales_target, inventory_snapshot, sales_vs_target]
+  - id: store
+    display_name: 门店
+    table: dim_store
+    column: store_name
+    key_column: store_key
+    hierarchy: store_hierarchy
+    hierarchy_level: 2
+    supported_facts: [sales, online_sales, sales_target, inventory_snapshot, sales_vs_target]
+  - id: store.type
+    display_name: 门店类型
+    table: dim_store
+    column: store_type
+    supported_facts: [sales, online_sales, sales_target, inventory_snapshot, sales_vs_target]
+  - id: product.category
+    display_name: 商品大类
+    table: dim_product_category
+    column: product_category_name
+    key_column: product_category_key
+    hierarchy: product_hierarchy
+    hierarchy_level: 0
+    supported_facts: [sales, online_sales, sales_target, inventory_snapshot, sales_vs_target]
+  - id: product.subcategory
+    display_name: 商品子类
+    table: dim_product_subcategory
+    column: product_subcategory_name
+    key_column: product_subcategory_key
+    hierarchy: product_hierarchy
+    hierarchy_level: 1
+    supported_facts: [sales, online_sales, sales_target, inventory_snapshot, sales_vs_target]
+  - id: product
+    display_name: 单品 SKU
+    table: dim_product
+    column: product_name
+    key_column: product_key
+    hierarchy: product_hierarchy
+    hierarchy_level: 2
+    supported_facts: [sales, online_sales, sales_target, inventory_snapshot, sales_vs_target]
+  - id: product.brand
+    display_name: 品牌
+    table: dim_product
+    column: brand_name
+    supported_facts: [sales, online_sales, sales_target, inventory_snapshot, sales_vs_target]
+  - id: promotion
+    display_name: 促销活动
+    table: dim_promotion
+    column: promotion_name
+    key_column: promotion_key
+    supported_facts: [sales, online_sales]
+  - id: customer
+    display_name: 在线客户
+    table: dim_customer
+    column: customer_label
+    key_column: customer_key
+    supported_facts: [online_sales]
+  - id: customer.segment
+    display_name: 客户类型
+    table: dim_customer
+    column: customer_type
+    supported_facts: [online_sales]
+  - id: scenario
+    display_name: 目标情景
+    table: dim_scenario
+    column: scenario_name
+    key_column: scenario_key
+    supported_facts: [sales_target]
+  - id: currency
+    display_name: 币种
+    table: dim_currency
+    column: currency_name
+    key_column: currency_key
+    supported_facts: [sales, online_sales, sales_target, inventory_snapshot]
+
+relationships:
+  - id: sales_to_store
+    left_table: fact_sales
+    left_key: store_key
+    right_table: dim_store
+    right_key: store_key
+    cardinality: many_to_one
+    null_key_policy: preserve_as_unknown
+    duplicate_policy: forbid_right_duplicates
+    verified: true
+  - id: sales_to_product
+    left_table: fact_sales
+    left_key: product_key
+    right_table: dim_product
+    right_key: product_key
+    cardinality: many_to_one
+    null_key_policy: preserve_as_unknown
+    duplicate_policy: forbid_right_duplicates
+    verified: true
+  - id: sales_to_channel
+    left_table: fact_sales
+    left_key: channel_key
+    right_table: dim_channel
+    right_key: channel_key
+    cardinality: many_to_one
+    null_key_policy: preserve_as_unknown
+    duplicate_policy: forbid_right_duplicates
+    verified: true
+  - id: sales_to_target_common_grain
+    left_table: fact_sales
+    left_key: "(year_month, channel_key, store_key, product_key, currency_key)"
+    right_table: fact_sales_quota
+    right_key: "(year_month, channel_key, store_key, product_key, currency_key)"
+    cardinality: many_to_many
+    null_key_policy: preserve_as_unknown
+    duplicate_policy: pre_aggregate_both
+    verified: true
+    notes: 严禁原始明细直接 join，必须先各自按共同支持的最细粒度聚合再对比。

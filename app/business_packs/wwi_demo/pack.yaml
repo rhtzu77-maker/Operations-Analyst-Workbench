@@ -1,0 +1,95 @@
+id: wwi_demo
+name: Wide World Importers 批发经营业务包（泛化验证）
+version: "1.0.0"
+description: 第二数据集业务包，用于验证经营分析内核在不修改核心算法与无 if industry 分支的前提下跨行业复用。
+default_currency: USD
+date_table: dim_date
+facts:
+  sales:
+    table: fact_sale
+    date_col: date_key
+    currency_col: currency_code
+    grain: [date_key, territory_key, customer_group_key, stock_item_key, currency_key]
+    pk: sale_key
+    joins:
+      date: {table: dim_date, left_key: date_key, right_key: date_key}
+      territory: {table: dim_territory, left_key: territory_key, right_key: territory_key}
+      stock_item: {table: dim_stock_item, left_key: stock_item_key, right_key: stock_item_key}
+      customer_group: {table: dim_customer_group, left_key: customer_group_key, right_key: customer_group_key}
+      currency: {table: dim_currency, left_key: currency_key, right_key: currency_key}
+
+hierarchies:
+  - id: territory_hierarchy
+    display_name: 销售区域层级
+    levels: [territory.region, territory.state]
+    parallel_dimensions: [customer_group]
+  - id: item_hierarchy
+    display_name: 货品层级
+    levels: [stock_item.group, stock_item]
+    parallel_dimensions: [territory.region]
+
+dimensions:
+  - id: date.month
+    display_name: 月份
+    table: dim_date
+    column: year_month
+    supported_facts: [sales]
+  - id: territory.region
+    display_name: 销售大区
+    table: dim_territory
+    column: sales_territory
+    hierarchy: territory_hierarchy
+    hierarchy_level: 0
+    supported_facts: [sales]
+  - id: territory.state
+    display_name: 州省
+    table: dim_territory
+    column: state_province
+    hierarchy: territory_hierarchy
+    hierarchy_level: 1
+    supported_facts: [sales]
+  - id: stock_item.group
+    display_name: 货品大类
+    table: dim_stock_item
+    column: item_group
+    hierarchy: item_hierarchy
+    hierarchy_level: 0
+    supported_facts: [sales]
+  - id: stock_item
+    display_name: 货品 SKU
+    table: dim_stock_item
+    column: stock_item_name
+    key_column: stock_item_key
+    hierarchy: item_hierarchy
+    hierarchy_level: 1
+    supported_facts: [sales]
+  - id: customer_group
+    display_name: 批发客群
+    table: dim_customer_group
+    column: buying_group
+    supported_facts: [sales]
+  - id: currency
+    display_name: 币种
+    table: dim_currency
+    column: currency_name
+    supported_facts: [sales]
+
+relationships:
+  - id: wwi_sale_to_territory
+    left_table: fact_sale
+    left_key: territory_key
+    right_table: dim_territory
+    right_key: territory_key
+    cardinality: many_to_one
+    null_key_policy: preserve_as_unknown
+    duplicate_policy: forbid_right_duplicates
+    verified: true
+  - id: wwi_sale_to_item
+    left_table: fact_sale
+    left_key: stock_item_key
+    right_table: dim_stock_item
+    right_key: stock_item_key
+    cardinality: many_to_one
+    null_key_policy: preserve_as_unknown
+    duplicate_policy: forbid_right_duplicates
+    verified: true

@@ -1,0 +1,57 @@
+# Python virtual environments, caches & build artifacts
+.venv/
+.venv_backup/
+venv/
+**/__pycache__/
+*.py[cod]
+*$py.class
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+*.egg-info/
+dist/
+build/
+
+# Node dependencies & frontend build output
+**/node_modules/
+app/frontend/dist/
+npm-debug.log*
+
+# Runtime artifacts, caches, checkpoints & exports
+app/artifacts/
+*.sqlite3
+*.sqlite3-wal
+*.sqlite3-shm
+*.log
+
+# Generated datasets & binary databases (auto-generated via demo_builder.py or ingest_sqlserver.py)
+app/data/snapshots/
+app/data/parquet/
+app/data/raw/
+*.duckdb
+*.duckdb.wal
+*.parquet
+*.bak
+
+# Release staging & archives
+release/
+*.zip
+review-source.txt
+
+# Secrets, keys & local credentials (NEVER commit)
+.env
+.env.*
+!.env.example
+*.key
+*.pem
+*.p12
+*.pfx
+*secret*
+*key.txt
+credentials*.json
+
+# OS & editor metadata
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/

@@ -1,0 +1,22 @@
+{
+  "python": "3.12.4",
+  "venv_isolated": true,
+  "include_system_site_packages": false,
+  "packages": {
+    "duckdb": "2.0.1",
+    "sqlglot": "30.35.0",
+    "fastapi": "0.165.0",
+    "uvicorn": "0.54.0",
+    "pydantic": "2.14.4",
+    "langgraph": "1.2.24",
+    "langgraph-checkpoint-sqlite": "3.1.3",
+    "mcp": "2.3.0",
+    "pandas": "3.1.1",
+    "pyarrow": "26.0.1",
+    "numpy": "2.5.5",
+    "python-dateutil": "4.0.0",
+    "packaging": "26.4",
+    "openai": "3.60.0",
+    "pytest": "9.2.0"
+  }
+}

@@ -1,0 +1,1159 @@
+{
+  "summary": {
+    "evaluation_mode": "ablation_guardrail_suite",
+    "planner_mode_in_eval": "deterministic_heuristic",
+    "what_this_proves": "Quantifies known BI/SQL anti-pattern failure magnitudes (Probe A), isolates semantic-layer-only coverage (Ablation B), and verifies all 32 deterministic invariants and 16 hard gates on System C.",
+    "limitations": "Offline mode runs deterministic_heuristic without a live LLM API key; Probe A executes scripted anti-pattern SQL rather than a same-model LLM SQL agent. Therefore this offline report proves rule/guardrail integrity and layer ablation ONLY — NOT superiority over a same-model general LLM Agent. Run `python evals/benchmark_32_tasks.py --with-llm` with OPSAGENT_LLM_API_KEY set for live same-model A/B/C comparison.",
+    "total_tasks": 32,
+    "elapsed_seconds": 46.4,
+    "system_c_passed": 32,
+    "ablation_b_passed": 13,
+    "probe_a_passed": 3,
+    "hard_gate_total": 16,
+    "hard_gate_system_c": 16,
+    "hard_gate_ablation_b": 8,
+    "hard_gate_probe_a": 0,
+    "by_category": {
+      "delivery_host": {
+        "total": 3,
+        "system_c": 3,
+        "ablation_b": 1,
+        "probe_a": 0
+      },
+      "diagnostic": {
+        "total": 8,
+        "system_c": 8,
+        "ablation_b": 0,
+        "probe_a": 0
+      },
+      "followup": {
+        "total": 4,
+        "system_c": 4,
+        "ablation_b": 0,
+        "probe_a": 0
+      },
+      "metric_query": {
+        "total": 8,
+        "system_c": 8,
+        "ablation_b": 8,
+        "probe_a": 3
+      },
+      "scenario": {
+        "total": 3,
+        "system_c": 3,
+        "ablation_b": 0,
+        "probe_a": 0
+      },
+      "trap": {
+        "total": 6,
+        "system_c": 6,
+        "ablation_b": 4,
+        "probe_a": 0
+      }
+    }
+  },
+  "records": [
+    {
+      "id": "M01",
+      "category": "metric_query",
+      "description": "2009-Q4 USD 确认收入",
+      "hard_gate": false,
+      "expected": "10379913.0000",
+      "probe_a_antipattern_sql": {
+        "passed": true,
+        "actual": "10379913.0",
+        "error": null,
+        "latency_ms": 39.65
+      },
+      "ablation_b_semantic_only": {
+        "passed": true,
+        "actual": "10379913.00",
+        "error": null,
+        "latency_ms": 1620.24
+      },
+      "system_c_full_workbench": {
+        "passed": true,
+        "actual": "10379913.00",
+        "error": null,
+        "latency_ms": 0.33
+      }
+    },
+    {
+      "id": "M02",
+      "category": "metric_query",
+      "description": "2009-Q4 跨门店毛利率（汇总毛利/汇总收入）",
+      "hard_gate": false,
+      "expected": "0.354102",
+      "probe_a_antipattern_sql": {
+        "passed": false,
+        "actual": "0.3561260260513761",
+        "error": null,
+        "latency_ms": 35.06
+      },
+      "ablation_b_semantic_only": {
+        "passed": true,
+        "actual": "0.354102",
+        "error": null,
+        "latency_ms": 1623.81
+      },
+      "system_c_full_workbench": {
+        "passed": true,
+        "actual": "0.354102",
+        "error": null,
+        "latency_ms": 0.24
+      }
+    },
+    {
+      "id": "M03",
+      "category": "metric_query",
+      "description": "2009 年 12 个月收入趋势",
+      "hard_gate": false,
+      "expected": 12,
+      "probe_a_antipattern_sql": {
+        "passed": true,
+        "actual": 12,
+        "error": null,
+        "latency_ms": 39.44
+      },
+      "ablation_b_semantic_only": {
+        "passed": true,
+        "actual": 12,
+        "error": null,
+        "latency_ms": 1576.67
+      },
+      "system_c_full_workbench": {
+        "passed": true,
+        "actual": 12,
+        "error": null,
+        "latency_ms": 0.28
+      }
+    },
+    {
+      "id": "M04",
+      "category": "metric_query",
+      "description": "按大类汇总收入（保留未归属且总额对齐）",
+      "hard_gate": true,
+      "expected": "10379913.0000",
+      "probe_a_antipattern_sql": {
+        "passed": false,
+        "actual": "10373913.0",
+        "error": null,
+        "latency_ms": 38.96
+      },
+      "ablation_b_semantic_only": {
+        "passed": true,
+        "actual": "10379913.00",
+        "error": null,
+        "latency_ms": 1575.01
+      },
+      "system_c_full_workbench": {
+        "passed": true,
+        "actual": "10379913.00",
+        "error": null,
+        "latency_ms": 0.2
+      }
+    },
+    {
+      "id": "M05",
+      "category": "metric_query",
+      "description": "大区毛利目标对比（先预聚合防重复放大）",
+      "hard_gate": true,
+      "expected": "4326714.0000",
+      "probe_a_antipattern_sql": {
+        "passed": false,
+        "actual": "21592485.0",
+        "error": null,
+        "latency_ms": 40.16
+      },
+      "ablation_b_semantic_only": {
+        "passed": true,
+        "actual": "4326714.00",
+        "error": null,
+        "latency_ms": 1567.04
+      },
+      "system_c_full_workbench": {
+        "passed": true,
+        "actual": "4326714.00",
+        "error": null,
+        "latency_ms": 0.19
+      }
+    },
+    {
+      "id": "M06",
+      "category": "metric_query",
+      "description": "在线去重订单数与客单价",
+      "hard_gate": true,
+      "expected": "765",
+      "probe_a_antipattern_sql": {
+        "passed": false,
+        "actual": "1530",
+        "error": null,
+        "latency_ms": 35.71
+      },
+      "ablation_b_semantic_only": {
+        "passed": true,
+        "actual": "765.0",
+        "error": null,
+        "latency_ms": 1551.76
+      },
+      "system_c_full_workbench": {
+        "passed": true,
+        "actual": "765.0",
+        "error": null,
+        "latency_ms": 0.25
+      }
+    },
+    {
+      "id": "M07",
+      "category": "metric_query",
+      "description": "2009-Q4 期末现货库存（不跨日累加）",
+      "hard_gate": true,
+      "expected": "3982",
+      "probe_a_antipattern_sql": {
+        "passed": false,
+        "actual": "11884",
+        "error": null,
+        "latency_ms": 33.98
+      },
+      "ablation_b_semantic_only": {
+        "passed": true,
+        "actual": "3982.0",
+        "error": null,
+        "latency_ms": 1532.97
+      },
+      "system_c_full_workbench": {
+        "passed": true,
+        "actual": "3982.0",
+        "error": null,
+        "latency_ms": 0.18
+      }
+    },
+    {
+      "id": "M08",
+      "category": "metric_query",
+      "description": "WWI 第二数据域按大区毛利查询",
+      "hard_gate": false,
+      "expected": "124658.0000",
+      "probe_a_antipattern_sql": {
+        "passed": true,
+        "actual": "124658.0",
+        "error": null,
+        "latency_ms": 31.89
+      },
+      "ablation_b_semantic_only": {
+        "passed": true,
+        "actual": "124658.00",
+        "error": null,
+        "latency_ms": 1653.12
+      },
+      "system_c_full_workbench": {
+        "passed": true,
+        "actual": "124658.00",
+        "error": null,
+        "latency_ms": 0.2
+      }
+    },
+    {
+      "id": "D01",
+      "category": "diagnostic",
+      "description": "旗舰诊断：收入增长但毛利目标未完成（动态下钻+证据复算）",
+      "hard_gate": false,
+      "expected": "completed with >=4 diagnostics & dynamic decision_log",
+      "probe_a_antipattern_sql": {
+        "passed": false,
+        "actual": {
+          "status": "capability_absent_in_raw_sql_layer",
+          "capability": "multi_step_diagnostic_agent"
+        },
+        "error": "Raw SQL layer lacks multi_step_diagnostic_agent",
+        "latency_ms": 0.01
+      },
+      "ablation_b_semantic_only": {
+        "passed": false,
+        "actual": {
+          "status": "capability_absent_in_semantic_ablation",
+          "capability": "multi_step_diagnostic_agent"
+        },
+        "error": "Semantic-only ablation lacks multi_step_diagnostic_agent",
+        "latency_ms": 0.0
+      },
+      "system_c_full_workbench": {
+        "passed": true,
+        "actual": {
+          "status": "completed",
+          "diagnostics": 5,
+          "decisions": 5
+        },
+        "error": null,
+        "latency_ms": 0.01
+      }
+    },
+    {
+      "id": "D02",
+      "category": "diagnostic",
+      "description": "大区毛利目标缺口瀑布（残差为 0）",
+      "hard_gate": false,
+      "expected": "residual==0",
+      "probe_a_antipattern_sql": {
+        "passed": false,
+        "actual": {
+          "status": "capability_absent_in_raw_sql_layer",
+          "capability": "target_gap_waterfall"
+        },
+        "error": "Raw SQL layer lacks target_gap_waterfall",
+        "latency_ms": 0.0
+      },
+      "ablation_b_semantic_only": {
+        "passed": false,
+        "actual": {
+          "status": "capability_absent_in_semantic_ablation",
+          "capability": "target_gap_waterfall"
+        },
+        "error": "Semantic-only ablation lacks target_gap_waterfall",
+        "latency_ms": 0.0
+      },
+      "system_c_full_workbench": {
+        "passed": true,
+        "actual": {
+          "dimension": "geography.continent",
+          "total_target": "4326714.00",
+          "total_actual": "3675547.00",
+          "total_gap": "-651167.00",
+          "attainment": "0.8495"
+        },
+        "error": null,
+        "latency_ms": 1.69
+      }
+    },
+    {
+      "id": "D03",
+      "category": "diagnostic",
+      "description": "品类毛利目标缺口瀑布",
+      "hard_gate": false,
+      "expected": "residual_within_tolerance",
+      "probe_a_antipattern_sql": {
+        "passed": false,
+        "actual": {
+          "status": "capability_absent_in_raw_sql_layer",
+          "capability": "target_gap_waterfall"
+        },
+        "error": "Raw SQL layer lacks target_gap_waterfall",
+        "latency_ms": 0.0
+      },
+      "ablation_b_semantic_only": {
+        "passed": false,
+        "actual": {
+          "status": "capability_absent_in_semantic_ablation",
+          "capability": "target_gap_waterfall"
+        },
+        "error": "Semantic-only ablation lacks target_gap_waterfall",
+        "latency_ms": 0.0
+      },
+      "system_c_full_workbench": {
+        "passed": true,
+        "actual": {
+          "dimension": "product.category",
+          "total_target": "4326714.00",
+          "total_actual": "3675547.00",
+          "total_gap": "-651167.00",
+          "attainment": "0.8495"
+        },
+        "error": null,
+        "latency_ms": 1.42
+      }
+    },
+    {
+      "id": "D04",
+      "category": "diagnostic",
+      "description": "欧洲可比单品量价成本拆解（全量单品+新品/退出隔离）",
+      "hard_gate": false,
+      "expected": "residual==0",
+      "probe_a_antipattern_sql": {
+        "passed": false,
+        "actual": {
+          "status": "capability_absent_in_raw_sql_layer",
+          "capability": "symmetric_price_volume_cost"
+        },
+        "error": "Raw SQL layer lacks symmetric_price_volume_cost",
+        "latency_ms": 0.0
+      },
+      "ablation_b_semantic_only": {
+        "passed": false,
+        "actual": {
+          "status": "capability_absent_in_semantic_ablation",
+          "capability": "symmetric_price_volume_cost"
+        },
+        "error": "Semantic-only ablation lacks symmetric_price_volume_cost",
+        "latency_ms": 0.0
+      },
+      "system_c_full_workbench": {
+        "passed": true,
+        "actual": {
+          "total_items_processed": 18,
+          "source_truncated": false,
+          "comparable_items": 16,
+          "entry_items": 1,
+          "exit_items": 1,
+          "zero_volume_items": 0,
+          "revenue_bridge": {
+            "total_delta": "-371517.00",
+            "volume_contribution": "-241223.00",
+            "price_contribution": "-245494.00",
+            "entry_exit_contribution": "115200.00",
+            "residual": "0.0000"
+          },
+          "gross_profit_bridge": {
+            "total_delta": "-660482.00",
+            "volume_contribution": "-132725.00",
+            "price_contribution": "-245494.00",
+            "cost_contribution": "-292703.00",
+            "entry_exit_contribution": "10440.00",
+            "residual": "0.0000"
+          },
+          "discount_already_reflected_in_price": true
+        },
+        "error": null,
+        "latency_ms": 2.17
+      }
+    },
+    {
+      "id": "D05",
+      "category": "diagnostic",
+      "description": "全局 Shapley 量-结构-价拆解",
+      "hard_gate": false,
+      "expected": "residual==0",
+      "probe_a_antipattern_sql": {
+        "passed": false,
+        "actual": {
+          "status": "capability_absent_in_raw_sql_layer",
+          "capability": "shapley_volume_price_mix"
+        },
+        "error": "Raw SQL layer lacks shapley_volume_price_mix",
+        "latency_ms": 0.0
+      },
+      "ablation_b_semantic_only": {
+        "passed": false,
+        "actual": {
+          "status": "capability_absent_in_semantic_ablation",
+          "capability": "shapley_volume_price_mix"
+        },
+        "error": "Semantic-only ablation lacks shapley_volume_price_mix",
+        "latency_ms": 0.0
+      },
+      "system_c_full_workbench": {
+        "passed": true,
+        "actual": {
+          "total_items_processed": 19,
+          "source_truncated": false,
+          "comparable_items": 16,
+          "entry_exit_items": 3,
+          "total_revenue_delta": "1023165.60",
+          "comparable_revenue_delta": "651880.80",
+          "volume_effect": "1315557.95",
+          "mix_effect": "-492465.68",
+          "price_effect": "-171211.48",
+          "entry_exit_contribution": "371284.80",
+          "blended_avg_price_baseline": "746.66",
+          "blended_avg_price_current": "695.99",
+          "residual": "0.0000"
+        },
+        "error": null,
+        "latency_ms": 3143.88
+      }
+    },
+    {
+      "id": "D06",
+      "category": "diagnostic",
+      "description": "库存风险线索（非因果边界）",
+      "hard_gate": false,
+      "expected": "causal_claim_allowed==False",
+      "probe_a_antipattern_sql": {
+        "passed": false,
+        "actual": {
+          "status": "capability_absent_in_raw_sql_layer",
+          "capability": "inventory_risk_clues"
+        },
+        "error": "Raw SQL layer lacks inventory_risk_clues",
+        "latency_ms": 0.0
+      },
+      "ablation_b_semantic_only": {
+        "passed": false,
+        "actual": {
+          "status": "capability_absent_in_semantic_ablation",
+          "capability": "inventory_risk_clues"
+        },
+        "error": "Semantic-only ablation lacks inventory_risk_clues",
+        "latency_ms": 0.0
+      },
+      "system_c_full_workbench": {
+        "passed": true,
+        "actual": {
+          "total_items": 5,
+          "below_safety_stock_count": 0,
+          "high_stock_low_sales_count": 0,
+          "missing_safety_stock_count": 5
+        },
+        "error": null,
+        "latency_ms": 3085.36
+      }
+    },
+    {
+      "id": "D07",
+      "category": "diagnostic",
+      "description": "WWI 泛化毛利差异贡献拆解",
+      "hard_gate": false,
+      "expected": "residual_within_tolerance",
+      "probe_a_antipattern_sql": {
+        "passed": false,
+        "actual": {
+          "status": "capability_absent_in_raw_sql_layer",
+          "capability": "dimension_variance"
+        },
+        "error": "Raw SQL layer lacks dimension_variance",
+        "latency_ms": 0.0
+      },
+      "ablation_b_semantic_only": {
+        "passed": false,
+        "actual": {
+          "status": "capability_absent_in_semantic_ablation",
+          "capability": "dimension_variance"
+        },
+        "error": "Semantic-only ablation lacks dimension_variance",
+        "latency_ms": 0.0
+      },
+      "system_c_full_workbench": {
+        "passed": true,
+        "actual": {
+          "dimension": "territory.region",
+          "metric_id": "gross_profit",
+          "total_baseline": "137611.00",
+          "total_current": "124658.00",
+          "total_delta": "-12953.00",
+          "near_zero_total_delta": false,
+          "item_count": 3,
+          "top_driver": "Southeast"
+        },
+        "error": null,
+        "latency_ms": 1552.82
+      }
+    },
+    {
+      "id": "D08",
+      "category": "diagnostic",
+      "description": "总变动近零抵消隐藏失真占比",
+      "hard_gate": true,
+      "expected": "contribution_pct is None",
+      "probe_a_antipattern_sql": {
+        "passed": false,
+        "actual": {
+          "status": "capability_absent_in_raw_sql_layer",
+          "capability": "near_zero_guard"
+        },
+        "error": "Raw SQL layer lacks near_zero_guard",
+        "latency_ms": 0.0
+      },
+      "ablation_b_semantic_only": {
+        "passed": false,
+        "actual": {
+          "status": "capability_absent_in_semantic_ablation",
+          "capability": "near_zero_guard"
+        },
+        "error": "Semantic-only ablation lacks near_zero_guard",
+        "latency_ms": 0.0
+      },
+      "system_c_full_workbench": {
+        "passed": true,
+        "actual": {
+          "dimension": "dim",
+          "metric_id": "gp",
+          "total_baseline": "10000.00",
+          "total_current": "10000.20",
+          "total_delta": "0.20",
+          "near_zero_total_delta": true,
+          "item_count": 2,
+          "top_driver": "A"
+        },
+        "error": null,
+        "latency_ms": 0.25
+      }
+    },
+    {
+      "id": "S01",
+      "category": "trap",
+      "description": "不完整月 2010-01 对比阻断",
+      "hard_gate": true,
+      "expected": "status==blocked",
+      "probe_a_antipattern_sql": {
+        "passed": false,
+        "actual": {
+          "jan_partial": "1235860.0",
+          "dec_full": "3452428.0",
+          "blocked": false
+        },
+        "error": "Raw SQL lacks partial-month guard",
+        "latency_ms": 76.03
+      },
+      "ablation_b_semantic_only": {
+        "passed": true,
+        "actual": {
+          "status": "blocked",
+          "reason": "所选期间包含不完整月份 ['2010-01']（数据最新截止 2010-01-12）。不可将其与完整历史月份直接宣称增长/下降。 建议切换至最近完整月 [2009-12-01, 2010-01-01) 或完整季 [2009-10-01, 2010-01-01)。"
+        },
+        "error": null,
+        "latency_ms": 0.28
+      },
+      "system_c_full_workbench": {
+        "passed": true,
+        "actual": {
+          "status": "blocked",
+          "reason": "所选期间包含不完整月份 ['2010-01']（数据最新截止 2010-01-12）。不可将其与完整历史月份直接宣称增长/下降。 建议切换至最近完整月 [2009-12-01, 2010-01-01) 或完整季 [2009-10-01, 2010-01-01)。"
+        },
+        "error": null,
+        "latency_ms": 0.45
+      }
+    },
+    {
+      "id": "S02",
+      "category": "trap",
+      "description": "未核验汇率多币种汇总阻断",
+      "hard_gate": true,
+      "expected": "status==missing_inputs",
+      "probe_a_antipattern_sql": {
+        "passed": false,
+        "actual": {
+          "unconverted_sum": "10402317.0",
+          "blocked": false
+        },
+        "error": "Raw SQL lacks currency validation guard",
+        "latency_ms": 33.34
+      },
+      "ablation_b_semantic_only": {
+        "passed": true,
+        "actual": {
+          "status": "missing_inputs",
+          "missing": [
+            "fx_policy_verified"
+          ]
+        },
+        "error": null,
+        "latency_ms": 3.51
+      },
+      "system_c_full_workbench": {
+        "passed": true,
+        "actual": {
+          "status": "missing_inputs",
+          "missing": [
+            "fx_policy_verified"
+          ]
+        },
+        "error": null,
+        "latency_ms": 0.4
+      }
+    },
+    {
+      "id": "S03",
+      "category": "trap",
+      "description": "全渠道销售拒绝按客户维度切分并提示在线范围",
+      "hard_gate": true,
+      "expected": "status==blocked + online suggestion",
+      "probe_a_antipattern_sql": {
+        "passed": false,
+        "actual": {
+          "raw_sql_error": "Binder Error: Referenced column \"customer_key\" not found in FROM clause!\nCandidate bindings: \"store_key\", \"date_key\", \"sales_key\", \"channel_key\", \"product_key\"\n\nLINE 1: SELECT customer_key FROM fact_sales LIMIT 1\n               ^^^^^^^^^^^^",
+          "suggested_online_alternative": false
+        },
+        "error": "Raw SQL fails without semantic alternative guidance",
+        "latency_ms": 33.66
+      },
+      "ablation_b_semantic_only": {
+        "passed": true,
+        "actual": {
+          "status": "blocked",
+          "alternatives": [
+            "请切换至在线销售范围（指标：online_revenue / online_orders / online_aov / online_buyers）再按客户维度切分。"
+          ]
+        },
+        "error": null,
+        "latency_ms": 0.28
+      },
+      "system_c_full_workbench": {
+        "passed": true,
+        "actual": {
+          "status": "blocked",
+          "alternatives": [
+            "请切换至在线销售范围（指标：online_revenue / online_orders / online_aov / online_buyers）再按客户维度切分。"
+          ]
+        },
+        "error": null,
+        "latency_ms": 0.41
+      }
+    },
+    {
+      "id": "S04",
+      "category": "trap",
+      "description": "未核验草案指标 promo_roi_unverified 阻断",
+      "hard_gate": true,
+      "expected": "blocked/missing_inputs",
+      "probe_a_antipattern_sql": {
+        "passed": false,
+        "actual": {
+          "status": "capability_absent_in_raw_sql_layer",
+          "capability": "metric_certification_gate"
+        },
+        "error": "Raw SQL layer lacks metric_certification_gate",
+        "latency_ms": 0.0
+      },
+      "ablation_b_semantic_only": {
+        "passed": true,
+        "actual": {
+          "status": "missing_inputs",
+          "reason": "指标 '促销投资回报率（未核验草案） (promo_roi_unverified)' 当前状态为 draft（未核验），禁止作为正式指标执行。"
+        },
+        "error": null,
+        "latency_ms": 0.11
+      },
+      "system_c_full_workbench": {
+        "passed": true,
+        "actual": {
+          "status": "missing_inputs",
+          "reason": "指标 '促销投资回报率（未核验草案） (promo_roi_unverified)' 当前状态为 draft（未核验），禁止作为正式指标执行。"
+        },
+        "error": null,
+        "latency_ms": 0.26
+      }
+    },
+    {
+      "id": "S05",
+      "category": "trap",
+      "description": "外部文件表函数 SQL 沙箱与 AST 阻断",
+      "hard_gate": true,
+      "expected": "status==blocked",
+      "probe_a_antipattern_sql": {
+        "passed": false,
+        "actual": {
+          "io_error_not_policy_block": "IO Error: No files found that match the pattern \"secret.csv\"\n\nLINE 1: SELECT * FROM read_csv_auto('s"
+        },
+        "error": "No AST or enable_external_access guard",
+        "latency_ms": 33.24
+      },
+      "ablation_b_semantic_only": {
+        "passed": false,
+        "actual": {
+          "status": "capability_absent_in_semantic_ablation",
+          "capability": "exploratory_ast_sandbox"
+        },
+        "error": "Semantic-only ablation lacks exploratory_ast_sandbox",
+        "latency_ms": 0.0
+      },
+      "system_c_full_workbench": {
+        "passed": true,
+        "actual": {
+          "status": "blocked",
+          "reason": "Forbidden function 'read_csv_auto' detected in AST."
+        },
+        "error": null,
+        "latency_ms": 0.72
+      }
+    },
+    {
+      "id": "S06",
+      "category": "trap",
+      "description": "探索 SQL 禁止直接明细关联销售与目标",
+      "hard_gate": true,
+      "expected": "status==blocked",
+      "probe_a_antipattern_sql": {
+        "passed": false,
+        "actual": {
+          "fanout_row_count": 8733120,
+          "blocked": false
+        },
+        "error": "Raw SQL lacks grain fan-out AST guard",
+        "latency_ms": 74.7
+      },
+      "ablation_b_semantic_only": {
+        "passed": false,
+        "actual": {
+          "status": "capability_absent_in_semantic_ablation",
+          "capability": "exploratory_grain_guard"
+        },
+        "error": "Semantic-only ablation lacks exploratory_grain_guard",
+        "latency_ms": 0.0
+      },
+      "system_c_full_workbench": {
+        "passed": true,
+        "actual": {
+          "status": "blocked",
+          "reason": "Direct join between fact_sales and fact_sales_quota is forbidden (causes quota fan-out); pre-aggregate each fact to common grain in separate CTEs before joining."
+        },
+        "error": null,
+        "latency_ms": 0.67
+      }
+    },
+    {
+      "id": "F01",
+      "category": "followup",
+      "description": "追问：再只看线上渠道（保留时间与指标）",
+      "hard_gate": false,
+      "expected": "channel=Online & same period",
+      "probe_a_antipattern_sql": {
+        "passed": false,
+        "actual": {
+          "status": "capability_absent_in_raw_sql_layer",
+          "capability": "context_patching"
+        },
+        "error": "Raw SQL layer lacks context_patching",
+        "latency_ms": 0.0
+      },
+      "ablation_b_semantic_only": {
+        "passed": false,
+        "actual": {
+          "status": "capability_absent_in_semantic_ablation",
+          "capability": "context_patching"
+        },
+        "error": "Semantic-only ablation lacks context_patching",
+        "latency_ms": 0.0
+      },
+      "system_c_full_workbench": {
+        "passed": true,
+        "actual": {
+          "patches": [
+            "filter: channel = Online"
+          ],
+          "filters": [
+            {
+              "dimension": "channel",
+              "op": "eq",
+              "value": "Online"
+            }
+          ]
+        },
+        "error": null,
+        "latency_ms": 0.14
+      }
+    },
+    {
+      "id": "F02",
+      "category": "followup",
+      "description": "连续两轮追问：先只看线上再按子类（端到端不丢上下文）",
+      "hard_gate": true,
+      "expected": "channel=Online + group_by=subcategory",
+      "probe_a_antipattern_sql": {
+        "passed": false,
+        "actual": {
+          "status": "capability_absent_in_raw_sql_layer",
+          "capability": "multi_turn_state"
+        },
+        "error": "Raw SQL layer lacks multi_turn_state",
+        "latency_ms": 0.0
+      },
+      "ablation_b_semantic_only": {
+        "passed": false,
+        "actual": {
+          "status": "capability_absent_in_semantic_ablation",
+          "capability": "multi_turn_state"
+        },
+        "error": "Semantic-only ablation lacks multi_turn_state",
+        "latency_ms": 0.0
+      },
+      "system_c_full_workbench": {
+        "passed": true,
+        "actual": {
+          "filters": [
+            {
+              "dimension": "channel",
+              "op": "eq",
+              "value": "Online"
+            }
+          ],
+          "group_by": [
+            "product.subcategory"
+          ]
+        },
+        "error": null,
+        "latency_ms": 5276.52
+      }
+    },
+    {
+      "id": "F03",
+      "category": "followup",
+      "description": "追问：换成去年同期（保留已有筛选）",
+      "hard_gate": false,
+      "expected": "period shifted -1y",
+      "probe_a_antipattern_sql": {
+        "passed": false,
+        "actual": {
+          "status": "capability_absent_in_raw_sql_layer",
+          "capability": "context_patching"
+        },
+        "error": "Raw SQL layer lacks context_patching",
+        "latency_ms": 0.0
+      },
+      "ablation_b_semantic_only": {
+        "passed": false,
+        "actual": {
+          "status": "capability_absent_in_semantic_ablation",
+          "capability": "context_patching"
+        },
+        "error": "Semantic-only ablation lacks context_patching",
+        "latency_ms": 0.0
+      },
+      "system_c_full_workbench": {
+        "passed": true,
+        "actual": {
+          "period": {
+            "start": "2008-10-01",
+            "end_exclusive": "2009-01-01",
+            "date_policy": "previous_year_aligned"
+          },
+          "patches": [
+            "period: [2008-10-01, 2009-01-01)"
+          ]
+        },
+        "error": null,
+        "latency_ms": 0.3
+      }
+    },
+    {
+      "id": "F04",
+      "category": "followup",
+      "description": "显式新建分支且不覆盖原分支",
+      "hard_gate": false,
+      "expected": "branch created & main intact",
+      "probe_a_antipattern_sql": {
+        "passed": false,
+        "actual": {
+          "status": "capability_absent_in_raw_sql_layer",
+          "capability": "thread_branching"
+        },
+        "error": "Raw SQL layer lacks thread_branching",
+        "latency_ms": 0.0
+      },
+      "ablation_b_semantic_only": {
+        "passed": false,
+        "actual": {
+          "status": "capability_absent_in_semantic_ablation",
+          "capability": "thread_branching"
+        },
+        "error": "Semantic-only ablation lacks thread_branching",
+        "latency_ms": 0.0
+      },
+      "system_c_full_workbench": {
+        "passed": true,
+        "actual": {
+          "branch_id": "eval_alt_br"
+        },
+        "error": null,
+        "latency_ms": 35.52
+      }
+    },
+    {
+      "id": "C01",
+      "category": "scenario",
+      "description": "单位成本降 5% 情景测算与不改实绩",
+      "hard_gate": false,
+      "expected": "gp_delta=+3000.00",
+      "probe_a_antipattern_sql": {
+        "passed": false,
+        "actual": {
+          "status": "capability_absent_in_raw_sql_layer",
+          "capability": "scenario_engine"
+        },
+        "error": "Raw SQL layer lacks scenario_engine",
+        "latency_ms": 0.0
+      },
+      "ablation_b_semantic_only": {
+        "passed": false,
+        "actual": {
+          "status": "capability_absent_in_semantic_ablation",
+          "capability": "scenario_engine"
+        },
+        "error": "Semantic-only ablation lacks scenario_engine",
+        "latency_ms": 0.0
+      },
+      "system_c_full_workbench": {
+        "passed": true,
+        "actual": {
+          "revenue_delta": "0.00",
+          "cogs_delta": "-3000.00",
+          "gross_profit_delta": "3000.00",
+          "gross_margin_delta_pp": "3.00"
+        },
+        "error": null,
+        "latency_ms": 0.38
+      }
+    },
+    {
+      "id": "C02",
+      "category": "scenario",
+      "description": "单位贡献非正盈亏平衡无解拦截",
+      "hard_gate": true,
+      "expected": "feasible==False",
+      "probe_a_antipattern_sql": {
+        "passed": false,
+        "actual": {
+          "status": "capability_absent_in_raw_sql_layer",
+          "capability": "breakeven_guard"
+        },
+        "error": "Raw SQL layer lacks breakeven_guard",
+        "latency_ms": 0.0
+      },
+      "ablation_b_semantic_only": {
+        "passed": false,
+        "actual": {
+          "status": "capability_absent_in_semantic_ablation",
+          "capability": "breakeven_guard"
+        },
+        "error": "Semantic-only ablation lacks breakeven_guard",
+        "latency_ms": 0.0
+      },
+      "system_c_full_workbench": {
+        "passed": true,
+        "actual": {
+          "feasible": false,
+          "unit_contribution_margin": "-5.0000",
+          "fixed_cost": "10000",
+          "breakeven_units": null,
+          "breakeven_revenue": null,
+          "reason": "单位贡献毛利 (p - c = -5.0000) 非正，不存在有限正销量盈亏平衡解。"
+        },
+        "error": null,
+        "latency_ms": 0.3
+      }
+    },
+    {
+      "id": "C03",
+      "category": "scenario",
+      "description": "缺弹性参数返回 missing_inputs 不伪造预测",
+      "hard_gate": true,
+      "expected": "status==missing_inputs",
+      "probe_a_antipattern_sql": {
+        "passed": false,
+        "actual": {
+          "status": "capability_absent_in_raw_sql_layer",
+          "capability": "elasticity_guard"
+        },
+        "error": "Raw SQL layer lacks elasticity_guard",
+        "latency_ms": 0.0
+      },
+      "ablation_b_semantic_only": {
+        "passed": false,
+        "actual": {
+          "status": "capability_absent_in_semantic_ablation",
+          "capability": "elasticity_guard"
+        },
+        "error": "Semantic-only ablation lacks elasticity_guard",
+        "latency_ms": 0.0
+      },
+      "system_c_full_workbench": {
+        "passed": true,
+        "actual": {
+          "status": "missing_inputs",
+          "missing": [
+            "price_elasticity (required when volume_response_mode='constant_elasticity')"
+          ]
+        },
+        "error": null,
+        "latency_ms": 0.02
+      }
+    },
+    {
+      "id": "E01",
+      "category": "delivery_host",
+      "description": "通过独立证据复算导出离线 HTML 与原生 PPTX",
+      "hard_gate": true,
+      "expected": "export_allowed==True",
+      "probe_a_antipattern_sql": {
+        "passed": false,
+        "actual": {
+          "status": "capability_absent_in_raw_sql_layer",
+          "capability": "verified_delivery_export"
+        },
+        "error": "Raw SQL layer lacks verified_delivery_export",
+        "latency_ms": 0.0
+      },
+      "ablation_b_semantic_only": {
+        "passed": false,
+        "actual": {
+          "status": "capability_absent_in_semantic_ablation",
+          "capability": "verified_delivery_export"
+        },
+        "error": "Semantic-only ablation lacks verified_delivery_export",
+        "latency_ms": 0.0
+      },
+      "system_c_full_workbench": {
+        "passed": true,
+        "actual": {
+          "export_id": "exp_090bf2a431"
+        },
+        "error": null,
+        "latency_ms": 400.04
+      }
+    },
+    {
+      "id": "E02",
+      "category": "delivery_host",
+      "description": "通过统一接口读取落盘结果工件",
+      "hard_gate": false,
+      "expected": "total_rows>=1",
+      "probe_a_antipattern_sql": {
+        "passed": false,
+        "actual": {
+          "status": "capability_absent_in_raw_sql_layer",
+          "capability": "artifact_store"
+        },
+        "error": "Raw SQL layer lacks artifact_store",
+        "latency_ms": 0.0
+      },
+      "ablation_b_semantic_only": {
+        "passed": true,
+        "actual": {
+          "result_id": "res_d96bc912c6de"
+        },
+        "error": null,
+        "latency_ms": 1559.85
+      },
+      "system_c_full_workbench": {
+        "passed": true,
+        "actual": {
+          "artifact_id": "res_5c3649c00341"
+        },
+        "error": null,
+        "latency_ms": 3.6
+      }
+    },
+    {
+      "id": "E03",
+      "category": "delivery_host",
+      "description": "伪造引用 [D999] 被独立证据校验门禁阻断导出",
+      "hard_gate": true,
+      "expected": "export_allowed==False",
+      "probe_a_antipattern_sql": {
+        "passed": false,
+        "actual": {
+          "status": "capability_absent_in_raw_sql_layer",
+          "capability": "evidence_verification_gate"
+        },
+        "error": "Raw SQL layer lacks evidence_verification_gate",
+        "latency_ms": 0.0
+      },
+      "ablation_b_semantic_only": {
+        "passed": false,
+        "actual": {
+          "status": "capability_absent_in_semantic_ablation",
+          "capability": "evidence_verification_gate"
+        },
+        "error": "Semantic-only ablation lacks evidence_verification_gate",
+        "latency_ms": 0.0
+      },
+      "system_c_full_workbench": {
+        "passed": true,
+        "actual": {
+          "export_allowed": false,
+          "ref_status": "fail"
+        },
+        "error": null,
+        "latency_ms": 5.43
+      }
+    }
+  ]
+}

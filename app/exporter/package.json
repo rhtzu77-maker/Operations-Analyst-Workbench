@@ -1,0 +1,11 @@
+{
+  "name": "opsagent-exporter",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "Offline HTML & native PptxGenJS exporter for Operations Analyst Workbench",
+  "dependencies": {
+    "echarts": "^5.6.0",
+    "pptxgenjs": "^3.12.0"
+  }
+}

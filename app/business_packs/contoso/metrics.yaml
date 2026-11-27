@@ -1,0 +1,390 @@
+metrics:
+  - id: source_sales_amount
+    version: "1.0"
+    status: published
+    display_name: 源销售额
+    definition: FactSales 原始 SalesAmount 字段求和，用于口径核验与原始对账。
+    expression: "SUM(f.sales_amount)"
+    source_fields: ["FactSales.SalesAmount"]
+    unit: currency
+    grain: daily
+    time_semantics: period_flow
+    aggregation: sum
+    fact: sales
+    allowed_dimensions: [date.year, date.quarter, date.month, channel, geography.continent, geography.country, store, store.type, product.category, product.subcategory, product, product.brand, promotion, currency]
+    unsupported_dimensions: [customer, customer.segment]
+    currency_policy: single_currency_until_fx_validated
+    requires: []
+    positive_direction: higher_is_better
+
+  - id: recognized_revenue
+    version: "1.0"
+    status: published
+    display_name: 确认收入
+    definition: 经口径核验后的净成交收入（本业务包中 SalesAmount 已扣除 DiscountAmount 与 ReturnAmount，严禁二次扣减）。
+    expression: "SUM(f.sales_amount)"
+    source_fields: ["FactSales.SalesAmount", "FactSales.DiscountAmount", "FactSales.ReturnAmount"]
+    unit: currency
+    grain: daily
+    time_semantics: period_flow
+    aggregation: sum
+    fact: sales
+    allowed_dimensions: [date.year, date.quarter, date.month, channel, geography.continent, geography.country, store, store.type, product.category, product.subcategory, product, product.brand, promotion, currency]
+    unsupported_dimensions: [customer, customer.segment]
+    currency_policy: single_currency_until_fx_validated
+    requires: [revenue_policy_verified]
+    positive_direction: higher_is_better
+
+  - id: sales_units
+    version: "1.0"
+    status: published
+    display_name: 净销量
+    definition: 销售数量扣减退货数量（SalesQuantity - ReturnQuantity）。跨不可比计量单位时不直接解释均价。
+    expression: "SUM(f.sales_quantity - f.return_quantity)"
+    source_fields: ["FactSales.SalesQuantity", "FactSales.ReturnQuantity"]
+    unit: units
+    grain: daily
+    time_semantics: period_flow
+    aggregation: sum
+    fact: sales
+    allowed_dimensions: [date.year, date.quarter, date.month, channel, geography.continent, geography.country, store, store.type, product.category, product.subcategory, product, product.brand, promotion]
+    unsupported_dimensions: [customer, customer.segment]
+    currency_policy: currency_agnostic
+    requires: []
+    positive_direction: higher_is_better
+
+  - id: return_amount
+    version: "1.0"
+    status: published
+    display_name: 退货金额
+    definition: FactSales.ReturnAmount 求和；独立展示，不从已净额化的 confirmed_revenue 中重复扣减。
+    expression: "SUM(COALESCE(f.return_amount, 0))"
+    source_fields: ["FactSales.ReturnAmount"]
+    unit: currency
+    grain: daily
+    time_semantics: period_flow
+    aggregation: sum
+    fact: sales
+    allowed_dimensions: [date.year, date.quarter, date.month, channel, geography.continent, geography.country, store, store.type, product.category, product.subcategory, product, product.brand, promotion, currency]
+    unsupported_dimensions: [customer, customer.segment]
+    currency_policy: single_currency_until_fx_validated
+    requires: []
+    positive_direction: lower_is_better
+
+  - id: discount_amount
+    version: "1.0"
+    status: published
+    display_name: 折扣金额
+    definition: FactSales.DiscountAmount 求和；独立展示，不从已净额化的 recognized_revenue 中重复扣减。
+    expression: "SUM(COALESCE(f.discount_amount, 0))"
+    source_fields: ["FactSales.DiscountAmount"]
+    unit: currency
+    grain: daily
+    time_semantics: period_flow
+    aggregation: sum
+    fact: sales
+    allowed_dimensions: [date.year, date.quarter, date.month, channel, geography.continent, geography.country, store, store.type, product.category, product.subcategory, product, product.brand, promotion, currency]
+    unsupported_dimensions: [customer, customer.segment]
+    currency_policy: single_currency_until_fx_validated
+    requires: []
+    positive_direction: neutral
+
+  - id: recognized_cogs
+    version: "1.0"
+    status: published
+    display_name: 确认销售成本
+    definition: 与确认收入匹配的销售成本（FactSales.TotalCost，已对应净销量）。
+    expression: "SUM(f.total_cost)"
+    source_fields: ["FactSales.TotalCost"]
+    unit: currency
+    grain: daily
+    time_semantics: period_flow
+    aggregation: sum
+    fact: sales
+    allowed_dimensions: [date.year, date.quarter, date.month, channel, geography.continent, geography.country, store, store.type, product.category, product.subcategory, product, product.brand, promotion, currency]
+    unsupported_dimensions: [customer, customer.segment]
+    currency_policy: single_currency_until_fx_validated
+    requires: [cogs_policy_verified]
+    positive_direction: lower_is_better
+
+  - id: gross_profit
+    version: "1.0"
+    status: published
+    display_name: 毛利
+    definition: 确认收入减去确认销售成本（recognized_revenue - recognized_cogs），不等同净利润或贡献利润。
+    expression: "SUM(f.sales_amount - f.total_cost)"
+    dependencies: [recognized_revenue, recognized_cogs]
+    source_fields: ["FactSales.SalesAmount", "FactSales.TotalCost"]
+    unit: currency
+    grain: daily
+    time_semantics: period_flow
+    aggregation: sum
+    fact: sales
+    allowed_dimensions: [date.year, date.quarter, date.month, channel, geography.continent, geography.country, store, store.type, product.category, product.subcategory, product, product.brand, promotion, currency]
+    unsupported_dimensions: [customer, customer.segment]
+    currency_policy: single_currency_until_fx_validated
+    requires: [revenue_policy_verified, cogs_policy_verified]
+    positive_direction: higher_is_better
+
+  - id: gross_margin
+    version: "1.0"
+    status: published
+    display_name: 毛利率
+    definition: 汇总毛利除以汇总确认收入（ratio of sums）；分母为 0 返回 null，禁止对分组毛利率取算术平均。
+    expression: "SUM(f.sales_amount - f.total_cost) / NULLIF(SUM(f.sales_amount), 0)"
+    numerator_expr: "SUM(f.sales_amount - f.total_cost)"
+    denominator_expr: "SUM(f.sales_amount)"
+    dependencies: [gross_profit, recognized_revenue]
+    source_fields: ["FactSales.SalesAmount", "FactSales.TotalCost"]
+    unit: ratio
+    grain: daily
+    time_semantics: period_flow
+    aggregation: ratio_of_sums
+    fact: sales
+    allowed_dimensions: [date.year, date.quarter, date.month, channel, geography.continent, geography.country, store, store.type, product.category, product.subcategory, product, product.brand, promotion, currency]
+    unsupported_dimensions: [customer, customer.segment]
+    currency_policy: single_currency_until_fx_validated
+    requires: [revenue_policy_verified, cogs_policy_verified]
+    positive_direction: higher_is_better
+
+  - id: sales_target_amount
+    version: "1.0"
+    status: published
+    display_name: 销售目标金额
+    definition: FactSalesQuota.SalesAmountQuota 按目标粒度聚合求和，先聚合后与实绩对比，避免重复放大。
+    expression: "SUM(f.sales_amount_quota)"
+    source_fields: ["FactSalesQuota.SalesAmountQuota"]
+    unit: currency
+    grain: monthly
+    time_semantics: target_period
+    aggregation: sum
+    fact: sales_target
+    allowed_dimensions: [date.year, date.quarter, date.month, channel, geography.continent, geography.country, store, store.type, product.category, product.subcategory, product, product.brand, scenario, currency]
+    unsupported_dimensions: [customer, customer.segment, promotion]
+    currency_policy: single_currency_until_fx_validated
+    requires: [quota_policy_verified]
+    positive_direction: neutral
+
+  - id: gross_profit_target
+    version: "1.0"
+    status: published
+    display_name: 毛利目标金额
+    definition: FactSalesQuota.GrossMarginQuota（经核验为毛利金额目标）按共同粒度汇总。
+    expression: "SUM(f.gross_margin_quota)"
+    source_fields: ["FactSalesQuota.GrossMarginQuota"]
+    unit: currency
+    grain: monthly
+    time_semantics: target_period
+    aggregation: sum
+    fact: sales_target
+    allowed_dimensions: [date.year, date.quarter, date.month, channel, geography.continent, geography.country, store, store.type, product.category, product.subcategory, product, product.brand, scenario, currency]
+    unsupported_dimensions: [customer, customer.segment, promotion]
+    currency_policy: single_currency_until_fx_validated
+    requires: [quota_policy_verified, gross_margin_quota_is_amount]
+    positive_direction: neutral
+
+  - id: gross_profit_target_gap
+    version: "1.0"
+    status: published
+    display_name: 毛利目标差异
+    definition: 实绩毛利减去毛利目标金额（actual - target）；实绩与目标各自在共同粒度预聚合后相减。
+    expression: "COALESCE(a.gross_profit, 0) - COALESCE(t.gross_profit_target, 0)"
+    dependencies: [gross_profit, gross_profit_target]
+    source_fields: ["FactSales.SalesAmount", "FactSales.TotalCost", "FactSalesQuota.GrossMarginQuota"]
+    unit: currency
+    grain: monthly
+    time_semantics: target_period
+    aggregation: derived
+    fact: sales_vs_target
+    allowed_dimensions: [date.year, date.quarter, date.month, channel, geography.continent, geography.country, store, store.type, product.category, product.subcategory, product, product.brand]
+    unsupported_dimensions: [customer, customer.segment, promotion]
+    currency_policy: single_currency_until_fx_validated
+    requires: [revenue_policy_verified, cogs_policy_verified, quota_policy_verified, gross_margin_quota_is_amount]
+    positive_direction: higher_is_better
+
+  - id: gross_profit_target_attainment
+    version: "1.0"
+    status: published
+    display_name: 毛利目标完成率
+    definition: 汇总实绩毛利 / 汇总毛利目标金额；目标 <= 0 返回 null。
+    expression: "SUM(COALESCE(a.gross_profit, 0)) / NULLIF(SUM(CASE WHEN COALESCE(t.gross_profit_target, 0) > 0 THEN t.gross_profit_target ELSE 0 END), 0)"
+    dependencies: [gross_profit, gross_profit_target]
+    source_fields: ["FactSales.SalesAmount", "FactSales.TotalCost", "FactSalesQuota.GrossMarginQuota"]
+    unit: ratio
+    grain: monthly
+    time_semantics: target_period
+    aggregation: ratio_of_sums
+    fact: sales_vs_target
+    allowed_dimensions: [date.year, date.quarter, date.month, channel, geography.continent, geography.country, store, store.type, product.category, product.subcategory, product, product.brand]
+    unsupported_dimensions: [customer, customer.segment, promotion]
+    currency_policy: single_currency_until_fx_validated
+    requires: [revenue_policy_verified, cogs_policy_verified, quota_policy_verified, gross_margin_quota_is_amount]
+    positive_direction: higher_is_better
+
+  - id: online_orders
+    version: "1.0"
+    status: published
+    display_name: 在线订单数
+    definition: FactOnlineSales 按验证后的唯一订单键（store_key || ':' || sales_order_number）去重计数，不可按订单行数计数。
+    expression: "COUNT(DISTINCT (CAST(f.store_key AS VARCHAR) || ':' || f.sales_order_number))"
+    dedup_key: "store_key:sales_order_number"
+    source_fields: ["FactOnlineSales.StoreKey", "FactOnlineSales.SalesOrderNumber"]
+    unit: orders
+    grain: order_line
+    time_semantics: period_flow
+    aggregation: count_distinct
+    fact: online_sales
+    allowed_dimensions: [date.year, date.quarter, date.month, geography.continent, geography.country, store, product.category, product.subcategory, product, product.brand, promotion, customer, customer.segment]
+    unsupported_dimensions: [channel, scenario]
+    currency_policy: currency_agnostic
+    requires: []
+    positive_direction: higher_is_better
+
+  - id: online_revenue
+    version: "1.0"
+    status: published
+    display_name: 在线确认收入
+    definition: FactOnlineSales 确认收入求和（与全渠道 FactSales 独立核算，严禁 UNION ALL）。
+    expression: "SUM(f.sales_amount)"
+    source_fields: ["FactOnlineSales.SalesAmount"]
+    unit: currency
+    grain: order_line
+    time_semantics: period_flow
+    aggregation: sum
+    fact: online_sales
+    allowed_dimensions: [date.year, date.quarter, date.month, geography.continent, geography.country, store, product.category, product.subcategory, product, product.brand, promotion, customer, customer.segment, currency]
+    unsupported_dimensions: [channel, scenario]
+    currency_policy: single_currency_until_fx_validated
+    requires: [revenue_policy_verified]
+    positive_direction: higher_is_better
+
+  - id: online_aov
+    version: "1.0"
+    status: published
+    display_name: 在线客单价
+    definition: 在线确认收入除以去重后的在线订单数（ratio of sums），分子分母完全一致过滤范围。
+    expression: "SUM(f.sales_amount) / NULLIF(COUNT(DISTINCT (CAST(f.store_key AS VARCHAR) || ':' || f.sales_order_number)), 0)"
+    numerator_expr: "SUM(f.sales_amount)"
+    denominator_expr: "COUNT(DISTINCT (CAST(f.store_key AS VARCHAR) || ':' || f.sales_order_number))"
+    dependencies: [online_revenue, online_orders]
+    source_fields: ["FactOnlineSales.SalesAmount", "FactOnlineSales.StoreKey", "FactOnlineSales.SalesOrderNumber"]
+    unit: currency
+    grain: order_line
+    time_semantics: period_flow
+    aggregation: ratio_of_sums
+    fact: online_sales
+    allowed_dimensions: [date.year, date.quarter, date.month, geography.continent, geography.country, store, product.category, product.subcategory, product, product.brand, promotion, customer, customer.segment, currency]
+    unsupported_dimensions: [channel, scenario]
+    currency_policy: single_currency_until_fx_validated
+    requires: [revenue_policy_verified]
+    positive_direction: higher_is_better
+
+  - id: online_buyers
+    version: "1.0"
+    status: published
+    display_name: 在线购买客户数
+    definition: 窗口内有成交订单的稳定客户标识去重计数（COUNT DISTINCT customer_key）。
+    expression: "COUNT(DISTINCT f.customer_key)"
+    dedup_key: "customer_key"
+    source_fields: ["FactOnlineSales.CustomerKey"]
+    unit: customers
+    grain: order_line
+    time_semantics: period_flow
+    aggregation: count_distinct
+    fact: online_sales
+    allowed_dimensions: [date.year, date.quarter, date.month, geography.continent, geography.country, store, product.category, product.subcategory, product, product.brand, promotion, customer, customer.segment]
+    unsupported_dimensions: [channel, scenario]
+    currency_policy: currency_agnostic
+    requires: []
+    positive_direction: higher_is_better
+
+  - id: repeat_buyer_rate
+    version: "1.0"
+    status: published
+    display_name: 观察期内复购率
+    definition: 窗口内下单数 >= 2 的客户数 / 窗口内全部购买客户数（非订阅留存）。
+    expression: "__SPECIAL_REPEAT_BUYER_RATE__"
+    dependencies: [online_buyers, online_orders]
+    source_fields: ["FactOnlineSales.CustomerKey", "FactOnlineSales.SalesOrderNumber"]
+    unit: ratio
+    grain: order_line
+    time_semantics: period_flow
+    aggregation: ratio_of_sums
+    fact: online_sales
+    allowed_dimensions: [date.year, date.quarter, date.month, geography.continent, geography.country, store, customer.segment]
+    unsupported_dimensions: [channel, scenario]
+    currency_policy: currency_agnostic
+    requires: []
+    positive_direction: higher_is_better
+
+  - id: inventory_on_hand
+    version: "1.0"
+    status: published
+    display_name: 期末现货库存
+    definition: 窗口内最近共同快照日的现货库存求和（绝不跨日期累加每日存量）。
+    expression: "SUM(f.on_hand_quantity)"
+    source_fields: ["FactInventory.OnHandQuantity"]
+    unit: units
+    grain: snapshot_date
+    time_semantics: inventory_snapshot
+    aggregation: point_in_time_sum
+    fact: inventory_snapshot
+    allowed_dimensions: [date.month, geography.continent, geography.country, store, store.type, product.category, product.subcategory, product, product.brand]
+    unsupported_dimensions: [channel, customer, customer.segment, promotion]
+    currency_policy: currency_agnostic
+    requires: []
+    positive_direction: neutral
+
+  - id: inventory_value
+    version: "1.0"
+    status: published
+    display_name: 期末库存金额
+    definition: 指定快照日 SUM(OnHandQuantity * UnitCost)，使用事实表当期 UnitCost，不跨日累加。
+    expression: "SUM(f.on_hand_quantity * f.unit_cost)"
+    source_fields: ["FactInventory.OnHandQuantity", "FactInventory.UnitCost"]
+    unit: currency
+    grain: snapshot_date
+    time_semantics: inventory_snapshot
+    aggregation: point_in_time_sum
+    fact: inventory_snapshot
+    allowed_dimensions: [date.month, geography.continent, geography.country, store, store.type, product.category, product.subcategory, product, product.brand, currency]
+    unsupported_dimensions: [channel, customer, customer.segment, promotion]
+    currency_policy: single_currency_until_fx_validated
+    requires: []
+    positive_direction: neutral
+
+  - id: inventory_safety_gap
+    version: "1.0"
+    status: published
+    display_name: 安全库存差额
+    definition: 指定快照日 SUM(OnHandQuantity - SafetyStockQuantity)，低于 0 仅作为缺货风险线索，不直接等同已损失收入。
+    expression: "SUM(CASE WHEN f.safety_stock_quantity IS NOT NULL THEN f.on_hand_quantity - f.safety_stock_quantity ELSE NULL END)"
+    source_fields: ["FactInventory.OnHandQuantity", "FactInventory.SafetyStockQuantity"]
+    unit: units
+    grain: snapshot_date
+    time_semantics: inventory_snapshot
+    aggregation: point_in_time_sum
+    fact: inventory_snapshot
+    allowed_dimensions: [date.month, geography.continent, geography.country, store, store.type, product.category, product.subcategory, product, product.brand]
+    unsupported_dimensions: [channel, customer, customer.segment, promotion]
+    currency_policy: currency_agnostic
+    requires: []
+    positive_direction: higher_is_better
+
+  - id: promo_roi_unverified
+    version: "0.1-draft"
+    status: draft
+    display_name: 促销投资回报率（未核验草案）
+    definition: 缺少活动投放费用与对照组，禁止发布为正式指标。
+    expression: "NULL"
+    source_fields: []
+    unit: ratio
+    grain: daily
+    time_semantics: period_flow
+    aggregation: derived
+    fact: sales
+    allowed_dimensions: [promotion]
+    unsupported_dimensions: [customer]
+    currency_policy: single_currency_until_fx_validated
+    requires: [campaign_cost_verified, control_group_verified]
+    positive_direction: higher_is_better
