@@ -63,8 +63,8 @@
 
 ```bash
 # 1. 克隆仓库
-git clone https://github.com/rhtzu77-maker/Solveig.git
-cd Solveig
+git clone https://github.com/rhtzu77-maker/Operations-Analyst-Workbench.git
+cd Operations-Analyst-Workbench
 
 # 2. 创建 Python 虚拟环境并安装后端
 python -m venv app/.venv
