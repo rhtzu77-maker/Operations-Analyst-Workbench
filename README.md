@@ -48,10 +48,10 @@
 
 ### 方式 A：下载 Releases 演示包（最快体验，无需编译前端）
 
-1. 前往本仓库 [Releases 页面](https://github.com/rhtzu77-maker/Solveig/releases) 下载 `opsagent-v0.1.0-preview-demo.zip` 并解压（已预构建 `app/frontend/dist` 与合成演示快照，仅需 Python 3.11+ 即可启动网页看板）；
+1. 前往本仓库 [Releases 页面](https://github.com/rhtzu77-maker/Operations-Analyst-Workbench/releases) 下载 `opsagent-v0.1.0-preview-demo.zip` 并解压（已预构建 `app/frontend/dist` 与合成演示快照，仅需 Python 3.11+ 即可启动网页看板）；
 2. （可选）复制 `.env.example` 为 `.env` 并填入 OpenAI 兼容模型密钥；留空则以**离线规则模式**直接体验；
 3. 运行一键启动脚本：
-   - **Windows PowerShell**：`.\scripts\start_demo.ps1`
+   - **Windows PowerShell**：`.\scripts\start_demo.ps1`（如遇执行策略拦截，可运行 `powershell -ExecutionPolicy Bypass -File .\scripts\start_demo.ps1`）
    - **macOS / Linux**：`bash scripts/start_demo.sh`
 4. 浏览器访问 `http://127.0.0.1:8088`。
 
@@ -59,24 +59,23 @@
 
 ### 方式 B：从源码仓库运行
 
-**环境要求**：Python 3.11+、Node.js 18+。
+**环境要求**：Python 3.11+、Node.js 18+。请按你的操作系统直接复制对应命令块执行：
+
+#### macOS / Linux (`bash` / `zsh`)
 
 ```bash
 # 1. 克隆仓库
 git clone https://github.com/rhtzu77-maker/Operations-Analyst-Workbench.git
 cd Operations-Analyst-Workbench
 
-# 2. 创建 Python 虚拟环境并安装后端
-python -m venv app/.venv
-# Windows PowerShell:
-.\app\.venv\Scripts\Activate.ps1
-# macOS / Linux:
-# source app/.venv/bin/activate
+# 2. 创建并激活 Python 虚拟环境，安装后端
+python3 -m venv app/.venv
+source app/.venv/bin/activate
 pip install -e ./app/backend
 
 # 3. 构建前端看板 & 安装离线 HTML/PPTX 导出器依赖
-cd app/frontend && npm install && npm run build && cd ../..
-cd app/exporter && npm install && cd ../..
+(cd app/frontend && npm install && npm run build)
+(cd app/exporter && npm install)
 
 # 4. （可选）配置 LLM；不配置可直接离线启动
 cp .env.example .env
@@ -84,6 +83,31 @@ cp .env.example .env
 # 5. 启动本地工作台（首次运行会自动生成合成演示快照）
 python -m opsagent.adapters.http
 ```
+
+#### Windows PowerShell
+
+```powershell
+# 1. 克隆仓库
+git clone https://github.com/rhtzu77-maker/Operations-Analyst-Workbench.git
+cd Operations-Analyst-Workbench
+
+# 2. 创建并激活 Python 虚拟环境，安装后端
+python -m venv app\.venv
+.\app\.venv\Scripts\Activate.ps1
+pip install -e .\app\backend
+
+# 3. 构建前端看板 & 安装离线 HTML/PPTX 导出器依赖
+Push-Location app\frontend; npm install; npm run build; Pop-Location
+Push-Location app\exporter; npm install; Pop-Location
+
+# 4. （可选）配置 LLM；不配置可直接离线启动
+Copy-Item .env.example .env
+
+# 5. 启动本地工作台（首次运行会自动生成合成演示快照）
+python -m opsagent.adapters.http
+```
+
+> 若 Windows PowerShell 提示禁止运行脚本（`ExecutionPolicy`），可先执行 `Set-ExecutionPolicy -Scope Process -ExecutionPolicy Bypass`，或跳过激活步骤直接调用 `.\app\.venv\Scripts\python.exe -m pip install -e .\app\backend` 与 `.\app\.venv\Scripts\python.exe -m opsagent.adapters.http`。
 
 启动后访问 **`http://127.0.0.1:8088`**（默认仅监听本地回环地址）。如需手动重新生成演示快照，可运行 `python -m opsagent.data.demo_builder`。
 
